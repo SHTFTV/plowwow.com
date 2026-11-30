@@ -1,13 +1,28 @@
 {
-  "generatedAt": "2026-11-27T16:27:58.389Z",
-  "count": 226,
+  "generatedAt": "2026-11-30T22:36:27.303Z",
+  "count": 229,
   "carousel": [
-    "snow-plough-contractor-metro-vancouver",
-    "preseason-snow-removal-site-inspection-greater-vancouver",
-    "plowwow-calls-brookswood-home",
-    "zero-degree-nights-time-to-flag-the-curbs"
+    "vancouver-snow-shovellers-wanted-apply-winter-crew",
+    "plowwow-brand-history-unosnow-vancouver-snow-removal",
+    "vancouver-backplow-boss-drag-pro-snow-removal",
+    "snow-plough-contractor-metro-vancouver"
   ],
   "posts": [
+    {
+      "slug": "vancouver-snow-shovellers-wanted-apply-winter-crew",
+      "publishedAt": "2026-11-30T22:15:32.000Z",
+      "updatedAt": "2026-11-30T22:15:32.000Z"
+    },
+    {
+      "slug": "plowwow-brand-history-unosnow-vancouver-snow-removal",
+      "publishedAt": "2026-11-30T02:29:47.000Z",
+      "updatedAt": "2026-11-30T02:50:32.000Z"
+    },
+    {
+      "slug": "vancouver-backplow-boss-drag-pro-snow-removal",
+      "publishedAt": "2026-11-29T23:28:15.000Z",
+      "updatedAt": "2026-11-30T00:21:11.000Z"
+    },
     {
       "slug": "snow-plough-contractor-metro-vancouver",
       "publishedAt": "2026-11-27T16:24:30.894Z",

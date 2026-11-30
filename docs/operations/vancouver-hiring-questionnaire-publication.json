@@ -1,0 +1,18 @@
+{
+  "status": "article-only-prepared-existing-questionnaire",
+  "sourceExpectedSHA": "e0101ba57ab91b1cf483f6e4565a3a07038a877f",
+  "bodyWords": 2554,
+  "faqCount": 6,
+  "canonical": "https://www.plowwow.com/vancouver-snow-shovellers-wanted-apply-winter-crew",
+  "existingPublicFormUnchanged": {
+    "public/shovelers/index.html": true,
+    "public/shovelers/application.js": true,
+    "public/contractor/contractor-config.js": true
+  },
+  "noResumeCapabilityClaim": true,
+  "rejectedClientNotIncluded": true,
+  "newProviderEgressCodeIncluded": false,
+  "pay": "CAD28\u201335/hour for individualVancouveroncall",
+  "image": "Byte-identical alreadyapproved1600x900ownPlowWow.comraster",
+  "dailyPreserved": true
+}

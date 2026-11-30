@@ -13,6 +13,50 @@ export type BlogPostSummary = {
 
 export const blogPosts = [
   {
+    "slug": "vancouver-snow-shovellers-wanted-apply-winter-crew",
+    "title": "Vancouver Snow Shovellers Wanted: Apply to the PlowWow Winter Crew",
+    "blurb": "Vancouver on-call snow-shovelling crew opportunities at CAD $28–$35 per hour. Apply through the questionnaire; no equipment required for individuals…",
+    "image": "/blog-images/vancouver-snow-shovellers-wanted-apply-winter-crew.jpg",
+    "alt": "Wow, the PlowWow mascot, holding a shovel on an imagined snowy Vancouver walkway with a legible yellow PlowWow.com wordmark",
+    "theme": "citywide",
+    "tags": [
+      "Equipment"
+    ],
+    "hasCustomHero": true,
+    "publishedAt": "2026-11-30T22:15:32.000Z",
+    "updatedAt": "2026-11-30T22:15:32.000Z"
+  },
+  {
+    "slug": "plowwow-brand-history-unosnow-vancouver-snow-removal",
+    "title": "How We Put the WOW in Plow",
+    "blurb": "Trace the snow removal work behind PlowWow, from the first UnoSnow archive in 2012 to today’s Vancouver brand, with dates and practical quote questions…",
+    "image": "/blog-images/plowwow-brand-history-unosnow-vancouver-snow-removal.jpg",
+    "alt": "The approved Wow mascot artwork alongside a real winter photograph of the Kingsway property in Burnaby",
+    "theme": "citywide",
+    "tags": [
+      "Contracts",
+      "Equipment"
+    ],
+    "hasCustomHero": true,
+    "publishedAt": "2026-11-30T02:29:47.000Z",
+    "updatedAt": "2026-11-30T02:50:32.000Z"
+  },
+  {
+    "slug": "vancouver-backplow-boss-drag-pro-snow-removal",
+    "title": "Hey, Vancouver! Ever seen a snowplow that made you say WOW?",
+    "blurb": "See PlowWow’s BOSS DRAG PRO backplow on our truck and learn how rear-mounted plowing helps clear Vancouver garage doors, loading bays and strata sites…",
+    "image": "/blog-images/vancouver-backplow-boss-drag-pro-snow-removal.jpg",
+    "alt": "Hey Vancouver. Wow waves beside the white PlowWow truck and red BOSS DRAG PRO backplow at Full Flow Hydraulics. The plow that actually makes you say Wow.",
+    "theme": "citywide",
+    "tags": [
+      "Strata",
+      "Equipment"
+    ],
+    "hasCustomHero": true,
+    "publishedAt": "2026-11-29T23:28:15.000Z",
+    "updatedAt": "2026-11-30T00:21:11.000Z"
+  },
+  {
     "slug": "snow-plough-contractor-metro-vancouver",
     "title": "Snow Plough Contractor in Metro Vancouver and the Fraser Valley",
     "blurb": "Need a snow plough contractor in Metro Vancouver or the Fraser Valley? PlowWow clears snow for homes, businesses and strata properties. Request a quote…",

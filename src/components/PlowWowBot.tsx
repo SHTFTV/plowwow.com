@@ -41,6 +41,9 @@ export default function PlowWowBot() {
     return () => window.removeEventListener("keydown", dismissWithEscape);
   }, [visible]);
 
+  const formOnlyHiringPaths = new Set(["/shovelers", "/vancouver-snow-shovellers-wanted-apply-winter-crew", "/blog/vancouver-snow-shovellers-wanted-apply-winter-crew"]);
+  if (formOnlyHiringPaths.has(location.pathname.replace(/\/+$/, ""))) return null;
+
   if (!visible) return <button type="button" onClick={() => setVisible(true)} aria-label="Open PlowWow contact panel" className={`${contactInDocumentFlow ? "mx-auto my-6 block" : "fixed bottom-4 right-4 z-[9999]"} rounded-full bg-slate-950 px-4 py-3 text-sm font-semibold text-white shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400`}>Contact PlowWow</button>;
 
   const focusRing =
