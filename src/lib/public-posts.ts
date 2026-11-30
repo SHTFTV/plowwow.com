@@ -1,3 +1,4 @@
+import reviewedPublicPosts from "../data/reviewed-public-posts.json";
 export interface PublicPost {
   title: string;
   slug: string;
@@ -21,6 +22,8 @@ export const validPostSlug = (slug: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test
 export function fetchPublicPosts(slug: string, signal?: AbortSignal): Promise<PublicPost[]>;
 export function fetchPublicPosts(slug?: undefined, signal?: AbortSignal): Promise<PostSummary[]>;
 export async function fetchPublicPosts(slug?: string, signal?: AbortSignal) {
+  const reviewed = reviewedPublicPosts as PublicPost[];
+  if (slug) { const exact = reviewed.find((post) => post.slug === slug); if (exact) return [exact]; }
   const url = new URL(endpoint);
   url.searchParams.set("site", "eq.plowwow.com");
   url.searchParams.set("select", slug ? summaryFields + ",body_md,faq,sources,meta_description" : summaryFields);
@@ -36,6 +39,6 @@ export async function fetchPublicPosts(slug?: string, signal?: AbortSignal) {
     if (!response.ok) throw new Error(`Public posts API returned ${response.status}`);
     const page = await response.json() as PostSummary[];
     posts.push(...page.filter((post) => validPostSlug(post.slug)));
-    if (slug || page.length < pageSize) return posts;
+    if (slug || page.length < pageSize) return posts.map((post) => reviewed.find((entry) => entry.slug === post.slug) ?? post);
   }
 }

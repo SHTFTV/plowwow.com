@@ -16,6 +16,7 @@ function articleMetadata(html: string, post: PublicPost) {
   const description = escapeHtml(post.meta_description || post.excerpt || post.title);
   const canonical = `https://www.plowwow.com/blog/${post.slug}`;
   const image = escapeHtml(post.image_url);
+  const reviewedSchema = post.slug === "how-to-shovel-snow-safely-back-heart" ? JSON.stringify([{ "@context":"https://schema.org", "@type":"Article", headline:post.title, datePublished:post.published_at, dateModified:"2026-11-30", image:post.image_url, mainEntityOfPage:canonical, author:{"@type":"Organization",name:"PlowWow"}}, {"@context":"https://schema.org","@type":"FAQPage",mainEntity:(post.faq??[]).map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))}]).replace(/</g,"\\u003c") : "";
   return html
     .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${title}</title>`)
     .replace(/<link[^>]+rel="canonical"[^>]*>/gi, "")
@@ -34,6 +35,7 @@ function articleMetadata(html: string, post: PublicPost) {
       <meta name="twitter:title" content="${title}">
       <meta name="twitter:description" content="${description}">
       <meta name="twitter:image" content="${image}">
+      ${reviewedSchema ? `<script type="application/ld+json">${reviewedSchema}</script>` : ""}
     </head>`);
 }
 

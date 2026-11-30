@@ -10,7 +10,7 @@ export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
             <a key={post.slug} href={`/blog/${post.slug}`} className="overflow-hidden rounded-xl border bg-card text-card-foreground hover:border-primary">
-              <img src={post.image_url} alt={post.image_alt ?? ""} loading="lazy" className="aspect-[3/2] w-full object-cover" />
+              <img src={post.image_url} alt={post.image_alt ?? ""} loading="lazy" className={post.slug === "how-to-shovel-snow-safely-back-heart" ? "aspect-video w-full object-contain" : "aspect-[3/2] w-full object-cover"} />
               <div className="p-5">
                 <h2 className="text-xl font-bold">{post.title}</h2>
                 {post.excerpt && <p className="mt-2 text-muted-foreground">{post.excerpt}</p>}
@@ -34,7 +34,7 @@ export function PublicPostArticle({ post }: { post: PublicPost }) {
           <time dateTime={post.published_at} className="text-muted-foreground">
             {new Intl.DateTimeFormat("en-CA", { dateStyle: "long", timeZone: "America/Vancouver" }).format(new Date(post.published_at))}
           </time>
-          <img src={post.image_url} alt={post.image_alt ?? ""} width={1536} height={1024} className="my-8 w-full rounded-xl" fetchPriority="high" />
+          <img src={post.image_url} alt={post.image_alt ?? ""} width={post.slug === "how-to-shovel-snow-safely-back-heart" ? 1600 : 1536} height={post.slug === "how-to-shovel-snow-safely-back-heart" ? 900 : 1024} className="my-8 w-full rounded-xl" fetchPriority="high" />
         </header>
         <div className="container prose prose-slate dark:prose-invert lg:prose-lg !max-w-3xl">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.body_md}</ReactMarkdown>

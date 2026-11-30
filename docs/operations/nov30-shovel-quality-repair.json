@@ -1,0 +1,16 @@
+{
+  "scope": "Manual exact-slug consumer override in existing renderer, no second publisher or DB mutation",
+  "slug": "how-to-shovel-snow-safely-back-heart",
+  "publishedAt": "2026-11-30T14:00:00+00:00",
+  "dateBasis": "Original assigned published row; no reset to repair time",
+  "nativeImage": [
+    1672,
+    941
+  ],
+  "finalImage": [
+    1600,
+    900
+  ],
+  "imageProvenance": "Original AI-generated editorial illustration using approved Wow reference; fictional scene",
+  "validation": "Full existing build completed; explicit .blog-runtime handler rendered matching title/canonical/date/image/Article+FAQ schema. Existing live redirect check skipped where environment target absent; no browser QA by child."
+}
