@@ -3,7 +3,7 @@ SEO Title: Vancouver Backplow Snow Removal: BOSS DRAG PRO | PlowWow
 URL Source: https://www.plowwow.com/vancouver-backplow-boss-drag-pro-snow-removal
 Description: See PlowWow’s BOSS DRAG PRO backplow on our truck and learn how rear-mounted plowing helps clear Vancouver garage doors, loading bays and strata sites.
 Published: 2026-11-29T23:28:15Z
-Updated: 2026-11-30T00:04:45Z
+Updated: 2026-11-30T00:19:30Z
 
 Markdown Content:
 # Hey, Vancouver! Ever seen a snowplow that made you say WOW?
@@ -16,6 +16,8 @@ Well, here it is. We just fitted our PlowWow truck with a BOSS DRAG PRO backplow
 
 **What is a backplow?** A backplow is a blade mounted behind a truck. It pulls snow out from garage doors, commercial loading bays and other dead ends into an open area, where crews can move it to an approved pile. It’s one part of a Vancouver snow removal plan that also covers sidewalks, pedestrian routes and ice.
 
+**Installed by Full Flow Hydraulics in Aldergrove.** [Read the installation on PlowInstallations.com](https://www.plowinstallations.com/guides/boss-drag-pro-full-flow-hydraulics-install/) or [visit Durand’s installer profile](https://www.plowinstallations.com/installers/full-flow-hydraulics-aldergrove/).
+
 [Watch the backplow video](#watch)
 
 ## See the backplow up close
@@ -27,8 +29,6 @@ For a property manager, the useful question is where that rear blade fits into t
 ![Red BOSS DRAG PRO behind the PlowWow truck with a white bed and a Full Flow Hydraulics shop sign.](/blog-images/vancouver-backplow-full-flow-hydraulics.jpg)
 
 *PlowWow installation photo at Full Flow Hydraulics, edited to show the refinished white truck box and shop sign.*
-
-**Installation by Full Flow Hydraulics.** The photo and shop-yard video show the BOSS DRAG PRO mounted on our PlowWow truck. For a closer look at the fitment and shop handoff, read the [Full Flow Hydraulics installation story on PlowInstallations.com](https://www.plowinstallations.com/guides/boss-drag-pro-full-flow-hydraulics-install/).
 
 ## How does a rear-mounted snowplow work?
 
