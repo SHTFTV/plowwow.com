@@ -6,7 +6,7 @@ Description: Vancouver on-call snow-shovelling crew opportunities at CAD $28–$
 
 Published: 2026-11-30T22:15:32+00:00
 
-Updated: 2026-11-30T22:46:30+00:00
+Updated: 2026-11-30T23:18:00+00:00
 
 Markdown Content:
 
@@ -112,6 +112,10 @@ If the role interests you, use the [application form](/shovelers#apply) and prov
 
 PlowWow's [Vancouver service page](/vancouver) provides context about the snow-service business, while the [shoveller page](/shovelers) is the application route for individuals. Businesses supplying crews or equipment should use the [contractor application](/contractor-apply). Apply through the form rather than posting your personal details publicly. The next step is a private review and, if appropriate, a conversation about a suitable opportunity—not automatic hiring, guaranteed shifts or permission to begin work.
 
+
+## Further reading: the people behind sidewalk machines
+
+Curious about equipment work? Read [why heated-cab sidewalk machines still need trained people](https://www.plow.news/news/heated-cab-utvs-v-plows-drop-spreaders-people-winter-routes/). The Plow.news trade guide separates equipment fit, site assessment and supervised preparation from any promise of a machine assignment.
 
 ## Frequently Asked Questions
 
