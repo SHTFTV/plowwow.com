@@ -3,7 +3,7 @@ SEO Title: PlowWow Brand History and Vancouver Snow Removal Experience
 URL Source: https://www.plowwow.com/plowwow-brand-history-unosnow-vancouver-snow-removal
 Description: Trace the snow removal work behind PlowWow, from the first UnoSnow archive in 2012 to today’s Vancouver brand, with dates and practical quote questions.
 Published: 2026-11-30T02:29:47Z
-Updated: 2026-11-30T02:29:47Z
+Updated: 2026-11-30T02:50:32Z
 
 Markdown Content:
 # How We Put the WOW in Plow
@@ -16,7 +16,7 @@ Markdown Content:
 
 PlowWow is a newer snow removal brand with years of industry experience behind it. The earliest public record we found of the founder’s previous snow-removal marketing work is a February 12, 2012 snapshot of UnoSnow.com. PlowWow came from a different company and a different idea. Today, Strata Property Services identifies PlowWow as its snow removal division. [2012 UnoSnow archive](https://web.archive.org/web/20120212213958/http://unosnow.com/) · [Strata Property Services](https://www.stratapropertyservices.com/services/snow-removal)
 
-The story starts with a friend’s dad and his Unimogs, then takes in the old **1‑866‑U‑NO‑SNOW** number, the loss of the UnoSnow domain during the pandemic years, and the return of that address in 2026. Those are milestones in the founder’s earlier work in the snow business. The public record for the PlowWow brand has its own dates, its own website, and a recognizable face named Wow. [The UnoSnow story](https://unosnow.com/) · [PlowWow’s January 2025 homepage](https://web.archive.org/web/20250121133822/https://plowwow.com/)
+The story starts when our founder suggested the name UnoSnow to his friend’s dad, who had bought several plow trucks. The dad never used the name, so our founder saved it for a snow removal side gig of his own. The story also takes in the old **1‑866‑U‑NO‑SNOW** number, the loss of the UnoSnow domain during the pandemic years, and the return of that address in 2026. Those are milestones in the founder’s earlier work in the snow business. The public record for the PlowWow brand has its own dates, its own website, and a recognizable face named Wow. [The UnoSnow story](https://unosnow.com/) · [PlowWow’s January 2025 homepage](https://web.archive.org/web/20250121133822/https://plowwow.com/)
 
 For a strata council, business owner, or homeowner comparing Vancouver snow removal contractors, that history answers one question. The people you’re considering can point to work in the industry before the current brand appeared. The more immediate questions are about your address, who will look after it, which areas the service includes, and what happens when the weather changes. Those are the points we’d want a customer to put to any contractor, including us. [PlowWow Vancouver snow removal](https://www.plowwow.com/vancouver)
 
@@ -24,7 +24,7 @@ For a strata council, business owner, or homeowner comparing Vancouver snow remo
 
 | Date | What the record shows |
 | --- | --- |
-| Late 1980s and 1990s | The founder remembers a friend’s dad having Unimogs. The trucks inspired the UnoSnow story and name. |
+| Around 1993 | The founder remembers his friend’s dad buying several plow trucks during a snowy stretch. The founder suggested UnoSnow, and kept the name for his own side gig when his friend’s dad never used it. |
 | February 12, 2012 | The earliest UnoSnow homepage found in the archive offered snow-removal services and information for contractors. |
 | January 13, 2013 and May 16, 2017 | Archived UnoSnow pages show **1‑866‑U‑NO‑SNOW**, the working historical vanity number. |
 | November 13, 2024 | The current registry record for the PlowWow.com domain dates to this day. |
@@ -33,11 +33,13 @@ For a strata council, business owner, or homeowner comparing Vancouver snow remo
 
 Website captures document what the sites showed on the day they were archived. Domain records date the current registrations. Taken together, they give readers dated evidence for both chapters. [UnoSnow origin and sources](https://unosnow.com/#archive) · [PlowWow.com registry record](https://rdap.verisign.com/com/v1/domain/plowwow.com) · [UnoSnow.com registry record](https://rdap.verisign.com/com/v1/domain/unosnow.com)
 
-## The Unimogs came first
+## The name we saved for a side gig
 
-The founder remembers his friend’s dad having Unimogs in the late ’80s and ’90s. The trucks made an impression. Years later, when the conversation turned to a name for snow removal, someone suggested UnoSnow. The name stuck because it made sense as soon as you heard it. A person could picture it on a truck or repeat it to someone who needed a property cleared. That’s the recollection behind the brand, as told on the restored UnoSnow site. [The founder’s account on UnoSnow.com](https://unosnow.com/)
+Our founder remembers his friend’s dad having Unimogs and buying several plow trucks around 1993. It was a snowy stretch, and he remembers very little snow the following winter. Our founder was the one who suggested calling the operation **UnoSnow**. His friend’s dad never used the name, so our founder kept it in mind for a snow removal side gig of his own. He eventually used it for his first snow removal marketing brand. [The founder’s account on UnoSnow.com](https://unosnow.com/)
 
-Those early years refer to the trucks that inspired the name. By February 2012, the UnoSnow site had a practical menu of snow removal, snow relocation, de-icing and salting. The difference between those services was worth spelling out. A property with room to collect snow along one edge has a different problem from a property where every pile takes up an access route or a usable parking stall. Giving each service a name made it easier for someone to call and explain what they were dealing with. [February 2012 UnoSnow homepage](https://web.archive.org/web/20120212213958/http://unosnow.com/)
+By early January 1993, Environment Canada reported that Vancouver had already received more than its average annual snowfall of 55 cm. [Environment Canada’s winter 1992–93 review](https://publications.gc.ca/collections/collection_2018/eccc/en58-22/En58-22-15-1-eng.pdf)
+
+By February 2012, the UnoSnow site had a practical menu of snow removal, snow relocation, de-icing and salting. The difference between those services was worth spelling out. A property with room to collect snow along one edge has a different problem from a property where every pile takes up an access route or a usable parking stall. Giving each service a name made it easier for someone to call and explain what they were dealing with. [February 2012 UnoSnow homepage](https://web.archive.org/web/20120212213958/http://unosnow.com/)
 
 The old site also addressed contractors. It talked about being found through websites, local search and map listings. That suited people who knew how to do the work and needed a way to show it to customers nearby. If a contractor worked in a small stretch of the Lower Mainland, getting found in that area could matter more than being seen by everyone in the region. The local knowledge was already there. The marketing gave people a way to find it. [February 2012 UnoSnow homepage](https://web.archive.org/web/20120212213958/http://unosnow.com/)
 
@@ -183,6 +185,10 @@ Yes. The current PlowWow.com registration dates to November 13, 2024. The Januar
 ### How are UnoSnow and PlowWow connected?
 
 UnoSnow was the founder’s first snow-removal marketing brand. PlowWow came from another company and its own idea for winter service. The connection is the founder’s experience with the snow industry and his interest in how local operators find work, plan it, and explain it. Strata Property Services currently identifies PlowWow as its snow removal division. [UnoSnow’s restored brand history](https://unosnow.com/) · [Strata Property Services](https://www.stratapropertyservices.com/services/snow-removal)
+
+### Who came up with the UnoSnow name?
+
+PlowWow’s founder suggested the name UnoSnow to his friend’s dad after he bought several plow trucks, around 1993 by the founder’s recollection. The dad never used it, so the founder kept the name for his own snow removal side gig and later used it for his first snow removal marketing brand. [The UnoSnow origin story](https://unosnow.com/)
 
 ### What was the original working UnoSnow phone number?
 
