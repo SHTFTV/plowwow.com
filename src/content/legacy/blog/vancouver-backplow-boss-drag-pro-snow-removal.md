@@ -3,7 +3,7 @@ SEO Title: Vancouver Backplow Snow Removal: BOSS DRAG PRO | PlowWow
 URL Source: https://www.plowwow.com/vancouver-backplow-boss-drag-pro-snow-removal
 Description: See PlowWow’s BOSS DRAG PRO backplow on our truck and learn how rear-mounted plowing helps clear Vancouver garage doors, loading bays and strata sites.
 Published: 2026-11-29T23:28:15Z
-Updated: 2026-11-30T00:19:30Z
+Updated: 2026-11-30T00:21:11Z
 
 Markdown Content:
 # Hey, Vancouver! Ever seen a snowplow that made you say WOW?
@@ -15,8 +15,6 @@ Markdown Content:
 Well, here it is. We just fitted our PlowWow truck with a BOSS DRAG PRO backplow, and it’s ready to serve you when the snow comes down.
 
 **What is a backplow?** A backplow is a blade mounted behind a truck. It pulls snow out from garage doors, commercial loading bays and other dead ends into an open area, where crews can move it to an approved pile. It’s one part of a Vancouver snow removal plan that also covers sidewalks, pedestrian routes and ice.
-
-**Installed by Full Flow Hydraulics in Aldergrove.** [Read the installation on PlowInstallations.com](https://www.plowinstallations.com/guides/boss-drag-pro-full-flow-hydraulics-install/) or [visit Durand’s installer profile](https://www.plowinstallations.com/installers/full-flow-hydraulics-aldergrove/).
 
 [Watch the backplow video](#watch)
 
