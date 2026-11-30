@@ -1,0 +1,39 @@
+{
+  "status": "direct-owner-approved-private-resume-form-release-prepared",
+  "expectedSourceSHA": "d8d0ab7f80322819ff10b9c82884b35b8c36c4a9",
+  "ownerApproval": "Approve existing private PlowWow destination",
+  "approvalContext": "Specific contact details, questionnaire answers and optional PDF resume destination: existing Supabase project uxfzsopnuklopjcrtmxh/private shoveler-resumes bucket.",
+  "sameReviewWorkflowAcceptedClientBlob": "df19bbfc38741540358fe3e2b3b4d86f1f201399",
+  "providerChanges": false,
+  "backendVersionUnchanged": 6,
+  "newBucketOrNotifierChanges": false,
+  "formChoices": [
+    "questionnaire",
+    "privatePDFresume",
+    "both"
+  ],
+  "required": [
+    "name",
+    "email",
+    "phone",
+    "consent"
+  ],
+  "optional": [
+    "location",
+    "transport",
+    "areas",
+    "notice",
+    "availability",
+    "tools"
+  ],
+  "PDFLimitBytes": 5242880,
+  "publicResumeURLs": false,
+  "directUploadHostAndPathPinned": true,
+  "firstPublishedPreserved": "2026-11-30T22:15:32+00:00",
+  "bodyWords": 2579,
+  "FAQs": 6,
+  "payAndHeroPreserved": true,
+  "dailyPreserved": true,
+  "localTests": 10,
+  "productionBrowserQA": "root-pending"
+}

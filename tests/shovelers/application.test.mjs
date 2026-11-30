@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {validateShovelerApplication,contractorRecord,resumeMaxBytes} from '../../public/shovelers/shoveler-schema.js';
+const base={name:'Synthetic QA',email:'qa@example.invalid',phone:'6045550100',consent:true};
+const answer='I am new to winter work. I would arrive on time, follow the assigned instructions and ask about unfamiliar hazards.';
+test('questionnaire alone accepted; transport, location and equipment optional',()=>{const d=validateShovelerApplication({...base,experience:answer});assert.equal(d.resume,undefined);assert.equal(d.transport,'');assert.equal(contractorRecord(d).equipment[0].photoCount,0)});
+test('resume alone accepted; questionnaire optional',()=>{assert.equal(validateShovelerApplication({...base,resume:{type:'application/pdf',size:500}}).resume.size,500)});
+test('both accepted',()=>{assert.equal(validateShovelerApplication({...base,experience:answer,resume:{type:'application/pdf',size:500}}).experience,answer)});
+test('neither, invalid contact or missing consent rejected',()=>{for(const d of [{...base},{...base,experience:answer,consent:false},{...base,experience:answer,email:'bad'}])assert.throws(()=>validateShovelerApplication(d))});
+test('oversize, non-PDF, missing size and invalid postcode rejected',()=>{for(const resume of [{type:'application/pdf',size:resumeMaxBytes+1},{type:'application/msword',size:20},{type:'application/pdf'}])assert.throws(()=>validateShovelerApplication({...base,resume}));assert.throws(()=>validateShovelerApplication({...base,experience:answer,postalCode:'bad'}))});
+test('no protected history or public upload fields are accepted',()=>{const d=validateShovelerApplication({...base,experience:answer,sin:'not-collected',payHistory:'ignored',resumeUrl:'https://untrusted.invalid'});assert.equal(d.sin,undefined);assert.equal(d.payHistory,undefined);assert.equal(d.resumeUrl,undefined)});

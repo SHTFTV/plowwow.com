@@ -15,7 +15,7 @@ export const blogPosts = [
   {
     "slug": "vancouver-snow-shovellers-wanted-apply-winter-crew",
     "title": "Vancouver Snow Shovellers Wanted: Apply to the PlowWow Winter Crew",
-    "blurb": "Vancouver on-call snow-shovelling crew opportunities at CAD $28–$35 per hour. Apply through the questionnaire; no equipment required for individuals…",
+    "blurb": "Vancouver on-call snow-shovelling crew opportunities at CAD $28–$35 per hour. Apply privately with a PDF resume or questionnaire; no equipment required for individuals…",
     "image": "/blog-images/vancouver-snow-shovellers-wanted-apply-winter-crew.jpg",
     "alt": "Wow, the PlowWow mascot, holding a shovel on an imagined snowy Vancouver walkway with a legible yellow PlowWow.com wordmark",
     "theme": "citywide",
@@ -24,7 +24,7 @@ export const blogPosts = [
     ],
     "hasCustomHero": true,
     "publishedAt": "2026-11-30T22:15:32.000Z",
-    "updatedAt": "2026-11-30T22:15:32.000Z"
+    "updatedAt": "2026-11-30T22:46:30.000Z"
   },
   {
     "slug": "plowwow-brand-history-unosnow-vancouver-snow-removal",

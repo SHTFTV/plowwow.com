@@ -2,11 +2,11 @@ Title: Vancouver Snow Shovellers Wanted: Apply to the PlowWow Winter Crew
 
 URL Source: https://www.plowwow.com/vancouver-snow-shovellers-wanted-apply-winter-crew
 
-Description: Vancouver on-call snow-shovelling crew opportunities at CAD $28–$35 per hour. Apply through the questionnaire; no equipment required for individuals.
+Description: Vancouver on-call snow-shovelling crew opportunities at CAD $28–$35 per hour. Apply privately with a PDF resume or questionnaire; no equipment required for individuals.
 
 Published: 2026-11-30T22:15:32+00:00
 
-Updated: 2026-11-30T22:15:32+00:00
+Updated: 2026-11-30T22:46:30+00:00
 
 Markdown Content:
 
@@ -16,7 +16,7 @@ Markdown Content:
 
 *Original PlowWow AI-generated brand illustration, reused from approved shovelling artwork. Imagined Vancouver setting, not a photograph of a crew member or customer property.*
 
-PlowWow is building a reserve crew for Vancouver winter work and inviting people who want to take their first steps into the snow-service industry. Willingness to help, reliable communication, punctuality and care for the people using a property matter. You do not need to own snow equipment to express interest as an individual. Apply through the application form with your contact details, the neighbourhood where you are based, your realistic availability and how you can reach a meeting point. Describe your relevant experience in the existing questionnaire. Complete the contact, location, travel and availability fields shown on the current form, and describe any tools or experience you wish to add. A clear application matters more than a polished sales pitch. For individual crew work, the expected on-call pay range is **CAD $28–$35 per hour**. Submitting an application is not an offer of employment or a promise of shifts.
+PlowWow is building a reserve crew for Vancouver winter work and inviting people who want to take their first steps into the snow-service industry. Willingness to help, reliable communication, punctuality and care for the people using a property matter. You do not need to own snow equipment to express interest as an individual. Apply through the application form with your contact details, the neighbourhood where you are based, your realistic availability and how you can reach a meeting point. You can describe your experience in the questionnaire, attach a PDF résumé, or provide both. Your name, email, phone number and review consent are required; location, travel, availability and tools details are optional, but useful for discussing a possible opportunity. A clear application matters more than a polished sales pitch. For individual crew work, the expected on-call pay range is **CAD $28–$35 per hour**. Submitting an application is not an offer of employment or a promise of shifts.
 
 The work being discussed is practical outdoor hand clearing: the paths, steps and entrances people use to get between a building and the street. It is different from applying as a business with a plow truck, loader or equipment fleet. If you are one person looking for winter crew work, use the shoveller application. If you run a company or crew supplying equipment and services, use the separate contractor application so the right information reaches the right review.
 
@@ -56,11 +56,11 @@ Describe relevant tasks in ordinary language. Outdoor maintenance, grounds work,
 
 If you are new to this kind of work, say so directly. Building a reserve crew includes hearing from people who are interested in entering the industry, not only those with a long snow-service résumé. You can still describe how you follow instructions, keep track of an agreed time and ask when a task is unclear. Do not invent a certification, reference or number of winters worked to make the application look stronger. The application is a starting point for discussion. It does not replace training, site orientation or an assessment of the tasks that might actually be assigned.
 
-## Use the existing questionnaire
+## Questionnaire, résumé or both
 
-The existing questionnaire gives applicants a way to explain relevant experience and practical availability without needing a particular résumé format. Use the tools and experience field to describe outdoor work, reliability, communication and what you would need to learn. If you are new, say so. A clear answer in your own words is more useful than a list of jobs you have not done or equipment you have only watched someone else use.
+A questionnaire gives applicants a way to explain the essentials without needing a particular résumé format. Useful answers cover location, travel, availability, relevant experience and how you prefer to be contacted. A résumé can add work history or a clearer overview, but it should not be the only place where you explain a short-notice travel limitation. Put the practical scheduling information in the form where the reviewer can find it.
 
-The current public form does not accept PDF résumé uploads. Apply using its questionnaire and keep personal documents out of public comments. Do not send your Social Insurance Number, banking information, identification photographs or medical records through the experience field. If you mention a reference, obtain their agreement before sharing another person's contact details. The form asks permission to keep your application privately for review; a received confirmation does not mean an employment offer has been made.
+If you also submit a PDF résumé, keep it relevant and remove unnecessary sensitive details. There is no reason to include your Social Insurance Number, banking information, a photograph of identification or private medical records in an initial application. Do not include another person's contact details as a reference without their agreement. The application route should explain how personal information will be used. Read that notice rather than assuming a résumé upload makes every kind of personal document appropriate.
 
 ## Individual applicants do not need to own equipment
 
@@ -102,13 +102,13 @@ Another applicant might have a vehicle and weekday flexibility but be unavailabl
 
 ## Review your details before sending
 
-Check the email address and telephone number carefully. Make sure the city and neighbourhood refer to where you are actually based, and that your preferred areas do not contradict your transportation answer. Look again at the availability description: would someone unfamiliar with your routine know which days and times you mean? Review the experience answer and remove information you did not intend to share.
+Check the email address and telephone number carefully. Make sure the city and neighbourhood refer to where you are actually based, and that your preferred areas do not contradict your transportation answer. Look again at the availability description: would someone unfamiliar with your routine know which days and times you mean? If you attach a résumé, confirm it is the right document and does not include information you intended to remove.
 
 After submission, read the actual confirmation rather than assuming a button click worked. If the form reports an error, follow the page's instructions and keep your details available while you retry. Do not repeatedly submit applications just because a job has not been offered. WorkBC's applicant-rights guidance explains that applicants must not be charged a fee to submit an application or be hired. Be cautious about a message asking for payment or sensitive financial documents during initial recruitment.
 
 ## Apply for Vancouver snow-shovelling work
 
-If the role interests you, use the [application form](/shovelers#apply) and provide a straightforward account of where you are based, when you can help and how you can travel. Keep the submission focused on the work. The questionnaire makes the first review practical. It is not a substitute for discussing an actual assignment and understanding its terms.
+If the role interests you, use the [application form](/shovelers#apply) and provide a straightforward account of where you are based, when you can help and how you can travel. Keep the submission focused on the work. The questionnaire is there to make the first review practical; a private PDF résumé can add relevant background. Neither is a substitute for discussing an actual assignment and understanding its terms.
 
 PlowWow's [Vancouver service page](/vancouver) provides context about the snow-service business, while the [shoveller page](/shovelers) is the application route for individuals. Businesses supplying crews or equipment should use the [contractor application](/contractor-apply). Apply through the form rather than posting your personal details publicly. The next step is a private review and, if appropriate, a conversation about a suitable opportunity—not automatic hiring, guaranteed shifts or permission to begin work.
 
@@ -117,11 +117,11 @@ PlowWow's [Vancouver service page](/vancouver) provides context about the snow-s
 
 ### How do I apply for Vancouver snow-shovelling work?
 
-Use the existing PlowWow shoveller questionnaire and complete the fields shown on that form. Include practical availability and honest experience. A received application is not a job offer.
+Use the PlowWow shoveller form. Name, email, phone number and review consent are required; submit questionnaire experience, a PDF résumé, or both. Location, transport, availability and tools are optional. A received application is not a job offer.
 
 ### Do I need a résumé?
 
-No résumé is needed to use the existing questionnaire. The current public form does not accept résumé uploads. Describe relevant experience in the form and do not include identity, banking or medical documents.
+You can submit questionnaire experience, a private PDF résumé up to 5 MiB, or both. You do not need to provide both. Do not include identity, banking or medical documents.
 
 ### Do I need to drive?
 
