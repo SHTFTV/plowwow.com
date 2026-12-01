@@ -14,7 +14,7 @@ const clients: Company[] = [
   { name: "OPTIONS Management Group", logo: "/partner-logos/options-official.png", width: 1186, height: 304, dark: true },
   { name: "Vancouver Biennale", logo: "/partner-logos/vancouver-biennale-official.svg", width: 1354.06, height: 79.487 },
   { name: "Brinks Security", logo: "/partner-logos/brinks-canada-blue.png", width: 3113, height: 545 },
-  { name: "New Chelsea Society", logo: "/partner-logos/new-chelsea-official.png", width: 605, height: 259 },
+  { name: "Waves Metrotown", logo: "/partner-logos/waves-coffee-official-white.png", width: 600, height: 204, dark: true },
 ];
 
 function CompanyCards({ companies, category }: { companies: Company[]; category: string }) {

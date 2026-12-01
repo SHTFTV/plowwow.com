@@ -1,0 +1,15 @@
+{
+  "reviewedAt": "2026-12-01T02:59:19.924428+00:00",
+  "name": "Waves Metrotown",
+  "relationship": "Owner-identified winter-service client; location-specific display, no chain-wide relationship claim.",
+  "publicPath": "/partner-logos/waves-coffee-official-white.png",
+  "sourceURL": "https://wavescoffee.ca/wp-content/uploads/2024/06/waves-coffee-logo-white.png",
+  "sourcePage": "https://wavescoffee.ca/",
+  "nativeDimensions": [
+    600,
+    204
+  ],
+  "sha256": "d0ea3859c457fa72aeed428d48189610ceee778777298568047738050750c17a",
+  "changes": "None; original logo bytes, CSS contain on dark card only.",
+  "privateCorrespondenceIncluded": false
+}
