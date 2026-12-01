@@ -26,7 +26,7 @@ export default function PropertyManagerBanner() {
                 ))}
         </div>
         <p className="manager-banner-note">Strata and property service coordination across current and past seasons. <Link to="/medical-strata-snow-removal-property-experience">Explore our property experience <span aria-hidden="true">→</span></Link></p>
-        <p className="mt-4 text-sm text-[#111b2a]">Let’s plan your property’s winter. <Link className="font-semibold underline underline-offset-4" to="/snow-removal-calculator">Add your property</Link></p>
+        <p className="mt-4 text-sm text-[#111b2a]">Let’s plan your property’s winter. <a className="font-semibold underline underline-offset-4" href="/snow-removal-calculator">Add your property</a></p>
       </div>
     </section>
   );
