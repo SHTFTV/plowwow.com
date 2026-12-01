@@ -1,0 +1,29 @@
+{
+  "slug": "vancouver-snow-removal-pavement-temperature-documentation-pilot",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Snowy_walk_(3169344669).jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Snowy_walk_%283169344669%29.jpg",
+  "photographer": "Kenny Louie",
+  "photographedAt": "2009-01-02",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "originalDimensions": [
+    2592,
+    1728
+  ],
+  "crop": [
+    0,
+    270,
+    2592,
+    1728
+  ],
+  "outputDimensions": [
+    1600,
+    900
+  ],
+  "brandCapHeight": 67,
+  "changes": "Cropped to16:9, downsampled and own yellow PlowWow.com raster wordmark added; no generated scene or thermal results.",
+  "identity": "Historical Vancouver seawall walkway, illustrative winter pavement context, not customer site or current conditions.",
+  "sourceSha256": "8872bf31615ee17ab9c4804c039f20bd00e61c6b73e75aec3785ca8ca52901cf",
+  "outputSha256": "8323ecac5257dd87d3196505e6d08eafd066b5a5f08e227f3b5fddea98badd91",
+  "publishedAt": "2026-12-01T00:07:04+00:00",
+  "pilotStatus": "Owner commitment to try; no FLIR reply/hardware/partnership/live deployment confirmed."
+}

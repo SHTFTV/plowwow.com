@@ -184,3 +184,10 @@ bunx tsx scripts/bundle-repro.ts --bundle=~/Downloads/repro-bundle.zip
 bun run test          # runs the full vitest suite, including
                       # scripts/gh-annotations.test.ts (filter + cap logic)
 ```
+
+
+## November 30, 2026: pavement-observation pilot article
+
+The owner-authorized original guide is `/vancouver-snow-removal-pavement-temperature-documentation-pilot`. It describes a commitment to try better site notes and timestamped records, with thermal tools only under evaluation. No FLIR reply, hardware, partnership, deployed integration or insurer approval is established. Keep the conditional Edge Pro accuracy limitation; near-zero pavement is outside the cited 5–120°C scene band. Do not convert the proposed pilot into a live service claim.
+
+The same historical Vancouver winter-walkway photograph appears on hero/card/social, with own yellow raster branding and CC BY2.0 attribution. Exact source, native pixels, crop, hashes and status are in `docs/operations/pavement-temperature-pilot-2026-11-30.json`. Existing manual writer, workflows, hiring/private intake and ordinary daily remain unchanged. The related InsuranceBrokers.io guide is shared-IAM further reading, not independent insurer validation. Release verification evidence belongs in owner workspace `outputs/plowwow-pavement-pilot-2026-11-30/`; browser checks remain required before completion.

@@ -75,7 +75,7 @@ export default function HomeBlog() {
                 loading="lazy"
                 width="1280"
                 height="720"
-                className={post.slug === "abbotsford-snow-estimate-sharing-review"
+                className={["abbotsford-snow-estimate-sharing-review", "vancouver-snow-removal-pavement-temperature-documentation-pilot"].includes(post.slug)
                   ? "aspect-video w-full object-contain bg-[#071b35]"
                   : "aspect-video w-full object-cover"}
               />
