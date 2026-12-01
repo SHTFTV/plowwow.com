@@ -56,7 +56,7 @@ export default function HomeBlog() {
       <div className="container">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-8">
           <div>
-            <p className="text-xs uppercase tracking-widest text-primary font-bold mb-3">FROM THE PLOWWOW BLOG</p>
+            <p className="text-xs uppercase tracking-widest text-[#071b35] font-bold mb-3">FROM THE PLOWWOW BLOG</p>
             <h2 id="home-blog-heading" className="text-3xl md:text-5xl font-bold">Fresh tracks. Useful reads.</h2>
             {latest[0] && (
               <p className="mt-4 text-sm font-semibold">
@@ -64,7 +64,7 @@ export default function HomeBlog() {
               </p>
             )}
           </div>
-          <Link to="/blog" className="text-primary font-bold">Explore all stories →</Link>
+          <Link to="/blog" className="text-[#071b35] font-bold">Explore all stories →</Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
           {latest.map((post) => (
@@ -80,7 +80,7 @@ export default function HomeBlog() {
                   : "aspect-video w-full object-cover"}
               />
               <div className="p-5 flex flex-col flex-1">
-                <p className="text-sm font-bold text-primary">
+                <p className="text-sm font-bold text-[#071b35]">
                   Published <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
                 </p>
                 {post.updatedAt && post.updatedAt !== post.publishedAt && (
@@ -88,7 +88,7 @@ export default function HomeBlog() {
                 )}
                 <h3 className="mt-4 text-xl font-bold leading-tight">{post.title}</h3>
                 <p className="mt-3 text-sm text-muted-foreground flex-1">{post.excerpt}</p>
-                <span className="mt-5 text-primary font-semibold">Read the story →</span>
+                <span className="mt-5 text-[#071b35] font-semibold">Read the story →</span>
               </div>
             </Link>
           ))}
