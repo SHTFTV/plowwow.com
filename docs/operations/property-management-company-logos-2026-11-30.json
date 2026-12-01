@@ -1,0 +1,40 @@
+{
+  "site": "PlowWow.com",
+  "reviewedAt": "2026-12-01T01:53:52.058721+00:00",
+  "relationshipHeading": "Property management companies we\u2019ve worked with",
+  "authorization": {
+    "basis": "Direct owner-confirmed authorization in response to the specific question about use of both official logos.",
+    "ownerStatement": "Both authorized\u2014use their official logos.",
+    "scope": [
+      "Associa British Columbia, Inc.",
+      "Macdonald Commercial Real Estate Services Ltd."
+    ],
+    "licenseDocumentInvented": false
+  },
+  "assets": [
+    {
+      "name": "Associa British Columbia, Inc.",
+      "publicPath": "/partner-logos/associa-bc.svg",
+      "sourcePage": "https://www.associabc.ca/",
+      "sourceURL": "https://cdn.prod.website-files.com/62c63cd0b1cd1b42ef132956/62c6463e4d677112e6bda49f_Associa%20British%20Columbia_WhiteGoldRed.svg",
+      "sha256": "ab5f83c9f86fafd24802005ab38c381b12bf039c29de63f576d1adea1db48cb9",
+      "changes": "None; original SVG bytes. CSS contain and dark card background only.",
+      "terms": "https://www.associabc.ca/terms-of-use"
+    },
+    {
+      "name": "Macdonald Commercial Real Estate Services Ltd.",
+      "publicPath": "/partner-logos/macdonald-commercial.svg",
+      "sourcePage": "https://macdonaldcommercial.com/",
+      "sourceURL": "https://macdonaldcommercial.com/wp-content/uploads/2025/04/logo-maccomm-1.svg",
+      "sha256": "e1dfa5729deac8ab82b4057afb0f12a6942e0241cf75d7856be84d5d71c335ec",
+      "changes": "None; original SVG bytes. CSS contain on light card only.",
+      "terms": "https://macdonaldcommercial.com/terms-and-conditions/"
+    }
+  ],
+  "retained": [
+    "/partner-logos/ascent.png",
+    "/partner-logos/citybase.png"
+  ],
+  "publisherOrWorkflowChanges": false,
+  "privateCorrespondenceIncluded": false
+}
