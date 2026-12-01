@@ -20,10 +20,25 @@
     900
   ],
   "brandCapHeight": 67,
-  "changes": "Cropped to16:9, downsampled and own yellow PlowWow.com raster wordmark added; no generated scene or thermal results.",
+  "changes": "Owner-corrected AI-assisted branded editorial composite, using licensed historical photo and approved canonical Wow mascot; native1672x941 cropped1664x936 and downsampled1600x900 without upscaling. Not documentary field evidence.",
   "identity": "Historical Vancouver seawall walkway, illustrative winter pavement context, not customer site or current conditions.",
   "sourceSha256": "8872bf31615ee17ab9c4804c039f20bd00e61c6b73e75aec3785ca8ca52901cf",
-  "outputSha256": "8323ecac5257dd87d3196505e6d08eafd066b5a5f08e227f3b5fddea98badd91",
+  "outputSha256": "516229257bcf513c5f639d75a323261865638b1fcf51d355fa27b00ac08e5161",
   "publishedAt": "2026-12-01T00:07:04+00:00",
-  "pilotStatus": "Owner commitment to try; no FLIR reply/hardware/partnership/live deployment confirmed."
+  "pilotStatus": "Owner commitment to try; no FLIR reply/hardware/partnership/live deployment confirmed.",
+  "previousPhotoOnlyDerivativeSha256": "8323ecac5257dd87d3196505e6d08eafd066b5a5f08e227f3b5fddea98badd91",
+  "outputAsset": "/blog-images/wow-vancouver-pavement-documentation-pilot-v2.jpg",
+  "imagegenNativeDimensions": [
+    1672,
+    941
+  ],
+  "imagegenOutputSha256": "ab67d64b48167cdfd3a8163f84af4fbe39b689aeb0ccfb199348ba8b9c61e986",
+  "imagegenCrop": [
+    4,
+    2,
+    1668,
+    938
+  ],
+  "canonicalMascotAsset": "src/assets/wow-mascot.png",
+  "canonicalMascotSha256": "5648441301275c2b9d33e27cfc2c82bdcfa729136ea60dd32ba8bb449b4f6f80"
 }

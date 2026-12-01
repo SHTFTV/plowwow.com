@@ -12,9 +12,9 @@ Markdown Content:
 
 # Pavement, Not Just Air: A Vancouver Snow-Service Documentation Pilot
 
-![Historical photograph of snow on a Vancouver seawall walkway, with a legible yellow PlowWow.com wordmark](/blog-images/vancouver-snow-removal-pavement-temperature-documentation-pilot.jpg "Historical Vancouver winter walkway")
+![The approved blue Wow mascot with beanie, orange vest and shovel, composited over a historical snowy Vancouver walkway with a yellow PlowWow.com wordmark](/blog-images/wow-vancouver-pavement-documentation-pilot-v2.jpg "Wow-branded historical Vancouver winter-walkway composite")
 
-*Historical Vancouver winter-walkway photograph, January 2, 2009: Kenny Louie / Wikimedia Commons, CC BY 2.0. Cropped, resized and branded by PlowWow. Illustrative context, not a PlowWow customer site, current conditions or a thermal survey.*
+*AI-assisted PlowWow editorial composite using the historical Vancouver winter-walkway photograph, January 2, 2009: Kenny Louie / Wikimedia Commons, CC BY 2.0. Modified with the approved Wow mascot and yellow wordmark. Not an actual crew, customer site, current conditions or thermal survey.*
 
 PlowWow's owner has committed to trying a documentation pilot for Vancouver winter-service observations. The aim is to connect clear site notes with timestamped photographs and to evaluate whether suitable surface-temperature tools could add useful information. This is a proposed pilot, not an announcement that a thermal-camera system is already operating across customer properties. We have asked FLIR for Canadian sales and applications guidance; no reply, equipment purchase, partnership or live integration has been confirmed. The starting point is simpler than a camera: describe the actual place, time, condition, work and follow-up honestly. Air temperature alone does not describe every pavement surface, and a colourful thermal image would not prove that a walkway is ice-free, adequately treated or safe for every user.
 
