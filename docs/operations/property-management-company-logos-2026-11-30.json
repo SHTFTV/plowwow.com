@@ -1,7 +1,7 @@
 {
   "site": "PlowWow.com",
   "reviewedAt": "2026-12-01T01:53:52.058721+00:00",
-  "relationshipHeading": "Property management companies we\u2019ve worked with",
+  "relationshipHeading": "Property managers and winter-service clients we\u2019ve worked with",
   "authorization": {
     "basis": "Direct owner-confirmed authorization in response to the specific question about use of both official logos.",
     "ownerStatement": "Both authorized\u2014use their official logos.",
@@ -29,6 +29,36 @@
       "sha256": "e1dfa5729deac8ab82b4057afb0f12a6942e0241cf75d7856be84d5d71c335ec",
       "changes": "None; original SVG bytes. CSS contain on light card only.",
       "terms": "https://macdonaldcommercial.com/terms-and-conditions/"
+    },
+    {
+      "publicPath": "/partner-logos/dwell-signature-original.png",
+      "sourceURL": "Original company-supplied business signature asset retained by owner",
+      "sha256": "4f0745c882599ff922f371204127bda1fd1111b11aea7050f3b1b42e9d290311",
+      "changes": "Original bytes unchanged; CSS display viewport excludes the dated award badge."
+    },
+    {
+      "publicPath": "/partner-logos/options-official.png",
+      "sourceURL": "https://images.squarespace-cdn.com/content/v1/6827a39b2921a915b9b2cc82/b4c61837-7725-4d7e-bf23-b50b6c240dea/Options+Horizontal+-+Colour.png",
+      "sha256": "b9645d590dd178c08e764483a61b9a5178aa48ced1d55dab9879eedcac5a4a87",
+      "changes": "None; original logo bytes, CSS contain only."
+    },
+    {
+      "publicPath": "/partner-logos/vancouver-biennale-official.svg",
+      "sourceURL": "https://www.vancouverbiennale.com/ (original inline header SVG)",
+      "sha256": "9624f1c31759ff4fec77f531286c8a7f97d7fa3e058efd709195cfb50ab7264f",
+      "changes": "None; original logo bytes, CSS contain only."
+    },
+    {
+      "publicPath": "/partner-logos/brinks-canada-blue.png",
+      "sourceURL": "https://ca.brinks.com/o/brinks-website-theme/images/logos/brinks/brinks-logo-blue.png",
+      "sha256": "aeafe1a14d5d159a3b0361411959cb17e06d36527068ff8e18e2981d1b0f63e7",
+      "changes": "None; original logo bytes, CSS contain only."
+    },
+    {
+      "publicPath": "/partner-logos/new-chelsea-official.png",
+      "sourceURL": "https://newchelsea.ca/wp-content/uploads/2020/03/teal-black-logo.png",
+      "sha256": "4f5d69ffd8505eceb1be280baa204dc0536c77f2921c3eada651f095cd3d9986",
+      "changes": "None; original logo bytes, CSS contain only."
     }
   ],
   "retained": [
@@ -36,5 +66,30 @@
     "/partner-logos/citybase.png"
   ],
   "publisherOrWorkflowChanges": false,
-  "privateCorrespondenceIncluded": false
+  "privateCorrespondenceIncluded": false,
+  "expandedRosterReviewedAt": "2026-12-01T02:28:45.563978+00:00",
+  "groups": {
+    "propertyManagement": [
+      "Ascent Real Estate Management",
+      "Citybase Management Ltd.",
+      "Associa British Columbia, Inc.",
+      "Macdonald Commercial Real Estate Services Ltd.",
+      "Dwell Property Management"
+    ],
+    "otherWinterServiceClients": [
+      "OPTIONS Management Group",
+      "Vancouver Biennale",
+      "Dollar Tile Distributors Ltd.",
+      "Brinks Security",
+      "New Chelsea Society"
+    ]
+  },
+  "relationshipScope": "Selected current and past work for specific properties and seasons; no claim all are current contracts.",
+  "brinksAuthorization": {
+    "ownerStatement": "Yes\u2014include the Brinks logo",
+    "basis": "Direct owner authorization; official Canadian brand independently matched to serviced business. No licence document invented."
+  },
+  "plainNameOnly": {
+    "Dollar Tile Distributors Ltd.": "Authentic artwork not recovered; unrelated DalTile artwork excluded."
+  }
 }

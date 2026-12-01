@@ -196,3 +196,7 @@ The same clearly labelled AI-assisted editorial composite appears on hero/card/s
 ## Verified property-management company strip
 
 The homepage lists Ascent, Citybase, Associa British Columbia and Macdonald Commercial under a current/past-work heading. Existing Ascent/Citybase artwork is preserved. The owner explicitly confirmed authorization for the two added official logos; unchanged vector assets and exact official-source hashes are recorded in `docs/operations/property-management-company-logos-2026-11-30.json`. Associa uses a dark card and Macdonald a light card without recolouring or redrawing either mark. No licence document or broader endorsement is invented. The property-calculator CTA remains a native navigation link.
+
+### Verified winter-service relationships — November 30, 2026
+
+The homepage lists five property-management companies and five other winter-service clients, accurately separating roles and current/past work. Dollar Tile is a name-only entry because authentic artwork was not recovered. Original logo provenance and owner-confirmed artwork authorizations are retained in `docs/operations/property-management-company-logos-2026-11-30.json`; private correspondence is not published. The calculator CTA remains native navigation. No publishing workflow, intake or article changes accompany this roster update.
