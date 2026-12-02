@@ -39,6 +39,14 @@ export async function fetchPublicPosts(slug?: string, signal?: AbortSignal) {
     if (!response.ok) throw new Error(`Public posts API returned ${response.status}`);
     const page = await response.json() as PostSummary[];
     posts.push(...page.filter((post) => validPostSlug(post.slug)));
-    if (slug || page.length < pageSize) return posts.map((post) => reviewed.find((entry) => entry.slug === post.slug) ?? post);
+    if (slug || page.length < pageSize) return posts.map((post) => {
+      const selected = reviewed.find((entry) => entry.slug === post.slug) ?? post;
+      if (selected.slug !== "keep-steps-ramps-ice-free-seniors") return selected;
+
+      return {
+        ...selected,
+        image_url: "https://www.plowwow.com/blog-images/keep-steps-ramps-ice-free-seniors.jpg",
+      };
+    });
   }
 }
