@@ -11,6 +11,7 @@ const BASE = "https://www.plowwow.com";
 const PATH = "/intelligence";
 const URL_ABS = `${BASE}${PATH}`;
 const OG_IMAGE = `${BASE}/og/snow-intelligence-beta.jpg`;
+const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJjZPHvkHOiGoR_5kblJU9T-4";
 
 const setMeta = (name: string, content: string) => {
   let el = document.querySelector(`meta[name="${name}"]`) as HTMLMetaElement | null;
@@ -107,7 +108,22 @@ const Intelligence = () => {
   return (
     <div className="min-h-screen">
       <TopBar />
-      <Navbar />
+      <div className="sticky top-0 z-50">
+        <Navbar />
+        <aside aria-label="Share feedback about PlowWow" className="bg-amber-300 text-slate-950">
+          <div className="container flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-2">
+            <strong>Your feedback matters to us.</strong>
+            <a
+              className="rounded-md bg-slate-950 px-3 py-1.5 font-bold text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              href={GOOGLE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Leave PlowWow a Google review
+            </a>
+          </div>
+        </aside>
+      </div>
       <main id="main-content" tabIndex={-1}>
         <BetaOverview />
       </main>
