@@ -17,6 +17,18 @@ When winter hits **Kensington-Cedar Cottage**, Vancouver, strata councils, prope
 
 ![PlowWow mascot waving on a plowed Kensington-Cedar Cottage street in Vancouver at blue dawn with character homes, snow-covered Trout Lake trees and Kingsway storefronts behind](/blog-images/kensington-cedar-cottage-vancouver-strata-commercial-snow-removal.jpg "Kensington-Cedar Cottage Vancouver strata and commercial snow removal by PlowWow")
 
+## Cedar Cottage Apartments on Kingsway
+
+Cedar Cottage Apartments brought PlowWow back for snow removal and ice salting for the 2026–27 winter season.
+
+> Colin has been handling our snow removal services for the past 6–7 seasons, and they have been extremely reliable year after year. The crew is always on time, does a thorough job, and keeps our snow removal costs consistent, which is very important for budgeting. Communication is excellent and service quality never slips, even during heavy snowfall. I highly recommend Colin and his team to anyone looking for dependable commercial snow removal.
+
+— Arturo Neyra, Manager, Cedar Cottage Apartments · December 2025
+
+![Snow-covered Kingsway beside a cleared sidewalk and an apartment frontage](/images/cedar-cottage-kingsway-winter-illustration.jpg)
+
+*AI-generated illustration of winter conditions on Kingsway in Vancouver.*
+
 ## Why Kensington-Cedar Cottage Snow Removal Is Different
 
 Kensington-Cedar Cottage is one of Vancouver's largest and most varied neighbourhoods, and that variety drives how snow and ice must be handled:

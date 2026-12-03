@@ -336,9 +336,14 @@ const CityPage = () => {
                 <p className="leading-relaxed text-muted-foreground">
                   Cedar Cottage Apartments brought PlowWow back for snow removal and ice salting for the 2026–27 winter season.
                 </p>
-                <Link className="mt-4 inline-block font-bold underline underline-offset-4" to="/vancouver/quote">
-                  Request a Vancouver snow removal quote
-                </Link>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                  <Link className="font-bold underline underline-offset-4" to="/kensington-cedar-cottage-vancouver-strata-commercial-snow-removal">
+                    Read Arturo’s testimonial
+                  </Link>
+                  <Link className="font-bold underline underline-offset-4" to="/vancouver/quote">
+                    Request a Vancouver snow removal quote
+                  </Link>
+                </div>
               </div>
               <figure className="min-w-0">
                 <img
