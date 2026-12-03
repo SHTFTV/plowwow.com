@@ -324,9 +324,37 @@ const CityPage = () => {
 
         {isVancouver && <section className="container pb-12" aria-labelledby="vancouver-past-work-heading">
           <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
-            <h2 id="vancouver-past-work-heading" className="text-2xl font-black mb-3">Past Vancouver strata work</h2>
+            <h2 id="vancouver-past-work-heading" className="text-2xl font-black mb-3">Vancouver property experience</h2>
             <p className="text-muted-foreground leading-relaxed">PlowWow’s past strata work includes University Gate in Vancouver’s UBC area and an East Georgia strata property. Pedestrian work at those properties included front and rear routes and internal shared sidewalks. Each winter’s renewal is confirmed separately.</p>
             <Link className="inline-block mt-4 font-bold underline" to="/medical-strata-snow-removal-property-experience">Read our property experience →</Link>
+
+            <article className="mt-6 grid items-center gap-6 border-t border-border pt-6 md:grid-cols-2 md:gap-8" aria-labelledby="cedar-cottage-work-heading">
+              <div>
+                <h3 id="cedar-cottage-work-heading" className="mb-3 text-xl font-black md:text-2xl">
+                  Cedar Cottage Apartments on Kingsway
+                </h3>
+                <p className="leading-relaxed text-muted-foreground">
+                  Cedar Cottage Apartments brought PlowWow back for snow removal and ice salting for the 2026–27 winter season.
+                </p>
+                <Link className="mt-4 inline-block font-bold underline underline-offset-4" to="/vancouver/quote">
+                  Request a Vancouver snow removal quote
+                </Link>
+              </div>
+              <figure className="min-w-0">
+                <img
+                  src="/images/cedar-cottage-kingsway-winter-illustration.jpg"
+                  alt="Snow-covered Kingsway beside a cleared sidewalk and an apartment frontage"
+                  width={1280}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto w-full rounded-xl"
+                />
+                <figcaption className="mt-2 text-sm text-muted-foreground">
+                  AI-generated illustration of winter conditions on Kingsway in Vancouver.
+                </figcaption>
+              </figure>
+            </article>
           </div>
         </section>}
 
