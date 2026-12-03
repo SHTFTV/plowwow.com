@@ -1,7 +1,9 @@
 {
   "buildCommand": "npm run build && node scripts/prepare-vercel-blog.mjs",
   "functions": {
-    "api/public-blog.ts": { "includeFiles": ".blog-runtime/**" }
+    "api/public-blog.ts": {
+      "includeFiles": ".blog-runtime/**"
+    }
   },
   "redirects": [
     {
@@ -1996,6 +1998,70 @@
     {
       "source": "/p/kw-5593",
       "destination": "/p/kw-5593/index.html"
+    },
+    {
+      "source": "/p/6479-selma-avenue",
+      "destination": "/p/6479-selma-avenue/index.html"
+    },
+    {
+      "source": "/p/5848-olive-avenue",
+      "destination": "/p/5848-olive-avenue/index.html"
+    },
+    {
+      "source": "/p/5885-olive-avenue",
+      "destination": "/p/5885-olive-avenue/index.html"
+    },
+    {
+      "source": "/p/6152-kathleen-avenue",
+      "destination": "/p/6152-kathleen-avenue/index.html"
+    },
+    {
+      "source": "/p/570-east-8th-avenue",
+      "destination": "/p/570-east-8th-avenue/index.html"
+    },
+    {
+      "source": "/p/968-kingsway",
+      "destination": "/p/968-kingsway/index.html"
+    },
+    {
+      "source": "/p/1026-commercial-drive",
+      "destination": "/p/1026-commercial-drive/index.html"
+    },
+    {
+      "source": "/p/2272-dundas-street",
+      "destination": "/p/2272-dundas-street/index.html"
+    },
+    {
+      "source": "/p/4696-west-10th-avenue",
+      "destination": "/p/4696-west-10th-avenue/index.html"
+    },
+    {
+      "source": "/p/1721-east-georgia-street",
+      "destination": "/p/1721-east-georgia-street/index.html"
+    },
+    {
+      "source": "/p/7360-137-street",
+      "destination": "/p/7360-137-street/index.html"
+    },
+    {
+      "source": "/p/18758-96-avenue",
+      "destination": "/p/18758-96-avenue/index.html"
+    },
+    {
+      "source": "/p/15353-17-avenue",
+      "destination": "/p/15353-17-avenue/index.html"
+    },
+    {
+      "source": "/p/301-east-columbia-street",
+      "destination": "/p/301-east-columbia-street/index.html"
+    },
+    {
+      "source": "/p/2185-wilson-avenue",
+      "destination": "/p/2185-wilson-avenue/index.html"
+    },
+    {
+      "source": "/p/example",
+      "destination": "/p/example/index.html"
     }
   ]
 }

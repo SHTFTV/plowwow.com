@@ -125,6 +125,14 @@ const Intelligence = () => {
         </aside>
       </div>
       <main id="main-content" tabIndex={-1}>
+        <section className="border-b bg-slate-50" aria-label="Example building page">
+          <div className="container flex flex-wrap items-center justify-between gap-3 py-4">
+            <p>See what residents see when they scan a PlowWow sign.</p>
+            <a className="font-bold text-slate-950 underline underline-offset-4" href="/p/example">
+              View an example building page
+            </a>
+          </div>
+        </section>
         <BetaOverview />
       </main>
       <Footer />
