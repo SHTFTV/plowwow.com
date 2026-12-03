@@ -9,7 +9,7 @@ const HowItWorks = () => {
   ];
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20">
+    <section className="pt-12 pb-16 sm:py-16 lg:py-20">
       <div className="container">
         <h2 className="mb-8 text-center text-3xl text-foreground sm:mb-12 md:text-4xl">How PlowWow Works</h2>
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-4 lg:gap-8">

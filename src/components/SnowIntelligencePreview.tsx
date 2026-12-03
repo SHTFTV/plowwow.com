@@ -8,6 +8,9 @@ const serviceStates = [
     active: "border-red-300 bg-red-50 text-red-950",
     timing: "Arrival estimate pending",
     update: "The crew is preparing the route.",
+    showCrew: false,
+    mapAlt: "Illustrated overhead view of an example building entrance, with no crew truck on the approach",
+    mapCaption: "Example property · no crew on the approach",
   },
   {
     id: "on-the-way",
@@ -16,6 +19,9 @@ const serviceStates = [
     active: "border-amber-400 bg-amber-100 text-amber-950",
     timing: "Approx. 20 minutes",
     update: "The crew is on the approach road. The estimate can change with road conditions.",
+    showCrew: true,
+    mapAlt: "Illustration of a snowplow on an example approach road near a serviced property",
+    mapCaption: "Example truck location · 6:45 a.m.",
   },
   {
     id: "complete",
@@ -24,6 +30,9 @@ const serviceStates = [
     active: "border-emerald-300 bg-emerald-50 text-emerald-950",
     timing: "Visit finished at 7:05 a.m.",
     update: "The front walkway, entrance and parkade approach were serviced.",
+    showCrew: false,
+    mapAlt: "Illustrated overhead view of an example building entrance after the visit, with no crew truck on the approach",
+    mapCaption: "Example property · visit finished at 7:05 a.m.",
   },
 ] as const;
 
@@ -38,7 +47,7 @@ export default function SnowIntelligencePreview() {
   const [status, setStatus] = useState<ServiceState>(serviceStates[1]);
 
   return (
-    <section id="snow-intelligence-demo" data-nosnippet="" aria-labelledby="snow-intelligence-preview-title" className="scroll-mt-24 bg-slate-950 py-10 text-white sm:py-12">
+    <section id="snow-intelligence-demo" data-nosnippet="" aria-labelledby="snow-intelligence-preview-title" className="scroll-mt-24 bg-slate-950 pb-16 pt-10 text-white sm:py-12">
       <div className="mx-auto max-w-[1232px] px-4">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -144,23 +153,31 @@ export default function SnowIntelligencePreview() {
               ))}
             </div>
             <figure>
-              <div className="relative overflow-hidden rounded-xl bg-slate-900">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-slate-900">
                 <img
                   src="/property-signs/home-demo-truck.jpg"
-                  alt="Illustration of a snowplow on an example approach road near a serviced property"
+                  alt={status.mapAlt}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[16/9] w-full object-cover"
+                  data-map-view={status.showCrew ? "approach" : "building"}
+                  className={
+                    status.showCrew
+                      ? "h-full w-full object-cover"
+                      // Frame the entrance. The example truck sits left of x=400 in the 1100px photo.
+                      : "absolute top-0 left-[-57.14%] h-auto w-[157.14%] max-w-none"
+                  }
                 />
-                <span aria-hidden="true" className="absolute left-[20%] top-[48%] flex -translate-x-1/2 -translate-y-full items-center gap-1 rounded-full bg-slate-950 px-2 py-1 text-xs font-bold text-white">
-                  <span className="h-2 w-2 rounded-full bg-amber-300" />
-                  Crew
-                </span>
+                {status.showCrew && (
+                  <span data-testid="example-crew-pin" aria-hidden="true" className="absolute left-[20%] top-[48%] flex -translate-x-1/2 -translate-y-full items-center gap-1 rounded-full bg-slate-950 px-2 py-1 text-xs font-bold text-white">
+                    <span className="h-2 w-2 rounded-full bg-amber-300" />
+                    Crew
+                  </span>
+                )}
                 <span aria-hidden="true" className="absolute left-[77%] top-[24%] -translate-x-1/2 -translate-y-full rounded-full bg-slate-950 px-2 py-1 text-xs font-bold text-white">
                   Building
                 </span>
               </div>
-              <figcaption className="mt-2 text-xs text-slate-600">Example truck location · 6:45 a.m.</figcaption>
+              <figcaption className="mt-2 text-xs text-slate-600">{status.mapCaption}</figcaption>
             </figure>
             <div role="status" className={`mt-3 rounded-xl border px-3 py-2.5 ${status.active}`}>
               <p className="text-base font-extrabold">{status.timing}</p>

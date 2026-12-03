@@ -12,7 +12,7 @@ const experience = [
 ];
 export default function PropertyExperience() {
   const [paused, setPaused] = useState(false);
-  return <section className="property-experience py-12 md:py-16" aria-labelledby="property-experience-heading">
+  return <section className="property-experience pt-12 pb-16 md:py-16" aria-labelledby="property-experience-heading">
     <div className="container">
       <div className="flex flex-wrap items-end justify-between gap-6 mb-7">
         <div className="max-w-2xl"><p className="text-primary font-bold text-xs tracking-widest uppercase mb-3">Proud to be part of your winter team</p>

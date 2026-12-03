@@ -13,14 +13,14 @@ const LANGLEY_READINESS_PATH = "/langley-cold-nights-contract-salt-supply-novemb
 
 /**
  * One persistent PlowWow contact floater for the whole site.
- * Calculator and residential pages start compact so their primary action stays visible.
+ * Homepage, calculator, and residential pages start compact so the primary content stays visible.
  */
 function startsCompact(pathname: string) {
-  const path = pathname.replace(/\/+$/, "");
+  const path = pathname.replace(/\/+$/, "") || "/";
   // Keep the latest planning guides unobstructed on phones.
   const storyOnPhone = (path === "/abbotsford-snow-estimate-sharing-review" || path === "/blog/abbotsford-snow-estimate-sharing-review" || path.startsWith("/polar-vortex-") || path.startsWith("/blog/polar-vortex-")) &&
     typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
-  return storyOnPhone || path === LANGLEY_READINESS_PATH || path === "/residential-snow-removal" || path === "/quote" || path.startsWith("/quote/") || /\/quote$/.test(path) || path === "/metro-vancouver-online-snow-removal-calculator";
+  return storyOnPhone || path === "/" || path === LANGLEY_READINESS_PATH || path === "/residential-snow-removal" || path === "/quote" || path.startsWith("/quote/") || /\/quote$/.test(path) || path === "/metro-vancouver-online-snow-removal-calculator";
 }
 
 export default function PlowWowBot() {
