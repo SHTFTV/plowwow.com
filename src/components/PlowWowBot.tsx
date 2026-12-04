@@ -9,7 +9,10 @@ const SMS_HREF = "sms:+16047611518";
 const EMAIL = "wow@plowwow.com";
 const EMAIL_HREF = "mailto:wow@plowwow.com";
 const REVIEWS_URL = "https://www.google.com/search?q=PlowWow+snow+removal+Vancouver";
-const LANGLEY_READINESS_PATH = "/langley-cold-nights-contract-salt-supply-november-2026";
+const inlineContactPaths = new Set([
+  "/langley-cold-nights-contract-salt-supply-november-2026",
+  "/blog/what-is-trigger-depth-snow-removal-contract",
+]);
 
 /**
  * One persistent PlowWow contact floater for the whole site.
@@ -20,12 +23,12 @@ function startsCompact(pathname: string) {
   // Keep the latest planning guides unobstructed on phones.
   const storyOnPhone = (path === "/abbotsford-snow-estimate-sharing-review" || path === "/blog/abbotsford-snow-estimate-sharing-review" || path.startsWith("/polar-vortex-") || path.startsWith("/blog/polar-vortex-")) &&
     typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
-  return storyOnPhone || path === "/" || path === LANGLEY_READINESS_PATH || path === "/residential-snow-removal" || path === "/quote" || path.startsWith("/quote/") || /\/quote$/.test(path) || path === "/metro-vancouver-online-snow-removal-calculator";
+  return storyOnPhone || path === "/" || inlineContactPaths.has(path) || path === "/residential-snow-removal" || path === "/quote" || path.startsWith("/quote/") || /\/quote$/.test(path) || path === "/metro-vancouver-online-snow-removal-calculator";
 }
 
 export default function PlowWowBot() {
   const location = useLocation();
-  const contactInDocumentFlow = location.pathname.replace(/\/+$/, "") === LANGLEY_READINESS_PATH;
+  const contactInDocumentFlow = inlineContactPaths.has(location.pathname.replace(/\/+$/, ""));
   const [visible, setVisible] = useState(!startsCompact(location.pathname));
 
   useEffect(() => {

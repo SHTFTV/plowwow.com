@@ -5,10 +5,12 @@ import PlowWowBot from "../components/PlowWowBot";
 
 afterEach(cleanup);
 
-describe("Langley readiness article contact access", () => {
+describe("Planning article contact access", () => {
   for (const path of [
     "/langley-cold-nights-contract-salt-supply-november-2026",
     "/langley-cold-nights-contract-salt-supply-november-2026/",
+    "/blog/what-is-trigger-depth-snow-removal-contract",
+    "/blog/what-is-trigger-depth-snow-removal-contract/",
   ]) {
     it(`keeps ${path} unobstructed until contact is requested`, () => {
       render(<MemoryRouter initialEntries={[path]}><PlowWowBot /></MemoryRouter>);
