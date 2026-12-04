@@ -41,6 +41,13 @@ export async function fetchPublicPosts(slug?: string, signal?: AbortSignal) {
     posts.push(...page.filter((post) => validPostSlug(post.slug)));
     if (slug || page.length < pageSize) return posts.map((post) => {
       const selected = reviewed.find((entry) => entry.slug === post.slug) ?? post;
+      if (selected.slug === "what-is-trigger-depth-snow-removal-contract") {
+        return {
+          ...selected,
+          image_url: "https://www.plowwow.com/blog-images/what-is-trigger-depth-snow-removal-contract.jpg",
+          image_alt: "Illustration of Wow in his orange PlowWow.com safety vest beside a snowplow on a snowy driveway.",
+        };
+      }
       if (selected.slug !== "keep-steps-ramps-ice-free-seniors") return selected;
 
       return {

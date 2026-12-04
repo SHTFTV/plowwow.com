@@ -12,7 +12,6 @@ import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import SkilledTeamProjects from "@/components/SkilledTeamProjects";
 import OnlineQuoteCard from "@/components/OnlineQuoteCard";
-import SnowIntelligencePreview from "@/components/SnowIntelligencePreview";
 import HomeBlog from "@/components/HomeBlog";
 
 import PropertyManagerBanner from "@/components/PropertyManagerBanner";
@@ -27,7 +26,6 @@ const Index = () => {
     <main id="main-content" tabIndex={-1}>
     <Hero />
     <OnlineQuoteCard />
-    <SnowIntelligencePreview />
     <PropertyExperience />
     <Services />
     <HomeBlog />

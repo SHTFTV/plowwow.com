@@ -3,6 +3,9 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { PostSummary, PublicPost } from "../lib/public-posts";
 
+const triggerDepthSlug = "what-is-trigger-depth-snow-removal-contract";
+const wideHeroSlugs = new Set(["how-to-shovel-snow-safely-back-heart", triggerDepthSlug]);
+
 export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
   return <div id="public-blog-posts">
     {posts.length > 0 && (
@@ -10,7 +13,7 @@ export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
             <a key={post.slug} href={`/blog/${post.slug}`} className="overflow-hidden rounded-xl border bg-card text-card-foreground hover:border-primary">
-              <img src={post.image_url} alt={post.image_alt ?? ""} loading="lazy" className={post.slug === "how-to-shovel-snow-safely-back-heart" ? "aspect-video w-full object-contain" : "aspect-[3/2] w-full object-cover"} />
+              <img src={post.image_url} alt={post.image_alt ?? ""} loading="lazy" className={wideHeroSlugs.has(post.slug) ? "aspect-video w-full object-contain" : "aspect-[3/2] w-full object-cover"} />
               <div className="p-5">
                 <h2 className="text-xl font-bold">{post.title}</h2>
                 {post.excerpt && <p className="mt-2 text-muted-foreground">{post.excerpt}</p>}
@@ -25,6 +28,7 @@ export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
 
 export function PublicPostArticle({ post }: { post: PublicPost }) {
   const sources = (post.sources ?? []).filter(({ url }) => /^https?:\/\//i.test(url));
+  const wideHero = wideHeroSlugs.has(post.slug);
   return (
     <main id="main-content" tabIndex={-1} className="py-12">
       <article>
@@ -34,7 +38,10 @@ export function PublicPostArticle({ post }: { post: PublicPost }) {
           <time dateTime={post.published_at} className="text-muted-foreground">
             {new Intl.DateTimeFormat("en-CA", { dateStyle: "long", timeZone: "America/Vancouver" }).format(new Date(post.published_at))}
           </time>
-          <img src={post.image_url} alt={post.image_alt ?? ""} width={post.slug === "how-to-shovel-snow-safely-back-heart" ? 1600 : 1536} height={post.slug === "how-to-shovel-snow-safely-back-heart" ? 900 : 1024} className="my-8 w-full rounded-xl" fetchPriority="high" />
+          <figure className="my-8">
+            <img src={post.image_url} alt={post.image_alt ?? ""} width={wideHero ? 1600 : 1536} height={wideHero ? 900 : 1024} className="w-full rounded-xl" fetchPriority="high" />
+            {post.slug === triggerDepthSlug && <figcaption className="mt-2 text-sm text-muted-foreground">Original AI illustration by PlowWow</figcaption>}
+          </figure>
         </header>
         <div className="container prose prose-slate dark:prose-invert lg:prose-lg !max-w-3xl">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.body_md}</ReactMarkdown>
