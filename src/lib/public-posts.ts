@@ -41,6 +41,13 @@ export async function fetchPublicPosts(slug?: string, signal?: AbortSignal) {
     posts.push(...page.filter((post) => validPostSlug(post.slug)));
     if (slug || page.length < pageSize) return posts.map((post) => {
       const selected = reviewed.find((entry) => entry.slug === post.slug) ?? post;
+      if (selected.slug === "prepare-driveway-before-first-snow") {
+        return {
+          ...selected,
+          image_url: "https://www.plowwow.com/blog-images/prepare-driveway-before-first-snow-branded-wow-v2.jpg",
+          image_alt: "Original AI-generated illustration of Wow with visible PlowWow.com lettering on his orange vest beside driveway marker stakes and a curb drain.",
+        };
+      }
       if (selected.slug === "when-should-businesses-book-snow-clearing") {
         return {
           ...selected,

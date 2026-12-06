@@ -12,6 +12,12 @@ Every new article requires source identity/date/fact review, prior-publication/s
 
 Apply canonical Wow + relevant equipment/subject + YELLOW PlowWow wordmark. Use src/assets/wow-mascot.png as identity input; one Wow, no replacement mascot. Final hero 1600×900 without upscaling. Label original AI illustration, never documentary footage. Review article, homepage/blog card and centered social crop on desktop/phone; keep whole artwork visible and badges outside it. Preserve the single shared skinny banner. Existing scoped SOTs remain authoritative for their articles.
 
+### Mascot clothing branding check
+
+Owner correction, December 6, 2026: the exact text **PlowWow.com must be clearly legible on Wow's own chest/vest**, both in the full final image and at the rendered blog-card size. A headline or logo elsewhere in the image does not satisfy this requirement. Do not publish a blank, obscured, misspelled or unreadable vest. Inspect the final image and the rendered article/card, then record the clothing-branding review with the approved image hash.
+
+Before selecting the image to approve or correct, check the live `/blog` feed and the current dynamic `/blog/<slug>` article as well as `/blog-index.json`. The static index does not include every database-backed daily post. Confirm the actual current article and its image URL so a correction cannot be mistakenly applied to an older static article.
+
 ## This SIMA item
 
 Source: https://resources.sima.org/snow-and-ice-resource-center/asset-check-is-your-equipment-ready-for-winter . Publisher SIMA; byline Snow Business Magazine; metadata publication November 12, 2026, 16:00:45 UTC. Page title “Asset check! Is your equipment ready for winter?”; visible title “Last-minute asset check”. Full exact page reviewed; no explicit sponsored/paid-promotion marker observed. Source photo and article text not reused. Short attributed paraphrase plus independent property-manager continuity commentary; no source endorsement implied.

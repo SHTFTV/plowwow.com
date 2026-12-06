@@ -1,0 +1,39 @@
+{
+  "article": "prepare-driveway-before-first-snow",
+  "canonical": "https://www.plowwow.com/blog/prepare-driveway-before-first-snow",
+  "correction_date": "2026-12-06",
+  "reason": "Owner reported repeated omission of PlowWow branding from Wow's featured-image clothing. The live December 6 driveway-preparation image had a blank orange vest.",
+  "prior_image": {
+    "url": "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/prepare-driveway-before-first-snow.png",
+    "sha256": "62aad4c80f54796f9ffb31a2e970f14315607051ed05873f615ba252497dba34"
+  },
+  "replacement": {
+    "path": "public/blog-images/prepare-driveway-before-first-snow-branded-wow-v2.jpg",
+    "width": 1600,
+    "height": 900,
+    "bytes": 789906,
+    "sha256": "0c15115fd1d30512c021162946dcd2865007850b07ec7ca077128c0ea0d557ca",
+    "method": "Built-in imagegen precise-object edit using the current live image and canonical src/assets/wow-mascot.png reference; mechanical downscale/contain conversion to JPG, without upscaling.",
+    "prompt": "Use case: precise-object-edit.\nAsset type: PlowWow featured editorial image, correction of missing branding.\nInput image 1 is the EDIT TARGET: the existing driveway-preparation scene with Wow kneeling, orange blank safety vest, shovel, curb drain and orange marker poles. Input image 2 is a BRAND REFERENCE ONLY: the canonical Wow mascot and exact chest wordmark.\nPrimary request: change only the missing wordmark on the target mascot's chest. Add the exact brand lettering \"PlowWow\" in large bright yellow with a strong dark outline, and \".com\" immediately beneath in white with a strong dark outline, faithfully matching the wordmark on reference image 2. Spell exactly P-l-o-w-W-o-w and .-c-o-m. Center it prominently across Wow's chest and orange vest, naturally following the body surface. It must be crisp, unmistakable, and large enough to read when the whole image is reduced to blog-card size. Leave all letters unobstructed by shovel, hands, or vest seams.\nPreserve invariants: keep the target mascot's identity, face, expression, blue knit hat, kneeling pose, thumb-up hand, shovel, orange vest, yellow boots, composition, driveway, marker poles, drain, house, trees, mountains, lighting, colors, perspective, and photographic background exactly as shown. Preserve the original landscape framing and every important object. One mascot only.\nDo not replace the scene or mascot pose with the reference. Do not put the logo elsewhere instead of on the chest. No separate headline, caption, unrelated lettering, extra mascot, or watermarks. This is a precise brand repair, not a redesign. Opaque background."
+  },
+  "visual_acceptance": {
+    "full_hero": "PASS: yellow PlowWow and white .com are legible on Wow's own orange chest/vest.",
+    "card_400x225": "PASS: both PlowWow and .com remain plainly legible on the vest.",
+    "social_1_91": "PASS: lettering and essential mascot, shovel, markers and drain remain visible.",
+    "identity_and_scene": "PASS: one canonical Wow and the original driveway scene preserved.",
+    "independent_review": "PASS"
+  },
+  "validation": {
+    "reviewed_image_hashes": "PASS: all 35 reviewed image hashes match.",
+    "live_data_adapter": "PASS: detail and list fetches both return the corrected URL for the exact current slug.",
+    "published_at_preserved": "2026-12-06T14:00:00+00:00",
+    "diff_check": "PASS",
+    "vite_build": "PASS: production client bundle built successfully."
+  },
+  "scope": "One published image and alt text, correct 16:9 presentation and visible AI-illustration caption; persistent publishing-standard clarification. Existing December 5 and earlier overrides preserved. No article body or publication-date change.",
+  "automation_limit": "Source generator settings were not changed. The documented clothing-branding acceptance check and reviewed-byte hash do not perform automatic visual/OCR recognition.",
+  "release": {
+    "base_commit": "50bedb340c2bdb631d93c6f1c5d8e727ec086e62",
+    "state": "Prepared for existing Git-triggered production deployment; live verification follows deployment."
+  }
+}

@@ -4,7 +4,8 @@ import remarkGfm from "remark-gfm";
 import type { PostSummary, PublicPost } from "../lib/public-posts";
 
 const triggerDepthSlug = "what-is-trigger-depth-snow-removal-contract";
-const wideHeroSlugs = new Set(["how-to-shovel-snow-safely-back-heart", triggerDepthSlug]);
+const drivewayPreparationSlug = "prepare-driveway-before-first-snow";
+const wideHeroSlugs = new Set(["how-to-shovel-snow-safely-back-heart", triggerDepthSlug, drivewayPreparationSlug]);
 
 export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
   return <div id="public-blog-posts">
@@ -40,7 +41,7 @@ export function PublicPostArticle({ post }: { post: PublicPost }) {
           </time>
           <figure className="my-8">
             <img src={post.image_url} alt={post.image_alt ?? ""} width={wideHero ? 1600 : 1536} height={wideHero ? 900 : 1024} className="w-full rounded-xl" fetchPriority="high" />
-            {post.slug === triggerDepthSlug && <figcaption className="mt-2 text-sm text-muted-foreground">Original AI illustration by PlowWow</figcaption>}
+            {(post.slug === triggerDepthSlug || post.slug === drivewayPreparationSlug) && <figcaption className="mt-2 text-sm text-muted-foreground">Original AI illustration by PlowWow</figcaption>}
           </figure>
         </header>
         <div className="container prose prose-slate dark:prose-invert lg:prose-lg !max-w-3xl">
