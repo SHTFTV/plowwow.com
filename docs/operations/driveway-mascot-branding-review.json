@@ -28,12 +28,104 @@
     "live_data_adapter": "PASS: detail and list fetches both return the corrected URL for the exact current slug.",
     "published_at_preserved": "2026-12-06T14:00:00+00:00",
     "diff_check": "PASS",
-    "vite_build": "PASS: production client bundle built successfully."
+    "vite_build": "PASS: production client bundle built successfully.",
+    "live_http": {
+      "reported_release_commit": "b45d18a5301bf9fdc8184206f1a72324bf872bba",
+      "reported_deployment_id": "dpl_83x1NFyQsmQHenVGNUhaWSjf4DX6",
+      "target_slug": "prepare-driveway-before-first-snow",
+      "asset_checks": [
+        {
+          "url": "https://www.plowwow.com/blog-images/prepare-driveway-before-first-snow-branded-wow-v2.jpg",
+          "final_url": "https://www.plowwow.com/blog-images/prepare-driveway-before-first-snow-branded-wow-v2.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 789906,
+          "sha256": "0c15115fd1d30512c021162946dcd2865007850b07ec7ca077128c0ea0d557ca",
+          "checked_at_utc": "2026-12-06T16:36:44.599891+00:00",
+          "attempt": 1,
+          "expected_sha256": "0c15115fd1d30512c021162946dcd2865007850b07ec7ca077128c0ea0d557ca",
+          "expected_bytes": 789906,
+          "matches_approved_image": true
+        }
+      ],
+      "checks": {
+        "article": {
+          "url": "https://www.plowwow.com/blog/prepare-driveway-before-first-snow",
+          "final_url": "https://www.plowwow.com/blog/prepare-driveway-before-first-snow",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 31196,
+          "sha256": "24cd611b04c9f7990d2efc69057b664087e15823e7ad7008c90f22e832f45d22",
+          "corrected_image_url_present": true,
+          "old_target_image_url_absent": true,
+          "corrected_rendered_imgs": [
+            {
+              "src": "https://www.plowwow.com/blog-images/prepare-driveway-before-first-snow-branded-wow-v2.jpg",
+              "alt": "Original AI-generated illustration of Wow with visible PlowWow.com lettering on his orange vest beside driveway marker stakes and a curb drain."
+            }
+          ],
+          "title": [
+            "How to Prepare Your Driveway Before the First Snow: Stakes, Markers and Drains | PlowWow"
+          ],
+          "canonical_tags": [
+            "<link rel=\"canonical\" href=\"https://www.plowwow.com/blog/prepare-driveway-before-first-snow\">"
+          ],
+          "embedded_post": {
+            "slug": "prepare-driveway-before-first-snow",
+            "title": "How to Prepare Your Driveway Before the First Snow: Stakes, Markers and Drains",
+            "published_at": "2026-12-06T14:00:00+00:00",
+            "image_url": "https://www.plowwow.com/blog-images/prepare-driveway-before-first-snow-branded-wow-v2.jpg",
+            "image_alt": "Original AI-generated illustration of Wow with visible PlowWow.com lettering on his orange vest beside driveway marker stakes and a curb drain."
+          },
+          "publication_date_unchanged": true,
+          "embedded_image_correct": true,
+          "figcaptions": [
+            "PlowWow™ — 24/7 snow removal across Vancouver and the Lower Mainland",
+            "Original AI illustration by PlowWow",
+            "PlowWow™ — Professional snow removal serving Vancouver and Greater British Columbia"
+          ],
+          "visible_ai_caption_present": true
+        },
+        "blog": {
+          "url": "https://www.plowwow.com/blog",
+          "final_url": "https://www.plowwow.com/blog",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 93233,
+          "sha256": "fe281accec40c1a33c4e730aaef5e712d4f3a7dd911391bdbea19dd22ea9d262",
+          "corrected_image_url_present": true,
+          "old_target_image_url_absent": true,
+          "corrected_rendered_imgs": [
+            {
+              "src": "https://www.plowwow.com/blog-images/prepare-driveway-before-first-snow-branded-wow-v2.jpg",
+              "alt": "Original AI-generated illustration of Wow with visible PlowWow.com lettering on his orange vest beside driveway marker stakes and a curb drain."
+            }
+          ],
+          "target_cards": [
+            {
+              "href": "/blog/prepare-driveway-before-first-snow",
+              "images": [
+                "https://www.plowwow.com/blog-images/prepare-driveway-before-first-snow-branded-wow-v2.jpg"
+              ],
+              "corrected_image": true
+            }
+          ]
+        }
+      },
+      "completed_at_utc": "2026-12-06T16:36:47.707784+00:00",
+      "pass": true
+    },
+    "live_browser": "PASS: actual public article and current blog card visually show exact PlowWow.com lettering on Wow's orange vest; article caption visible. Article marked for owner review."
   },
   "scope": "One published image and alt text, correct 16:9 presentation and visible AI-illustration caption; persistent publishing-standard clarification. Existing December 5 and earlier overrides preserved. No article body or publication-date change.",
   "automation_limit": "Source generator settings were not changed. The documented clothing-branding acceptance check and reviewed-byte hash do not perform automatic visual/OCR recognition.",
   "release": {
+    "status": "Published and verified live",
     "base_commit": "50bedb340c2bdb631d93c6f1c5d8e727ec086e62",
-    "state": "Prepared for existing Git-triggered production deployment; live verification follows deployment."
+    "application_commit": "b45d18a5301bf9fdc8184206f1a72324bf872bba",
+    "deployment_id": "dpl_83x1NFyQsmQHenVGNUhaWSjf4DX6",
+    "deployment_state": "READY",
+    "deployment_ready_at_utc": "2026-12-06T16:36:01.230Z",
+    "canonical": "https://www.plowwow.com/blog/prepare-driveway-before-first-snow"
   }
 }
