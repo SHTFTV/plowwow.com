@@ -6,12 +6,36 @@
     <atom:link href="https://www.plowwow.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Neighborhood snow removal, strata &amp; commercial de-icing guides across Greater Vancouver, BC.</description>
     <language>en-CA</language>
-    <lastBuildDate>Mon, 30 Nov 2026 22:15:32 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 02:40:00 GMT</lastBuildDate>
     <image>
       <url>https://www.plowwow.com/icon-512.png</url>
       <title>PlowWow</title>
       <link>https://www.plowwow.com/blog/</link>
     </image>
+    <item>
+      <title>Metro Vancouver Strata Snow and Ice Removal Guide</title>
+      <link>https://www.plowwow.com/metro-vancouver-strata-snow-ice-removal-bylaws-liability-guide/</link>
+      <guid isPermaLink="true">https://www.plowwow.com/metro-vancouver-strata-snow-ice-removal-bylaws-liability-guide/</guid>
+      <pubDate>Tue, 08 Dec 2026 02:40:00 GMT</pubDate>
+      <description>Metro Vancouver strata and commercial owners have a 10:00 AM sidewalk duty, freeze-thaw black ice, and concrete risk from rock salt. This is the 2026/2027 field guide…</description>
+      <enclosure url="https://www.plowwow.com/blog-images/metro-vancouver-strata-snow-ice-removal-bylaws-liability-guide.jpg" type="image/jpeg" length="0" />
+    </item>
+    <item>
+      <title>Snow Blower or Shovel: What Makes Sense for a Lower Mainland Winter?</title>
+      <link>https://www.plowwow.com/snow-blower-or-shovel-lower-mainland/</link>
+      <guid isPermaLink="true">https://www.plowwow.com/snow-blower-or-shovel-lower-mainland/</guid>
+      <pubDate>Tue, 01 Dec 2026 14:00:00 GMT</pubDate>
+      <description>Snow blower or shovel? Compare route access, actual models, user needs, storage and service terms without assuming a universal cost or performance answer…</description>
+      <enclosure url="https://www.plowwow.com/blog-images/snow-blower-or-shovel-lower-mainland.jpg" type="image/jpeg" length="0" />
+    </item>
+    <item>
+      <title>Pavement, Not Just Air: A Vancouver Snow-Service Documentation Pilot</title>
+      <link>https://www.plowwow.com/vancouver-snow-removal-pavement-temperature-documentation-pilot/</link>
+      <guid isPermaLink="true">https://www.plowwow.com/vancouver-snow-removal-pavement-temperature-documentation-pilot/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:07:04 GMT</pubDate>
+      <description>PlowWow plans to try a Vancouver site-observation pilot combining clear service notes, timestamped photographs and carefully evaluated surface-temperature tools. No thermal system is deployed or insurer standard promised…</description>
+      <enclosure url="https://www.plowwow.com/blog-images/vancouver-snow-removal-pavement-temperature-documentation-pilot.jpg" type="image/jpeg" length="0" />
+    </item>
     <item>
       <title>Vancouver Snow Shovellers Wanted: Apply to the PlowWow Winter Crew</title>
       <link>https://www.plowwow.com/vancouver-snow-shovellers-wanted-apply-winter-crew/</link>
@@ -559,7 +583,7 @@
       <link>https://www.plowwow.com/snow-removal-vancouver-bc-reliable-residential-commercial-service-plow-wow/</link>
       <guid isPermaLink="true">https://www.plowwow.com/snow-removal-vancouver-bc-reliable-residential-commercial-service-plow-wow/</guid>
       <pubDate>Thu, 29 Oct 2026 17:43:31 GMT</pubDate>
-      <description>Your Trusted Snow Removal Experts in Vancouver Fast, Reliable &amp; 24/7 Snow Removal Services Winter storms in Vancouver can be unpredictable, but with Plow Wow, your property remains safe and accessible. Our professional team is ready to tackle any snow challenge, ensuring peace of…</description>
+      <description>Your Trusted Snow Removal Experts in Vancouver Fast, Reliable &amp; 24/7 Snow Removal Services Winter storms in Vancouver can be unpredictable, but with Plow W…</description>
     </item>
     <item>
       <title>Snow Removal Services in Killarney, Vancouver</title>

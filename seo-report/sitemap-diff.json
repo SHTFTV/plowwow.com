@@ -1,16 +1,18 @@
 {
-  "generatedAt": "2026-09-02T11:40:06.710Z",
+  "generatedAt": "2026-12-07T19:31:23.636Z",
   "totals": {
     "cities": 25,
-    "neighborhoods": 127,
-    "robotsSitemapDirectives": 9
+    "neighborhoods": 187,
+    "robotsSitemapDirectives": 8
   },
   "cities": {
     "added": [],
     "removed": []
   },
   "neighborhoods": {
-    "added": [],
+    "added": [
+      "https://www.plowwow.com/metro-vancouver-strata-snow-ice-removal-bylaws-liability-guide"
+    ],
     "removed": []
   },
   "robotsSitemapDirectives": {

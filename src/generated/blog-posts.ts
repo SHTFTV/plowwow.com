@@ -13,6 +13,52 @@ export type BlogPostSummary = {
 
 export const blogPosts = [
   {
+    "slug": "metro-vancouver-strata-snow-ice-removal-bylaws-liability-guide",
+    "title": "Metro Vancouver Strata Snow and Ice Removal Guide",
+    "blurb": "Metro Vancouver strata and commercial owners have a 10:00 AM sidewalk duty, freeze-thaw black ice, and concrete risk from rock salt. This is the 2026/2027 field guide…",
+    "image": "/blog-images/metro-vancouver-strata-snow-ice-removal-bylaws-liability-guide.jpg",
+    "alt": "Original illustration of a brick strata building, parkade ramp, white PlowWow truck, crew, and one Wow mascot whose orange vest reads PlowWow.com. Not a photograph of a property.",
+    "theme": "strata",
+    "tags": [
+      "Strata",
+      "Commercial",
+      "Liability",
+      "De-Icing"
+    ],
+    "hasCustomHero": true,
+    "publishedAt": "2026-12-08T02:40:00.000Z",
+    "updatedAt": "2026-12-08T02:40:00.000Z"
+  },
+  {
+    "slug": "snow-blower-or-shovel-lower-mainland",
+    "title": "Snow Blower or Shovel: What Makes Sense for a Lower Mainland Winter?",
+    "blurb": "Snow blower or shovel? Compare route access, actual models, user needs, storage and service terms without assuming a universal cost or performance answer…",
+    "image": "/blog-images/snow-blower-or-shovel-lower-mainland.jpg",
+    "alt": "Original AI illustration of approved Wow mascot with a parked snow blower and shovel beside a fictional winter walkway",
+    "theme": "citywide",
+    "tags": [
+      "Contracts",
+      "Equipment"
+    ],
+    "hasCustomHero": true,
+    "publishedAt": "2026-12-01T14:00:00.000Z",
+    "updatedAt": "2026-12-01T14:00:00.000Z"
+  },
+  {
+    "slug": "vancouver-snow-removal-pavement-temperature-documentation-pilot",
+    "title": "Pavement, Not Just Air: A Vancouver Snow-Service Documentation Pilot",
+    "blurb": "PlowWow plans to try a Vancouver site-observation pilot combining clear service notes, timestamped photographs and carefully evaluated surface-temperature tools. No thermal system…",
+    "image": "/blog-images/wow-vancouver-pavement-documentation-pilot-v2.jpg",
+    "alt": "The approved blue Wow mascot with beanie, orange vest and shovel, composited over a historical snowy Vancouver walkway with a yellow PlowWow.com wordmark",
+    "theme": "citywide",
+    "tags": [
+      "Equipment"
+    ],
+    "hasCustomHero": true,
+    "publishedAt": "2026-12-01T00:07:04.000Z",
+    "updatedAt": "2026-12-01T00:07:04.000Z"
+  },
+  {
     "slug": "vancouver-snow-shovellers-wanted-apply-winter-crew",
     "title": "Vancouver Snow Shovellers Wanted: Apply to the PlowWow Winter Crew",
     "blurb": "Vancouver on-call snow-shovelling crew opportunities at CAD $28–$35 per hour. Apply privately with a PDF resume or questionnaire; no equipment required for individuals…",
@@ -24,7 +70,7 @@ export const blogPosts = [
     ],
     "hasCustomHero": true,
     "publishedAt": "2026-11-30T22:15:32.000Z",
-    "updatedAt": "2026-11-30T22:46:30.000Z"
+    "updatedAt": "2026-11-30T23:18:00.000Z"
   },
   {
     "slug": "plowwow-brand-history-unosnow-vancouver-snow-removal",
@@ -1780,13 +1826,14 @@ export const blogPosts = [
   {
     "slug": "snow-removal-vancouver-bc-reliable-residential-commercial-service-plow-wow",
     "title": "Snow Removal Vancouver BC | Plow Wow",
-    "blurb": "Your Trusted Snow Removal Experts in Vancouver Fast, Reliable & 24/7 Snow Removal Services Winter storms in Vancouver can be unpredictable, but with Plow Wow, your property remains…",
+    "blurb": "Your Trusted Snow Removal Experts in Vancouver Fast, Reliable & 24/7 Snow Removal Services Winter storms in Vancouver can be unpredictable, but with Plow W…",
     "image": "/blog-images/_theme-commercial.jpg",
     "alt": "PlowWow Wow mascot alone on a plowed and salted Metro Vancouver commercial retail parking lot with safety cone and tidy snow banks",
     "theme": "commercial",
     "tags": [
       "Commercial",
       "Residential",
+      "Weather",
       "Equipment"
     ],
     "hasCustomHero": false,
