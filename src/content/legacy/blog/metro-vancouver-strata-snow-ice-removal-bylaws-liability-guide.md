@@ -11,7 +11,7 @@ Markdown Content:
 
 *Freeze-thaw liability, the 10:00 AM sidewalk rule, and concrete-safe de-icing. December 7, 2026.*
 
-![Wow, the PlowWow mascot, in a blue toque and orange vest with a legible PlowWow.com wordmark, waving with a shovel. Original illustration, not a photograph of a property.](/blog-images/metro-vancouver-strata-snow-ice-removal-bylaws-liability-guide.jpg "Wow, the PlowWow mascot, for the Metro Vancouver strata snow and ice guide")
+![Original illustration of a brick strata building, parkade ramp, white PlowWow truck, crew, and one Wow mascot whose orange vest reads PlowWow.com. Not a photograph of a property.](/blog-images/metro-vancouver-strata-snow-ice-removal-bylaws-liability-guide.jpg "Original illustration of Wow the PlowWow mascot for the Metro Vancouver strata snow and ice guide")
 
 *Original illustration — not a photograph of a property. PlowWow.com is on Wow’s vest.*
 
