@@ -19,6 +19,17 @@
     "review": "Existing canonical Wow artwork visually checked in this task: exact yellow PlowWow and white .com are visible on his chest. Show the whole artwork with object-contain."
   },
   "reviewed": {
+    "salted-snowbanks-lawn-garden-damage": {
+      "url": "https://www.plowwow.com/blog-images/salted-snowbanks-lawn-garden-damage-branded-wow.png",
+      "alt": "Wow in a PlowWow.com safety vest beside a salted snowbank, lawn and garden bed.",
+      "width": 1536,
+      "height": 1024,
+      "fit": "cover",
+      "caption": "Original AI illustration by PlowWow",
+      "file": "public/blog-images/salted-snowbanks-lawn-garden-damage-branded-wow.png",
+      "sha256": "a35be232509b1d1f1bdc3c702a27dc4c5351a2414b17bbe05e6b9e8ba2632d78",
+      "review": "Owner approved the topic-specific snowbank illustration with the PlowWow.com vest visible."
+    },
     "can-you-push-snow-onto-street-metro-vancouver": {
       "url": "https://www.plowwow.com/blog-images/can-you-push-snow-onto-street-metro-vancouver-branded-wow-v2.jpg",
       "alt": "Original AI illustration of Wow with PlowWow.com lettering on his orange safety vest shovelling snow beside a Metro Vancouver street and clear catch basin.",
