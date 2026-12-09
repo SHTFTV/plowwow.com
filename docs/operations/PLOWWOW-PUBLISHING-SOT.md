@@ -18,6 +18,16 @@ Owner correction, December 6, 2026: the exact text **PlowWow.com must be clearly
 
 Before selecting the image to approve or correct, check the live `/blog` feed and the current dynamic `/blog/<slug>` article as well as `/blog-index.json`. The static index does not include every database-backed daily post. Confirm the actual current article and its image URL so a correction cannot be mistakenly applied to an older static article.
 
+### Dynamic featured-image enforcement — December 8, 2026
+
+The owner approved the corrected shared-townhouse-driveway artwork with the exact yellow **PlowWow** and white **.com** lettering on Wow's own vest. The approved asset is `public/blog-images/snow-shared-driveway-townhouse-lane-branded-wow-v2.jpg`; retain its approved 1536×1024 framing, complete mascot and scene. This specific owner-approved correction retains the original image ratio rather than forcing the general 1600×900 publication format.
+
+`src/data/public-post-images.json` is the shared dynamic featured-image manifest. `src/lib/public-post-images.ts` chooses the image for detail/feed data, client rendering, server rendering, homepage/blog cards and social metadata. Reviewed local replacements take precedence over upstream changes. Existing unreviewed articles are preserved only for the exact slug/image-URL pairs in the recorded public-feed snapshot; this grandfathering is not visual approval. A new slug or a changed unreviewed image URL receives the existing canonical branded Wow illustration until a relevant image passes review. Publication dates, including backdated dates, never grant image approval.
+
+To approve a new dynamic featured image: inspect the final image and the actual article/card for readable `PlowWow.com` clothing branding; commit its versioned local asset plus its URL, accurate alt text, dimensions, caption and SHA-256 to the manifest. Keep the whole artwork visible in cards. `scripts/verify-reviewed-blog-images.ts` runs in the existing prebuild and rejects changed approved image bytes, including the fallback. It verifies the recorded files; it does not claim automated OCR or visual understanding.
+
+This is enforcement at the website's featured-image delivery step. The upstream daily-image generator in the separate public-post project was not changed because its management API denied access. Do not claim that generator prompts or scheduling were repaired. Existing static articles, editorial content, publication dates and unrelated workflows retain their current policy.
+
 ## This SIMA item
 
 Source: https://resources.sima.org/snow-and-ice-resource-center/asset-check-is-your-equipment-ready-for-winter . Publisher SIMA; byline Snow Business Magazine; metadata publication November 12, 2026, 16:00:45 UTC. Page title “Asset check! Is your equipment ready for winter?”; visible title “Last-minute asset check”. Full exact page reviewed; no explicit sponsored/paid-promotion marker observed. Source photo and article text not reused. Short attributed paraphrase plus independent property-manager continuity commentary; no source endorsement implied.

@@ -5,6 +5,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PublicPostArticle, PublicPostCards } from "../src/components/PublicPostContent";
 import { fetchPublicPosts, validPostSlug, type PublicPost } from "../src/lib/public-posts";
+import { getPublicPostImagePresentation } from "../src/lib/public-post-images";
 
 const shell = () => readFile(resolve(".blog-runtime/index.html"), "utf8");
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({
@@ -16,6 +17,7 @@ function articleMetadata(html: string, post: PublicPost) {
   const description = escapeHtml(post.meta_description || post.excerpt || post.title);
   const canonical = `https://www.plowwow.com/blog/${post.slug}`;
   const image = escapeHtml(post.image_url);
+  const artwork = getPublicPostImagePresentation(post);
   const reviewedSchema = post.slug === "how-to-shovel-snow-safely-back-heart" ? JSON.stringify([{ "@context":"https://schema.org", "@type":"Article", headline:post.title, datePublished:post.published_at, dateModified:"2026-11-30", image:post.image_url, mainEntityOfPage:canonical, author:{"@type":"Organization",name:"PlowWow"}}, {"@context":"https://schema.org","@type":"FAQPage",mainEntity:(post.faq??[]).map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))}]).replace(/</g,"\\u003c") : "";
   return html
     .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${title}</title>`)
@@ -30,6 +32,8 @@ function articleMetadata(html: string, post: PublicPost) {
       <meta property="og:description" content="${description}">
       <meta property="og:url" content="${canonical}">
       <meta property="og:image" content="${image}">
+      <meta property="og:image:width" content="${artwork.width}">
+      <meta property="og:image:height" content="${artwork.height}">
       <meta property="og:image:alt" content="${escapeHtml(post.image_alt ?? "")}">
       <meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:title" content="${title}">

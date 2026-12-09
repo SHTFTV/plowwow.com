@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "policy": "Reviewed local images take precedence. Grandfathering preserves only the exact existing slug and image URL pair; it is not visual approval. New slugs and changed unreviewed source URLs use the canonical branded fallback, regardless of publication date. This policy applies to dynamic featured images; it does not change static legacy articles or the upstream generator.",
+  "snapshot": {
+    "source": "https://www.plowwow.com/blog",
+    "sourceData": "Embedded public-post-data posts array",
+    "capturedAt": "2026-12-09T01:29:08Z",
+    "postCount": 18
+  },
+  "fallback": {
+    "url": "https://www.plowwow.com/images/wow-approved-crew.webp",
+    "alt": "Wow, the PlowWow mascot, wearing a blue beanie and an orange safety vest with PlowWow.com across his chest.",
+    "width": 1024,
+    "height": 1024,
+    "fit": "contain",
+    "caption": "PlowWow brand illustration.",
+    "file": "public/images/wow-approved-crew.webp",
+    "sha256": "c430a87d6a53c556221638d7ebbed33d6ffb30ab8fc80178a09d10e452289b6b",
+    "review": "Existing canonical Wow artwork visually checked in this task: exact yellow PlowWow and white .com are visible on his chest. Show the whole artwork with object-contain."
+  },
+  "reviewed": {
+    "snow-shared-driveway-townhouse-lane": {
+      "url": "https://www.plowwow.com/blog-images/snow-shared-driveway-townhouse-lane-branded-wow-v2.jpg",
+      "alt": "Original AI illustration of Wow with PlowWow.com lettering on his orange safety vest in a snowy shared townhouse driveway.",
+      "width": 1536,
+      "height": 1024,
+      "fit": "contain",
+      "caption": "Original AI illustration by PlowWow",
+      "file": "public/blog-images/snow-shared-driveway-townhouse-lane-branded-wow-v2.jpg",
+      "sha256": "d1c6eff9cf49cfa08524597d269aab97120023030fc7910ffb27f18695e37784",
+      "review": "Owner approved the corrected featured image in the current task. Independent visual review passed; exact final JPEG bytes recorded."
+    },
+    "prepare-driveway-before-first-snow": {
+      "url": "https://www.plowwow.com/blog-images/prepare-driveway-before-first-snow-branded-wow-v2.jpg",
+      "alt": "Original AI-generated illustration of Wow with visible PlowWow.com lettering on his orange vest beside driveway marker stakes and a curb drain.",
+      "width": 1600,
+      "height": 900,
+      "fit": "contain",
+      "caption": "Original AI illustration by PlowWow",
+      "file": "public/blog-images/prepare-driveway-before-first-snow-branded-wow-v2.jpg",
+      "sha256": "0c15115fd1d30512c021162946dcd2865007850b07ec7ca077128c0ea0d557ca",
+      "review": "Existing December 6 reviewed correction; preserved."
+    },
+    "when-should-businesses-book-snow-clearing": {
+      "url": "https://www.plowwow.com/blog-images/when-should-businesses-book-snow-clearing.jpg",
+      "alt": "Wow in his orange PlowWow.com safety vest alongside a crew clearing snow outside a business.",
+      "width": 1536,
+      "height": 1024,
+      "fit": "contain",
+      "caption": null,
+      "file": "public/blog-images/when-should-businesses-book-snow-clearing.jpg",
+      "sha256": "fe57d2b929751fd5810e579f91a96b137612d10b64917817f9d711c24b84f7a7",
+      "review": "Existing December 5 reviewed correction; preserved."
+    },
+    "what-is-trigger-depth-snow-removal-contract": {
+      "url": "https://www.plowwow.com/blog-images/what-is-trigger-depth-snow-removal-contract.jpg",
+      "alt": "Illustration of Wow in his orange PlowWow.com safety vest beside a snowplow on a snowy driveway.",
+      "width": 1600,
+      "height": 900,
+      "fit": "contain",
+      "caption": "Original AI illustration by PlowWow",
+      "file": "public/blog-images/what-is-trigger-depth-snow-removal-contract.jpg",
+      "sha256": "1accea0af2c657fc6d2afa4aaeefad233ec77cd6fe1d7cc6d16a3d15f28d8698",
+      "review": "Existing December 4 reviewed correction; preserved."
+    },
+    "keep-steps-ramps-ice-free-seniors": {
+      "url": "https://www.plowwow.com/blog-images/keep-steps-ramps-ice-free-seniors.jpg",
+      "alt": "Cleared and sanded front steps and a wheelchair ramp with a sturdy handrail at a Lower Mainland home, porch light on at dusk in winter",
+      "width": 1536,
+      "height": 1024,
+      "fit": "contain",
+      "caption": null,
+      "file": "public/blog-images/keep-steps-ramps-ice-free-seniors.jpg",
+      "sha256": "b38ccc60cb86e0557e5a132786eacaaece44e4429a95632c1559493d8ae68c26",
+      "review": "Existing December 2 reviewed correction and current published alt text; preserved."
+    },
+    "how-to-shovel-snow-safely-back-heart": {
+      "url": "https://www.plowwow.com/blog-images/how-to-shovel-snow-safely-back-heart-v2.jpg",
+      "alt": "Original AI-generated illustration of the approved PlowWow Wow mascot resting beside a snow shovel on an imagined winter path",
+      "width": 1600,
+      "height": 900,
+      "fit": "contain",
+      "caption": null,
+      "file": "public/blog-images/how-to-shovel-snow-safely-back-heart-v2.jpg",
+      "sha256": "a7bcb4109cbc857ac164f49364ad7c20ed918206015a9208164aecc0d17a32f3",
+      "review": "Existing reviewed-public-posts.json article and approved image; preserved."
+    }
+  },
+  "grandfathered": {
+    "snow-shared-driveway-townhouse-lane": "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/snow-shared-driveway-townhouse-lane.png",
+    "can-you-push-snow-onto-street-metro-vancouver": "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/can-you-push-snow-onto-street-metro-vancouver.png",
+    "prepare-driveway-before-first-snow": "https://www.plowwow.com/blog-images/prepare-driveway-before-first-snow-branded-wow-v2.jpg",
+    "when-should-businesses-book-snow-clearing": "https://www.plowwow.com/blog-images/when-should-businesses-book-snow-clearing.jpg",
+    "is-pet-safe-ice-melt-worth-it": "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/is-pet-safe-ice-melt-worth-it.png",
+    "what-is-trigger-depth-snow-removal-contract": "https://www.plowwow.com/blog-images/what-is-trigger-depth-snow-removal-contract.jpg",
+    "keep-steps-ramps-ice-free-seniors": "https://www.plowwow.com/blog-images/keep-steps-ramps-ice-free-seniors.jpg",
+    "snow-blower-or-shovel-lower-mainland": "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/snow-blower-or-shovel-lower-mainland.png",
+    "how-to-shovel-snow-safely-back-heart": "https://www.plowwow.com/blog-images/how-to-shovel-snow-safely-back-heart-v2.jpg",
+    "city-plow-buried-driveway-what-to-do": "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/city-plow-buried-driveway-what-to-do.png?official=1",
+    "how-strata-councils-choose-snow-removal-contractor": "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/how-strata-councils-choose-snow-removal-contractor.png",
+    "who-is-liable-slip-icy-sidewalk-bc": "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/who-is-liable-slip-icy-sidewalk-bc.png",
+    "protect-new-concrete-pavers-from-deicer-damage": "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/protect-new-concrete-pavers-from-deicer-damage.png",
+    "salt-sand-or-brine-driveways-lower-mainland": "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/salt-sand-or-brine-driveways-lower-mainland.png",
+    "what-to-include-in-snow-removal-contract": "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/what-to-include-in-snow-removal-contract.png",
+    "seasonal-vs-per-visit-snow-clearing-lower-mainland": "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/seasonal-vs-per-visit-snow-clearing-lower-mainland.png",
+    "residential-snow-removal-cost-langley-surrey": "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/residential-snow-removal-cost-langley-surrey.png",
+    "sidewalk-snow-clearing-deadlines-fines-metro-vancouver-langley": "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/sidewalk-snow-clearing-deadlines-fines-metro-vancouver-langley.png"
+  }
+}

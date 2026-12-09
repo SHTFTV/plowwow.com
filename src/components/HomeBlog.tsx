@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { blogPosts } from "@/generated/blog-posts";
 import { fetchPublicPosts, type PostSummary } from "@/lib/public-posts";
+import { getPublicPostImagePresentation } from "@/lib/public-post-images";
 
 const legacyPosts = blogPosts.map((post) => ({
   slug: post.slug,
@@ -12,6 +13,9 @@ const legacyPosts = blogPosts.map((post) => ({
   image: post.image,
   alt: post.alt,
   excerpt: post.blurb,
+  containImage: ["abbotsford-snow-estimate-sharing-review", "vancouver-snow-removal-pavement-temperature-documentation-pilot"].includes(post.slug),
+  imageWidth: 1280,
+  imageHeight: 720,
 }));
 
 const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-CA", {
@@ -35,6 +39,7 @@ export default function HomeBlog() {
   const posts = new Map(legacyPosts.map((post) => [post.slug, post]));
   for (const post of publicPosts) {
     if (!posts.has(post.slug)) {
+      const artwork = getPublicPostImagePresentation(post);
       posts.set(post.slug, {
         slug: post.slug,
         href: `/blog/${post.slug}`,
@@ -44,6 +49,9 @@ export default function HomeBlog() {
         image: post.image_url,
         alt: post.image_alt ?? "",
         excerpt: post.excerpt ?? "",
+        containImage: artwork.fit === "contain",
+        imageWidth: artwork.width,
+        imageHeight: artwork.height,
       });
     }
   }
@@ -73,9 +81,9 @@ export default function HomeBlog() {
                 src={post.image ?? "/og-default.jpg"}
                 alt={post.alt}
                 loading="lazy"
-                width="1280"
-                height="720"
-                className={["abbotsford-snow-estimate-sharing-review", "vancouver-snow-removal-pavement-temperature-documentation-pilot"].includes(post.slug)
+                width={post.imageWidth}
+                height={post.imageHeight}
+                className={post.containImage
                   ? "aspect-video w-full object-contain bg-[#071b35]"
                   : "aspect-video w-full object-cover"}
               />
