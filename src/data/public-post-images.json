@@ -19,6 +19,17 @@
     "review": "Existing canonical Wow artwork visually checked in this task: exact yellow PlowWow and white .com are visible on his chest. Show the whole artwork with object-contain."
   },
   "reviewed": {
+    "can-you-push-snow-onto-street-metro-vancouver": {
+      "url": "https://www.plowwow.com/blog-images/can-you-push-snow-onto-street-metro-vancouver-branded-wow-v2.jpg",
+      "alt": "Original AI illustration of Wow with PlowWow.com lettering on his orange safety vest shovelling snow beside a Metro Vancouver street and clear catch basin.",
+      "width": 1536,
+      "height": 1024,
+      "fit": "contain",
+      "caption": "Original AI illustration by PlowWow",
+      "file": "public/blog-images/can-you-push-snow-onto-street-metro-vancouver-branded-wow-v2.jpg",
+      "sha256": "88b60cb773ad7b8895b0aa46bf1b3bd6aadd2813f0080c21cf55aed677779a71",
+      "review": "Owner also reported yesterday's incorrect mascot. Live card review confirmed the blank vest; built-in imagegen corrected the chest wordmark using canonical Wow. Independent visual review passed with lettering clear of the diagonal shovel."
+    },
     "snow-shared-driveway-townhouse-lane": {
       "url": "https://www.plowwow.com/blog-images/snow-shared-driveway-townhouse-lane-branded-wow-v2.jpg",
       "alt": "Original AI illustration of Wow with PlowWow.com lettering on his orange safety vest in a snowy shared townhouse driveway.",

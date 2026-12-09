@@ -68,6 +68,22 @@ describe("public blog image integration", () => {
     expect(cards).toContain("object-contain");
   });
 
+  it("also repairs yesterday's street-clearing image without changing its publication date", async () => {
+    const previous = {
+      ...post,
+      slug: "can-you-push-snow-onto-street-metro-vancouver",
+      published_at: "2026-12-07T14:00:00+00:00",
+    };
+    serve([previous]);
+    const [detail] = await fetchPublicPosts(previous.slug);
+    const [summary] = await fetchPublicPosts();
+    expect(detail.image_url).toBe(`https://www.plowwow.com/blog-images/${previous.slug}-branded-wow-v2.jpg`);
+    expect(summary.image_url).toBe(detail.image_url);
+    expect(detail.image_alt).toContain("PlowWow.com lettering");
+    expect(detail.published_at).toBe(previous.published_at);
+    expect(detail.body_md).toBe(previous.body_md);
+  });
+
   it("applies the same image policy to locally reviewed detail posts", async () => {
     const request = serve([]);
     const existing = reviewedPosts[0];
