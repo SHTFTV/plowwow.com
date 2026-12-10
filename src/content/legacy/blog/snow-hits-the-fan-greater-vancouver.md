@@ -3,15 +3,15 @@ SEO Title: SHTF (snow hits the fan) | Greater Vancouver Snow Clearing
 URL Source: https://www.plowwow.com/snow-hits-the-fan-greater-vancouver
 Description: When snow hits Greater Vancouver, PlowWow serves booked winter routes first. Call 604-761-1518 to ask about one-off snow clearing if capacity allows.
 Published: 2026-12-10T07:27:11Z
-Updated: 2026-12-10T07:35:16Z
+Updated: 2026-12-10T07:37:30Z
 
 Markdown Content:
 
 # SHTF (snow hits the fan): Greater Vancouver Snow Clearing When You Need a Crew
 
-![Wow wearing a PlowWow.com safety vest beside a snow blower and shovel on an illustrated snowy driveway.](/blog-images/snow-hits-the-fan-greater-vancouver.jpg)
+![Wow with a snow blower and shovel on a clear driveway between towering snowbanks in a PlowWow illustration.](/blog-images/wow-snow-hits-the-fan-shtf-snowbanks.jpg)
 
-*Original PlowWow AI illustration. The image depicts an imagined winter scene.*
+*Original PlowWow AI illustration of a cleared driveway between towering snowbanks.*
 
 **By the PlowWow team**
 
