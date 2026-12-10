@@ -1,13 +1,13 @@
-Title: Snow Hits the Fan: Greater Vancouver Snow Clearing When You Need a Crew
-SEO Title: Snow Hits the Fan: Greater Vancouver Snow Clearing | PlowWow
+Title: SHTF (snow hits the fan): Greater Vancouver Snow Clearing When You Need a Crew
+SEO Title: SHTF (snow hits the fan) | Greater Vancouver Snow Clearing
 URL Source: https://www.plowwow.com/snow-hits-the-fan-greater-vancouver
 Description: When snow hits Greater Vancouver, PlowWow serves booked winter routes first. Call 604-761-1518 to ask about one-off snow clearing if capacity allows.
 Published: 2026-12-10T07:27:11Z
-Updated: 2026-12-10T07:27:11Z
+Updated: 2026-12-10T07:35:16Z
 
 Markdown Content:
 
-# Snow Hits the Fan: Greater Vancouver Snow Clearing When You Need a Crew
+# SHTF (snow hits the fan): Greater Vancouver Snow Clearing When You Need a Crew
 
 ![Wow wearing a PlowWow.com safety vest beside a snow blower and shovel on an illustrated snowy driveway.](/blog-images/snow-hits-the-fan-greater-vancouver.jpg)
 
@@ -15,7 +15,7 @@ Markdown Content:
 
 **By the PlowWow team**
 
-When snow hits the fan, a blocked driveway or icy entrance can put the rest of your day on hold. **PlowWow serves existing clients on their short, dedicated routes first.** Once there is room after those commitments, we can consider one-off requests that fit the crew, equipment and travel time available. **Call [604-761-1518](tel:+16047611518)** with your address, the area you need cleared and the time it matters. A call starts an enquiry. We’ll confirm the scope, price and timing directly if we can take the job.
+The running joke is that it never snows in Vancouver. Then **SHTF (snow hits the fan)** and a blocked driveway or icy entrance puts the rest of your day on hold. **PlowWow serves existing clients on their short, dedicated routes first.** Once there is room after those commitments, we can consider one-off requests that fit the crew, equipment and travel time available. **Call [604-761-1518](tel:+16047611518)** with your address, the area you need cleared and the time it matters. A call starts an enquiry. We’ll confirm the scope, price and timing directly if we can take the job.
 
 PlowWow provides snow clearing and ice-control services for residential properties, stratas and businesses across Greater Vancouver, the Lower Mainland and parts of the Fraser Valley. This is a guide to what happens when snow arrives and how to make a useful enquiry. For current conditions and alerts in your part of the region, check [Environment and Climate Change Canada’s weather alerts](https://weather.gc.ca/index_e.html).
 
