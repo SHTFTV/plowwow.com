@@ -83,7 +83,7 @@ If PlowWow cannot fit a one-off job around booked routes, make another arrangeme
 
 Before the next snowfall, consider whether the location needs repeat visits, a documented pedestrian route or ongoing de-icing. A [commercial review](/commercial) or a [Vancouver property enquiry](/vancouver) gives us a chance to assess the work when we have time to inspect the details and discuss seasonal coverage. PlowWow also lists its [service areas](/#service-areas) so you can find the local starting point. A seasonal agreement establishes a scope and place on a route, with the triggers, service windows and exceptions set out in writing.
 
-## Frequently asked questions
+## Frequently Asked Questions
 
 ### Who gets served first when snow hits?
 
@@ -104,5 +104,7 @@ Ask whether de-icing is included in your seasonal agreement or one-off quote. It
 ### What is the fastest way to explain my request?
 
 Call with the address, access, priority areas, observed conditions and the time that matters. If you already have a seasonal agreement, mention it first so we can look at your existing route.
+
+## Call PlowWow
 
 **Need to talk through access or a one-off clearing? Call PlowWow at [604-761-1518](tel:+16047611518).**
