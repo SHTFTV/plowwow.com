@@ -28,7 +28,6 @@ const Index = () => {
     <OnlineQuoteCard />
     <PropertyExperience />
     <Services />
-    <HomeBlog />
     <About />
     <PropertyManagerBanner />
     <SkilledTeamProjects />
@@ -36,6 +35,7 @@ const Index = () => {
     <ServiceAreas />
     <HowItWorks />
     <ContactForm />
+    <HomeBlog />
     </main>
     <Footer />
   </div>

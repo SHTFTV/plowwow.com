@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import { blogPosts } from "@/generated/blog-posts";
 import { fetchPublicPosts, type PostSummary } from "@/lib/public-posts";
 import { getPublicPostImagePresentation } from "@/lib/public-post-images";
@@ -74,7 +75,15 @@ export default function HomeBlog() {
               </p>
             )}
           </div>
-          <Link to="/blog" className="text-[#071b35] font-bold">Explore all stories →</Link>
+          <Link
+            to="/blog"
+            className="inline-flex max-w-full flex-col gap-2 rounded-2xl border border-[#10283e] bg-[#10283e] px-5 py-4 text-white hover:border-[#ffcd57] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10283e]"
+          >
+            <strong className="text-2xl leading-none tracking-tight">plow<span className="text-[#ffcd57]">.news</span></strong>
+            <span className="flex items-center gap-2 text-sm leading-snug">
+              News from Wow about the plow industry <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
+            </span>
+          </Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
           {latest.map((post) => (
