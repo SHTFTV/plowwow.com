@@ -23,7 +23,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:sitemap": "node --import tsx --test scripts/sitemap-coverage.test.mjs",
+    "test:sitemap": "node --import tsx --test scripts/sitemap-coverage.test.mjs scripts/sitemap-page-html.test.mjs",
     "test:watch": "vitest",
     "seo:baseline": "tsx scripts/regenerate-seo-baseline.ts",
     "seo:snapshot-diffs": "tsx scripts/render-snapshot-diffs.ts",

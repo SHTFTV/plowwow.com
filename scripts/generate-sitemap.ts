@@ -90,13 +90,6 @@ ${subset.map(urlBlock).join("\n")}
 const staticRoutes = routes.filter((r) => r.kind === "static");
 staticRoutes.push({ path: "/contractor-apply", kind: "static" } as RouteMeta);
 staticRoutes.push({ path: "/snow-removal-calculator", kind: "static" } as RouteMeta);
-// This standalone public HTML page must not enter the React prerender list.
-staticRoutes.push({
-  path: "/shovelers",
-  title: "Join the PlowWow Shoveling Crew | Metro Vancouver",
-  description: "Apply to join PlowWow’s winter shoveling crew in Metro Vancouver.",
-  kind: "static",
-});
 const cityRoutes = routes.filter((r) => r.kind === "city");
 const legacyBlogRoutes = routes.filter((r) => r.kind === "legacy-blog");
 const blogRoutes = [...legacyBlogRoutes, ...publicBlogRoutes];

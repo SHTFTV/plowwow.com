@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { collectRoutes, BASE_URL } from "../../scripts/routes";
+import { isConfiguredPublicBlogRoute } from "../../scripts/lib/public-blog-runtime-route";
 
 // Rules the generated sitemap.xml and robots.txt MUST satisfy.
 const MUST_INCLUDE = ["/guest-post", "/seo-report", "/blog", "/"];
@@ -34,7 +35,7 @@ describe("sitemap.xml diff vs expected route rules", () => {
     for (const loc of locs) expect(loc.startsWith(`${BASE_URL}/`)).toBe(true);
   });
 
-  it("stays in sync with collectRoutes() (no orphaned or missing entries)", () => {
+  it("stays in sync with static routes and configured runtime articles (no orphaned or missing entries)", () => {
     // These established standalone pages ship from public/, rather than the
     // React prerender route list. Verify their real files before counting them.
     const standaloneRoutes = ["/contractor-apply", "/snow-removal-calculator"];
@@ -48,8 +49,10 @@ describe("sitemap.xml diff vs expected route rules", () => {
     // Every collected route must be in sitemap.
     const missing = [...expected].filter((u) => !actual.has(u));
     expect(missing, `sitemap missing routes: ${missing.slice(0, 5).join(", ")}`).toEqual([]);
-    // Every sitemap entry must correspond to a real route (or be an intentional extra).
-    const extra = [...actual].filter((u) => !expected.has(u));
+    // Runtime articles must have the exact deployed rewrite and API entrypoint.
+    // Their registry existence/body/SSR metadata are checked by build-validate;
+    // this route-coverage assertion stays offline even without fresh XML.
+    const extra = [...actual].filter((u) => !expected.has(u) && !isConfiguredPublicBlogRoute(u));
     expect(extra, `sitemap has orphaned entries: ${extra.slice(0, 5).join(", ")}`).toEqual([]);
   });
 

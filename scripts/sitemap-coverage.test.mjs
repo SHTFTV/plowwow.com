@@ -43,7 +43,7 @@ test("does not advertise undated or scheduled posts before publication", () => {
   assert.deepEqual(routes.map((route) => route.path), [`/blog/${slugs[0]}`]);
 });
 
-test("offline generator keeps existing discovery URLs and adds public blog plus shovelers", async () => {
+test("offline generator keeps existing discovery URLs and adds public blog articles", async () => {
   const temp = mkdtempSync(join(tmpdir(), "plowwow-sitemap-"));
   const previousCwd = process.cwd();
   const previousFetch = globalThis.fetch;
@@ -82,18 +82,19 @@ test("offline generator keeps existing discovery URLs and adds public blog plus 
     for (const url of expectedUrls) assert.ok(blog.has(url), `missing public article: ${url}`);
     assert.ok(!blog.has(`${base}/blog/${knownAlias}`));
     assert.ok(blog.has(`${base}/${knownAlias}`), "existing root canonical must remain");
-    assert.ok(generated("sitemap-static.xml").includes(`${base}/shovelers`));
+    assert.equal(generated("sitemap-static.xml").length, 12);
+    assert.ok(!generated("sitemap-static.xml").includes(`${base}/shovelers`));
 
     for (const [file, xml] of original) {
       const after = new Set(generated(file));
       for (const url of locs(xml)) assert.ok(after.has(url), `removed existing URL in ${file}: ${url}`);
       if (file === "sitemap-neighborhoods.xml") {
         assert.ok([...after].every((url) => !url.startsWith(`${base}/blog/`)), "public posts must not change the legacy neighborhood bucket");
-      } else if (!["sitemap-blog.xml", "sitemap-static.xml"].includes(file)) {
+      } else if (file !== "sitemap-blog.xml") {
         assert.deepEqual(after, new Set(locs(xml)), `unrelated sitemap changed: ${file}`);
       }
     }
-    console.log(`Verified ${expectedUrls.length} canonical public blog articles, /shovelers, all previous URLs, and no public posts in the neighborhood bucket.`);
+    console.log(`Verified ${expectedUrls.length} canonical public blog articles, all previous URLs, unchanged static routes, and no public posts in the neighborhood bucket.`);
   } finally {
     globalThis.fetch = previousFetch;
     process.chdir(previousCwd);

@@ -1,5 +1,5 @@
 // Post-build validators:
-//  1. Every sitemap.xml <loc> has a matching dist/<path>/index.html
+//  1. Every sitemap.xml <loc> has static HTML or a verified runtime article
 //  2. Each prerendered route emits a unique <title> and <meta description>
 //     (not the homepage defaults).
 //
@@ -8,6 +8,7 @@
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { SUPPORTED_LOCALES } from "./lib/locales";
+import { createSitemapHtmlReader } from "./lib/sitemap-page-html";
 
 const DIST = resolve("dist");
 const SITEMAP = resolve(DIST, "sitemap.xml");
@@ -65,6 +66,7 @@ const hreflangGaps: { url: string; missing: string[] }[] = [];
 const smokeReport: { url: string; title: string; hreflang: string[] }[] = [];
 
 const REQUIRED_HREFLANG = [...SUPPORTED_LOCALES, "x-default"];
+const readSitemapHtml = createSitemapHtmlReader();
 
 for (const loc of locs) {
   const u = new URL(loc);
@@ -74,12 +76,12 @@ for (const loc of locs) {
       ? resolve(DIST, "index.html")
       : resolve(DIST, path.replace(/^\//, ""), "index.html");
 
-  if (!existsSync(file)) {
+  const html = await readSitemapHtml(loc);
+  if (html === null) {
     missing.push(`${loc}  →  ${file.replace(DIST, "dist")}`);
     continue;
   }
 
-  const html = readFileSync(file, "utf8");
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
   const desc = html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] ?? "";
   const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/)?.[1] ?? "";
