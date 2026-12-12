@@ -19,6 +19,7 @@ import { readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { BASE_URL } from "./routes";
 import { SUPPORTED_LOCALES } from "./lib/locales";
+import { isConfiguredPublicBlogRoute } from "./lib/public-blog-runtime-route";
 
 const DIST = resolve("dist");
 const NETLIFY_TOML = resolve("netlify.toml");
@@ -128,7 +129,11 @@ async function main() {
     process.exit(2);
   }
   const rules = parseRedirects(readFileSync(NETLIFY_TOML, "utf8"));
-  const locs = sitemapLocs();
+  // Canonical public articles are served by the configured Vercel API rewrite,
+  // not Netlify's legacy /blog/:slug redirect. Do not use them as placeholder
+  // examples for that old routing system. Legacy aliases and explicit redirect
+  // rules retain their existing target/canonical/hreflang checks below.
+  const locs = sitemapLocs().filter((loc) => !isConfiguredPublicBlogRoute(loc));
   const crawlBase = process.env.CRAWL_URL?.replace(/\/+$/, "") ?? "";
   const checks: Check[] = [];
 
