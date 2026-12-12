@@ -11,10 +11,12 @@
 // public/sitemap-images.xml is generated separately and is referenced from the
 // sitemap index as well so image discovery scales as posts grow.
 
-import { writeFileSync, existsSync } from "node:fs";
+import { writeFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { BASE_URL, collectRoutes, type RouteMeta } from "./routes";
 import { SUPPORTED_LOCALES, X_DEFAULT_LOCALE, localizedUrl } from "./lib/locales";
+import { fetchPublicPosts } from "../src/lib/public-posts";
+import { collectPublicBlogSitemapRoutes } from "./lib/public-blog-sitemap";
 
 const today = new Date().toISOString().slice(0, 10);
 // vercel.json declares trailingSlash: false site-wide, so sitemap <loc> URLs
@@ -24,6 +26,19 @@ const withSlash = (p: string) => p;
 
 const routes = Array.from(
   new Map(collectRoutes().map((r) => [r.path, r])).values(),
+);
+
+// Public /blog articles are served from the same registry as the live blog,
+// rather than from legacy Markdown. Resolve them before writing any sitemap:
+// an unavailable registry must fail generation instead of dropping its URLs.
+const legacyBlogSlugs = new Set(
+  readdirSync(resolve("src/content/legacy/blog"))
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => file.slice(0, -3)),
+);
+const publicBlogRoutes = collectPublicBlogSitemapRoutes(
+  await fetchPublicPosts(undefined, AbortSignal.timeout(15_000)),
+  legacyBlogSlugs,
 );
 
 const priorityFor = (r: RouteMeta) =>
@@ -75,8 +90,16 @@ ${subset.map(urlBlock).join("\n")}
 const staticRoutes = routes.filter((r) => r.kind === "static");
 staticRoutes.push({ path: "/contractor-apply", kind: "static" } as RouteMeta);
 staticRoutes.push({ path: "/snow-removal-calculator", kind: "static" } as RouteMeta);
+// This standalone public HTML page must not enter the React prerender list.
+staticRoutes.push({
+  path: "/shovelers",
+  title: "Join the PlowWow Shoveling Crew | Metro Vancouver",
+  description: "Apply to join PlowWow’s winter shoveling crew in Metro Vancouver.",
+  kind: "static",
+});
 const cityRoutes = routes.filter((r) => r.kind === "city");
-const blogRoutes = routes.filter((r) => r.kind === "legacy-blog");
+const legacyBlogRoutes = routes.filter((r) => r.kind === "legacy-blog");
+const blogRoutes = [...legacyBlogRoutes, ...publicBlogRoutes];
 const pageRoutes = routes.filter((r) => r.kind === "legacy-page");
 
 // Neighborhood posts = blog posts whose slug matches a known neighborhood/city
@@ -93,7 +116,7 @@ const NEIGHBORHOOD_HINTS = [
   "deep-cove", "lonsdale", "queensborough", "fleetwood", "ladner",
   "campbell-heights",
 ];
-const neighborhoodRoutes = blogRoutes.filter((r) => {
+const neighborhoodRoutes = legacyBlogRoutes.filter((r) => {
   const slug = r.path.replace(/^\/(blog\/)?/, "").replace(/\/$/, "").toLowerCase();
   return NEIGHBORHOOD_HINTS.some((h) => slug.includes(h));
 });
