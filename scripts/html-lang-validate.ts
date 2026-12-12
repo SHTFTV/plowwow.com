@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { SUPPORTED_LOCALES, X_DEFAULT_LOCALE } from "./lib/locales";
+import { createSitemapHtmlReader } from "./lib/sitemap-page-html";
 
 const DIST = resolve("dist");
 const REPORT_DIR = resolve("seo-report");
@@ -46,15 +47,16 @@ function urlToFile(url: string): string {
 type Result = { url: string; lang: string | null; hreflangs: string[]; issues: string[] };
 
 const results: Result[] = [];
+const readSitemapHtml = createSitemapHtmlReader();
 for (const url of collectUrls()) {
   const file = urlToFile(url);
   const issues: string[] = [];
   let lang: string | null = null;
   let hreflangs: string[] = [];
-  if (!existsSync(file)) {
+  const html = await readSitemapHtml(url);
+  if (html === null) {
     issues.push(`missing prerendered file: ${file}`);
   } else {
-    const html = readFileSync(file, "utf8");
     const m = html.match(/<html[^>]*\blang="([^"]+)"/i);
     lang = m ? m[1] : null;
     hreflangs = [...html.matchAll(/<link[^>]+rel="alternate"[^>]+hreflang="([^"]+)"/g)].map(

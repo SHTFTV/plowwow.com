@@ -49,6 +49,14 @@ function seedPage(html: string, data: object) {
   return html.replace("</head>", () => `<script type="application/json" id="public-post-data">${json}</script></head>`);
 }
 
+// Shared by the live function and build validators, so runtime sitemap pages
+// receive the same HTML checks as prerendered pages without shipping a stale copy.
+export function renderPublicPostHtml(shellHtml: string, post: PublicPost): string {
+  const main = renderToStaticMarkup(createElement(PublicPostArticle, { post }));
+  const html = shellHtml.replace(/<main\b[^>]*>[\s\S]*?<\/main>/, () => main);
+  return seedPage(articleMetadata(html, post), { post });
+}
+
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   const url = new URL(req.url ?? "/", "https://www.plowwow.com");
   const slug = url.pathname.startsWith("/blog/")
@@ -80,9 +88,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       return;
     }
 
-    const main = renderToStaticMarkup(createElement(PublicPostArticle, { post }));
-    const html = (await shell()).replace(/<main\b[^>]*>[\s\S]*?<\/main>/, () => main);
-    res.end(seedPage(articleMetadata(html, post), { post }));
+    res.end(renderPublicPostHtml(await shell(), post));
   } catch (error) {
     console.error("Could not render the public blog", error);
     res.statusCode = 503;
