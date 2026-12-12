@@ -12,6 +12,7 @@ const legacyPosts = blogPosts.map((post) => ({
   updatedAt: post.updatedAt || null,
   image: post.image,
   alt: post.alt,
+  imageCaption: null as string | null,
   excerpt: post.blurb,
   containImage: ["abbotsford-snow-estimate-sharing-review", "vancouver-snow-removal-pavement-temperature-documentation-pilot"].includes(post.slug),
   imageWidth: 1280,
@@ -48,6 +49,7 @@ export default function HomeBlog() {
         updatedAt: null,
         image: post.image_url,
         alt: post.image_alt ?? "",
+        imageCaption: artwork.status === "reviewed" ? artwork.caption : null,
         excerpt: post.excerpt ?? "",
         containImage: artwork.fit === "contain",
         imageWidth: artwork.width,
@@ -77,16 +79,19 @@ export default function HomeBlog() {
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
           {latest.map((post) => (
             <Link key={post.slug} to={post.href} className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card hover:shadow-lg">
-              <img
-                src={post.image ?? "/og-default.jpg"}
-                alt={post.alt}
-                loading="lazy"
-                width={post.imageWidth}
-                height={post.imageHeight}
-                className={post.containImage
-                  ? "aspect-video w-full object-contain bg-[#071b35]"
-                  : "aspect-video w-full object-cover"}
-              />
+              <figure>
+                <img
+                  src={post.image ?? "/og-default.jpg"}
+                  alt={post.alt}
+                  loading="lazy"
+                  width={post.imageWidth}
+                  height={post.imageHeight}
+                  className={post.containImage
+                    ? "aspect-video w-full object-contain bg-[#071b35]"
+                    : "aspect-video w-full object-cover"}
+                />
+                {post.imageCaption && <figcaption className="px-5 pt-3 text-sm text-muted-foreground">{post.imageCaption}</figcaption>}
+              </figure>
               <div className="p-5 flex flex-col flex-1">
                 <p className="text-sm font-bold text-[#071b35]">
                   Published <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>

@@ -19,6 +19,39 @@
     "review": "Existing canonical Wow artwork visually checked in this task: exact yellow PlowWow and white .com are visible on his chest. Show the whole artwork with object-contain."
   },
   "reviewed": {
+    "check-snow-removal-company-insurance-worksafebc": {
+      "url": "https://www.plowwow.com/blog-images/check-snow-removal-company-insurance-worksafebc-branded-wow.jpg",
+      "alt": "Wow points to a document on a homeowner’s phone while a snowplow waits on the driveway.",
+      "width": 1536,
+      "height": 1024,
+      "fit": "contain",
+      "caption": "A homeowner reviews the paperwork before a snowplow starts. The scene illustrates checking both liability insurance and WorkSafeBC clearance before hiring. AI-assisted PlowWow illustration.",
+      "file": "public/blog-images/check-snow-removal-company-insurance-worksafebc-branded-wow.jpg",
+      "sha256": "f9dac497887da147ee3ed1d9a7526e2b80d99d87dda6f82faf0b27fe4b3c3dc2",
+      "review": "Original post-specific scene restored with the canonical PlowWow.com vest lettering. The whole scene and vest were visually checked."
+    },
+    "why-driveways-turn-to-black-ice-overnight": {
+      "url": "https://www.plowwow.com/blog-images/why-driveways-turn-to-black-ice-overnight-branded-wow.jpg",
+      "alt": "Wow holds a shovel beside a dark, glossy driveway at dawn, with frost along the edge.",
+      "width": 1536,
+      "height": 1024,
+      "fit": "contain",
+      "caption": "Dawn light catches a thin glaze of ice on the driveway. The scene illustrates how a paved surface can look wet after freezing overnight. AI-assisted PlowWow illustration.",
+      "file": "public/blog-images/why-driveways-turn-to-black-ice-overnight-branded-wow.jpg",
+      "sha256": "a022656d478a232aa152d74b229cdfe6d5d382331b699b42d55a366c3ffe3e52",
+      "review": "Original post-specific scene restored with the canonical PlowWow.com vest lettering. The whole scene and vest were visually checked."
+    },
+    "clear-snow-gas-meter-furnace-vents-safely": {
+      "url": "https://www.plowwow.com/blog-images/clear-snow-gas-meter-furnace-vents-safely-branded-wow.jpg",
+      "alt": "Wow uses a soft brush on loose snow atop an outdoor gas meter. A separate wall vent is visible above.",
+      "width": 1536,
+      "height": 1024,
+      "fit": "contain",
+      "caption": "The gas meter and wall vent are two separate places to check after snowfall. Wow uses a soft brush to clear loose snow from the meter. AI-assisted PlowWow illustration.",
+      "file": "public/blog-images/clear-snow-gas-meter-furnace-vents-safely-branded-wow.jpg",
+      "sha256": "188b1129f79fb065955e02f6ff67580716e1f3084f4ecd1b05e6ad06095781c4",
+      "review": "Original post-specific scene restored with the canonical PlowWow.com vest lettering. The whole scene and vest were visually checked."
+    },
     "salted-snowbanks-lawn-garden-damage": {
       "url": "https://www.plowwow.com/blog-images/salted-snowbanks-lawn-garden-damage-branded-wow.png",
       "alt": "Wow in a PlowWow.com safety vest beside a salted snowbank, lawn and garden bed.",

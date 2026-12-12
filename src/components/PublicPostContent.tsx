@@ -12,15 +12,20 @@ export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
           {posts.map((post) => {
             const artwork = getPublicPostImagePresentation(post);
             return (
-            <a key={post.slug} href={`/blog/${post.slug}`} className="overflow-hidden rounded-xl border bg-card text-card-foreground hover:border-primary">
-              <img src={post.image_url} alt={post.image_alt ?? ""} loading="lazy" width={artwork.width} height={artwork.height}
-                className={`w-full ${artwork.fit === "contain" ? "object-contain" : "object-cover"}`}
-                style={{ aspectRatio: artwork.status === "fallback" ? "16 / 9" : `${artwork.width} / ${artwork.height}` }} />
-              <div className="p-5">
-                <h2 className="text-xl font-bold">{post.title}</h2>
-                {post.excerpt && <p className="mt-2 text-muted-foreground">{post.excerpt}</p>}
-              </div>
-            </a>
+              <a key={post.slug} href={`/blog/${post.slug}`} className="overflow-hidden rounded-xl border bg-card text-card-foreground hover:border-primary">
+                <figure>
+                  <img src={post.image_url} alt={post.image_alt ?? ""} loading="lazy" width={artwork.width} height={artwork.height}
+                    className={`w-full ${artwork.fit === "contain" ? "object-contain" : "object-cover"}`}
+                    style={{ aspectRatio: artwork.status === "fallback" ? "16 / 9" : `${artwork.width} / ${artwork.height}` }} />
+                  {artwork.status === "reviewed" && artwork.caption && (
+                    <figcaption className="px-5 pt-3 text-sm text-muted-foreground">{artwork.caption}</figcaption>
+                  )}
+                </figure>
+                <div className="p-5">
+                  <h2 className="text-xl font-bold">{post.title}</h2>
+                  {post.excerpt && <p className="mt-2 text-muted-foreground">{post.excerpt}</p>}
+                </div>
+              </a>
             );
           })}
         </div>

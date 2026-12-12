@@ -39,6 +39,7 @@ function articleMetadata(html: string, post: PublicPost) {
       <meta name="twitter:title" content="${title}">
       <meta name="twitter:description" content="${description}">
       <meta name="twitter:image" content="${image}">
+      <meta name="twitter:image:alt" content="${escapeHtml(post.image_alt ?? "")}">
       ${reviewedSchema ? `<script type="application/ld+json">${reviewedSchema}</script>` : ""}
     </head>`);
 }

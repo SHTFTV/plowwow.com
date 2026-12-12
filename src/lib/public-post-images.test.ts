@@ -11,6 +11,20 @@ const legacySlug = "sidewalk-snow-clearing-deadlines-fines-metro-vancouver-langl
 const legacyUrl = `${upstream}${legacySlug}.png`;
 
 describe("public featured-image publication policy", () => {
+  it.each([
+    ["check-snow-removal-company-insurance-worksafebc", "insurance and WorkSafeBC"],
+    ["why-driveways-turn-to-black-ice-overnight", "thin glaze of ice"],
+    ["clear-snow-gas-meter-furnace-vents-safely", "gas meter and wall vent"],
+  ])("shows the entire illustrated scene and a caption for %s", (slug, description) => {
+    const post = applyPublicPostImage({ slug, image_url: `${upstream}${slug}.png` });
+    expect(post.image_url).toBe(`${origin}/blog-images/${slug}-branded-wow.jpg`);
+    expect(getPublicPostImagePresentation(post)).toMatchObject({
+      fit: "contain",
+      status: "reviewed",
+      caption: expect.stringContaining(description),
+    });
+  });
+
   it("uses the owner-approved townhouse image without changing article data", () => {
     const post = Object.freeze({
       slug: targetSlug,
