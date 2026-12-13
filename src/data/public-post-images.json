@@ -19,6 +19,17 @@
     "review": "Existing canonical Wow artwork visually checked in this task: exact yellow PlowWow and white .com are visible on his chest. Show the whole artwork with object-contain."
   },
   "reviewed": {
+    "snow-removal-rental-landlord-tenant-bc": {
+      "url": "https://www.plowwow.com/blog-images/snow-removal-rental-landlord-tenant-bc-branded-wow.jpg",
+      "alt": "Wow holds a snow shovel beside two snowy walkways as a woman checks the pavement outside a duplex.",
+      "width": 1536,
+      "height": 1024,
+      "fit": "contain",
+      "caption": "Two front doors, two paths. At a rental property, who clears the walkways depends on the building and the tenancy agreement. AI-assisted PlowWow illustration.",
+      "file": "public/blog-images/snow-removal-rental-landlord-tenant-bc-branded-wow.jpg",
+      "sha256": "653715c9630f011819237640fe8ca2949dc4dc3a4a90b3dca58df1023a2fffea",
+      "review": "December 13 rental scene reviewed at full and card size. One Wow, legible yellow PlowWow and white .com on the vest, both entrances visible."
+    },
     "check-snow-removal-company-insurance-worksafebc": {
       "url": "https://www.plowwow.com/blog-images/check-snow-removal-company-insurance-worksafebc-branded-wow.jpg",
       "alt": "Wow points to a document on a homeowner’s phone while a snowplow waits on the driveway.",

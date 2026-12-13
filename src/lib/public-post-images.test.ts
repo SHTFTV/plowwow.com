@@ -12,6 +12,7 @@ const legacyUrl = `${upstream}${legacySlug}.png`;
 
 describe("public featured-image publication policy", () => {
   it.each([
+    ["snow-removal-rental-landlord-tenant-bc", "two paths"],
     ["check-snow-removal-company-insurance-worksafebc", "insurance and WorkSafeBC"],
     ["why-driveways-turn-to-black-ice-overnight", "thin glaze of ice"],
     ["clear-snow-gas-meter-furnace-vents-safely", "gas meter and wall vent"],
