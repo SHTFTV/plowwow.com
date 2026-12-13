@@ -29,9 +29,9 @@ export const cities: City[] = [
     cityHall: { lat: 49.2606, lon: -123.1139, address: "453 W 12th Ave" },
     name: "Vancouver",
     province: "BC",
-    tagline: "Snow Removal Vancouver for Strata, Commercial & Residential Properties",
+    tagline: "Snow Removal in Vancouver, BC",
     intro:
-      "Vancouver snow removal, sidewalk clearing, salting and ice control for strata, apartments, retail, offices and booked residential routes — from Downtown and the West End to Kitsilano, Mount Pleasant, East Vancouver and the south side.",
+      "PlowWow clears sidewalks, driveways, parkade ramps and parking lots for Vancouver homes, strata buildings and businesses. Request plowing, hand clearing or salting for your address.",
     ogImage: "https://www.plowwow.com/og-vancouver.jpg",
     snowfall: [
       { month: "Nov", cm: 4 },
@@ -50,34 +50,30 @@ export const cities: City[] = [
     ],
     faqs: [
       {
-            "q": "Can I request snow removal for a Vancouver property?",
-            "a": "PlowWow accepts enquiries for strata, commercial and residential snow clearing, salting and de-icing. Send the property address, required areas and preferred timing. Accepted scope, route availability and service windows are confirmed in your quote."
+        "q": "Can you clear the sidewalk and leave the driveway to me?",
+        "a": "Yes. Ask for a sidewalk or walkway quote and mark where you want the work to stop. Include the side street on a corner lot. Tell us if the route to the door also needs steps or a ramp cleared."
       },
       {
-            "q": "Is an online estimate a confirmed booking?",
-            "a": "No. The estimator is a beta starting point. A submitted request, reviewed quote and accepted booking are separate stages. Heavy or prolonged snowfall, accumulated snow, relocation and unusual access may need a separately reviewed scope."
+        "q": "Can I book a single visit during a storm?",
+        "a": "Call 604-761-1518 with the address, the depth of snow already on the ground and the entrance you need to use. We’ll check the route for an opening. An online estimate alone does not book a crew."
       },
       {
-            "q": "What should a Vancouver strata or commercial enquiry include?",
-            "a": "Include entrances, sidewalks, parking lanes, stairs, parkade ramps, access restrictions and the person coordinating the site. Identify which areas matter first and who can approve the proposal."
+        "q": "Can a strata request salting when it hasn’t snowed?",
+        "a": "Yes. A shaded ramp or a walkway below a downspout can freeze on a clear night. Identify the trouble spots and agree on when to treat them, who requests another visit and how materials are charged."
       },
       {
-            "q": "Can a plan include salting and de-icing?",
-            "a": "Yes. Discuss treatment areas, service triggers and any follow-up requirements when reviewing the property. Product choices and the accepted work depend on the actual site and agreement."
+        "q": "What should I send for a commercial quote?",
+        "a": "Send the street address, opening time, delivery schedule and a photo or plan showing customer entrances, parking lanes and loading bays. Identify any gate, overhead clearance limit or area where we can’t store snow."
       },
       {
-            "q": "How are tight access, loading areas and parkades handled?",
-            "a": "Describe the layout and restrictions before the quote is accepted. Equipment access, service windows and any proposed snow-storage location need to be reviewed for the property."
+        "q": "What happens if snow keeps falling?",
+        "a": "Your agreement sets the return window and work included. For seasonal plans, continuous snowfall of 12 hours or more or an event of 20 cm or more carries a 40% surcharge on the agreed per-event baseline."
       },
       {
-            "q": "What service records should I request?",
-            "a": "Ask what arrival information, completed-work notes and photographs are included in your proposed service. Reporting requirements should be agreed with PlowWow; records do not guarantee insurance coverage or a particular outcome."
-      },
-      {
-            "q": "When should I enquire about seasonal service?",
-            "a": "Enquire before the work is needed so there is time to discuss the site and the service options. Confirm current route capacity and the terms of the one-year, three-year, five-event or on-call option directly. A preferred date is not a dispatch confirmation."
+        "q": "How can our building keep track of work?",
+        "a": "Name the person who should receive service records. Specify which entrances need time entries, treatment notes or photos when you request the quote so the proposal can cover your reporting needs."
       }
-],
+    ],
   },
   {
     slug: "new-westminster",

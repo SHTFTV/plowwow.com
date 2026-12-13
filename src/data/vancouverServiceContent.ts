@@ -4,66 +4,66 @@ import type { CityCopy, CitySection } from "./cityContent";
 export const vancouverSections: CitySection[] = [
   {
     "id": "vancouver-property-scope",
-    "heading": "Start with the property and the people using it",
+    "heading": "What needs to be clear before the first person arrives?",
     "paragraphs": [
-      "A useful Vancouver snow-removal plan starts with the areas people actually need to reach. For a strata building, that may mean the main entrance, pedestrian gate, stairs, visitor parking and the route between the sidewalk and lobby. A commercial property may need customer access, a loading area and a clear route for staff arriving before opening. A residential request can include a driveway, front steps and the walking connection to the street. List those surfaces separately rather than treating the whole address as one uniform area.",
-      "PlowWow offers snow clearing, salting and de-icing enquiries for strata, commercial and residential properties. The appropriate equipment, accepted work and available route depend on the site. Tell us what the building is used for, which areas matter first and who can answer questions about access. An enquiry begins that discussion; it does not confirm that a crew has been dispatched or that a preferred service window has been accepted."
+      "Start at the door people use first. At a strata building that might be the side entrance beside the accessible parking stall. At a bakery it might be the back door where the first delivery arrives. Walk from that door to the street and mark every step, turn and change of surface on a photo. Add the time someone first needs the route.",
+      "Make a second pass for vehicles. Mark the lane a delivery truck needs to turn, the parkade exit and any stalls that must stay open. If the caretaker handles the lobby steps and PlowWow clears the walk, choose a handoff point both people can find, such as the bottom landing. That small detail prevents a strip of packed snow between two cleared surfaces."
     ]
   },
   {
     "id": "vancouver-sidewalk-plan",
-    "heading": "Keep public-sidewalk responsibilities separate from the private scope",
+    "heading": "How to measure a Vancouver sidewalk",
     "paragraphs": [
-      "The City of Vancouver says owners and occupants must remove snow and ice from the full width of the sidewalk in front of their property, and along the side of a corner lot, by 10 a.m. each day during the conditions described in its winter guidance. Check the City's current page when preparing your plan. That source describes municipal responsibilities; it is not a promise about PlowWow's response time or an assessment of your particular property.",
-      "Mark the sidewalk frontage on the same sketch as the entrance and private walkway so the contractor can distinguish them. Discuss who is responsible for each area, the requested clearing window and what happens when conditions change. If another party maintains an adjacent area, record the boundary instead of assuming the two services join automatically. A clear scope also helps a replacement building contact understand the arrangement without reconstructing the original conversation."
+      "Measure the frontage along the street and the full width of the sidewalk. At a corner, measure the second side separately. A 20 m frontage with a 1.5 m sidewalk covers 30 m². A side street with another 12 m of sidewalk at the same width adds 18 m². The total in this example is 48 m² before the path to the door.",
+      "Note any boulevard trees, signposts, benches or bike racks that narrow the working space. A photo taken along the sidewalk shows these obstacles better than a photo from across the street. Add a second view of the curb crossing and the front gate. If a neighbouring business shares the frontage, mark the property boundary on the photo so both parties know where to start."
     ]
   },
   {
     "id": "vancouver-access-review",
-    "heading": "Describe entrances, ramps and equipment access",
+    "heading": "Where can a plow turn and leave snow?",
     "paragraphs": [
-      "Send a wider view of the property as well as any close detail you want reviewed. Useful context includes gates, stairs, slope changes, a parkade ramp, a narrow pedestrian entrance and the route equipment would take to reach the work. Say whether parked vehicles, deliveries or building operations can limit access. Approximate dimensions can help an early conversation, but label them as approximate and distinguish them from measured quantities in an accepted scope.",
-      "For a downtown or mixed-use site, discuss opening hours and the person who can arrange entry. Identify a proposed snow-storage location for review rather than assuming there is spare space beside the driveway. Keep entrances, drainage and other site restrictions visible in the conversation. Do not move or disturb equipment or uncertain hazards to improve a photograph. The site review and agreed service plan determine which methods and access arrangements are appropriate."
+      "On a narrow East Vancouver lane, check how parked vehicles affect the turn into the property. Measure the opening between the gateposts and note any clearance sign above the entrance. Show the gate in its open position. A gate that swings into the lane can take up the space a vehicle needs to turn.",
+      "Choose a snow storage spot before the first visit. Keep sightlines open where drivers cross a sidewalk, especially at the top of a parkade ramp. Leave room to reach hydrants, exits, waste bins and drains. If the only space is a parking stall, identify the stall and arrange to keep it empty. Ask for a separate hauling price if the site has nowhere to store another pile."
     ]
   },
   {
     "id": "vancouver-treatment-plan",
-    "heading": "Agree what clearing and ice treatment mean for your site",
+    "heading": "Where meltwater freezes overnight",
     "paragraphs": [
-      "Plowing, hand clearing and ice treatment are different tasks. A quote should make clear which surfaces are included, what starts a visit and whether treatment or a further check is part of the arrangement. Ask how the plan deals with a forecast change, continued accumulation or water that may refreeze. These are questions to resolve with the contractor for the actual property, rather than a universal timetable inferred from a city landing page.",
-      "Keep product and application decisions with the people responsible for the work and the relevant site requirements. This page does not prescribe a chemical concentration, salt quantity or temperature cutoff. Explain any known surface restrictions or building requirements before a scope is accepted. Where a treatment, follow-up visit or relocation task is outside the proposed work, ask how it would be reviewed and authorised. Clear exclusions are more useful than an undefined promise to handle every condition."
+      "Look at the property after rain. Water that crosses a walkway from a downspout or collects at the bottom of a ramp can freeze as temperatures fall. Trace where it comes from and where it drains. A shaded north entrance can stay icy after the sunny side of the same building has dried.",
+      "Point out fresh concrete, decorative stone and any surfaces with product restrictions. Your caretaker may already have maintenance instructions from the installer. Share those with the quote request. For a building with an exposed ramp and a covered courtyard, ask for separate treatment instructions for each area. Decide who will check for new ice after runoff starts and how that person should request a return visit."
     ]
   },
   {
     "id": "vancouver-quote-review",
-    "heading": "Use the estimate as a starting point for a reviewed quote",
+    "heading": "What to compare in two snow removal quotes",
     "paragraphs": [
-      "The PlowWow online estimate gives you a way to begin describing the property. Follow the estimator's current instructions and review the areas and service option before relying on its result. Beta estimates describe a starting scenario; unusual access, heavy or prolonged snowfall, accumulated snow, relocation and additional work can require a different scope. Keep an estimate, a submitted request and an accepted booking as separate steps.",
-      "For a strata or commercial enquiry, include the site address, intended areas, building contact and preferred timing. Ask which assumptions support the quote and what needs checking before it can be accepted. If you are comparing proposals, give each contractor the same description and review the work, exclusions and service triggers alongside the total. A lower or higher figure alone does not show whether two offers cover the same task."
+      "Put both quotes beside the same marked site plan. Check the area each one covers, the snow depth that triggers a visit, when the service window starts and what happens if snow continues to fall. A price for a single pass through a parking lane can look attractive until you add the pedestrian work required before opening.",
+      "Ask each contractor to price the same example. Suppose snow starts at midnight, the shop opens at eight and rain turns to ice that evening. Which visits are included? Is salt billed separately? Would clearing the ridge left across the driveway by a street plow count as another visit? For seasonal pricing, ask for the dollar amount used to calculate any extreme storm charge."
     ]
   },
   {
     "id": "vancouver-contract-handover",
-    "heading": "Give the accepted plan an owner and a change process",
+    "heading": "A handover checklist for strata councils",
     "paragraphs": [
-      "Decide who can confirm the scope and who will coordinate access during a winter event. In a managed building, those may be different people. Tell the contractor which person should receive operational messages and which person can review a proposed change. Keep the latest accepted version where the people responsible can find it, with private resident and customer information restricted to the appropriate direct conversation.",
-      "Ask what records will be supplied for the service you are considering. Arrival information, notes about completed work and photographs can be discussed as part of the required reporting level. They should describe what actually happened, including an access problem or an excluded area. A record is not a guarantee that an incident cannot occur, that an insurance claim will be accepted or that a premium will fall. Those decisions involve other parties and the applicable terms."
+      "Give the caretaker and the property manager the same marked plan. Label entrances as residents describe them, such as the Kingsway lobby or the lane gate. On a building with more than one civic address, add the correct number beside each entrance. Write down who can approve extra work if conditions change outside office hours.",
+      "Before the first storm, walk the property with the person who usually opens the building. Check whether a change to bicycle storage, a construction fence or a delivery area has blocked a route. Share updated photos if the layout has changed. Keep gate codes out of public notes and arrange access directly with the service contact. Tell residents which parking stalls need to remain empty."
     ]
   },
   {
     "id": "vancouver-local-areas",
-    "heading": "Bring the neighbourhood into the access conversation",
+    "heading": "Planning around shops, apartments and houses",
     "paragraphs": [
-      "Vancouver enquiries can involve Downtown and the West End, Kitsilano and the West Side, Mount Pleasant, East Vancouver and the south side. The neighbourhood name helps locate a request; it does not establish an automatic priority or an available route. Include the actual address and explain the property layout. A storefront entrance, townhouse driveway and apartment parkade can need different arrangements even when they share a nearby street.",
-      "Use the linked neighbourhood and planning guides for additional context, then confirm the details that apply to your own site. The map on this page uses City Hall as a geographic reference, not as a PlowWow office or equipment yard. For a property outside Vancouver, use the appropriate service-area page and identify its city in the enquiry. Availability, travel, access and the accepted service window remain subject to direct review."
+      "On Commercial Drive, a café may share a frontage with an apartment entrance. The café needs a clear path for the morning queue while residents need access around the corner to the lane. A sketch showing both doors gives the crew a better starting point than the business address alone.",
+      "In Kitsilano, a house divided into suites may have a front staircase, a basement entrance and a path beside the garage. Tell us which household uses each route. In the West End, a short driveway can lead to a busy underground parkade. For that layout, include the sidewalk crossing and the crest of the ramp in the same photo so the crew can see where pedestrians and vehicles meet."
     ]
   },
   {
     "id": "vancouver-next-step",
-    "heading": "Take the next step without assuming a booking",
+    "heading": "A sample request you can adapt",
     "paragraphs": [
-      "Start with the Vancouver quote route or call 604-761-1518 to discuss the property. Tell us whether you need a planned seasonal arrangement, booked visits or an on-call enquiry, and ask what can currently be offered. Include any fixed building milestone and the decision you need next. We keep the estimate and request routes available on this page so you can move from general information to a property-specific discussion.",
-      "Before treating the work as confirmed, check the accepted scope, price, timing and contact arrangements with PlowWow. If a council, owner or facilities manager needs to approve the proposal, keep that decision visible. Save the current written agreement and any later revision. The goal is a usable winter-service plan for the actual site, supported by clear responsibilities and a direct contact route, rather than a promise based only on a postcode, a promotional image or a general forecast."
+      "“We manage a corner apartment building in Mount Pleasant. Residents leave through the front lobby from 6 a.m. The side entrance has a ramp and the back lane leads to six parking spaces. Our caretaker clears the covered steps. Please price both public sidewalks, the lobby approach and the ramp, with a separate option for the parking area and ice treatment.”",
+      "Add your address, postal code, a contact number and a photo of each approach. If you need a visit today, include the approximate snow depth, whether vehicles have packed it down and the time you need access. For a longer agreement, include the dates you want covered. Call 604-761-1518 if a gate, delivery or other access issue needs a conversation before we quote."
     ]
   }
 ];

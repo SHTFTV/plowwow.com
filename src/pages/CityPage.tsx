@@ -211,7 +211,7 @@ const CityPage = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }} />
+      {!isVancouver && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }} />}
 
       <TopBar />
       <Navbar />
@@ -226,7 +226,7 @@ const CityPage = () => {
           <div className="container relative z-10 py-20 md:py-28">
             <div className="max-w-3xl">
               <span className="inline-flex items-center gap-2 bg-secondary text-secondary-foreground font-heading font-bold px-4 py-1.5 rounded-full text-sm mb-5 shadow-lg">
-                <Snowflake className="w-4 h-4" /> {city.slug === "vancouver" ? "Vancouver snow & ice service" : `Serving ${city.name} 24/7`}
+                <Snowflake className="w-4 h-4" /> {city.slug === "vancouver" ? "Strata · Commercial · Residential" : `Serving ${city.name} 24/7`}
               </span>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-5">
                 {city.tagline}
@@ -238,7 +238,7 @@ const CityPage = () => {
                   size="lg"
                   className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-heading font-bold rounded-full text-lg px-8 shadow-xl"
                 >
-                  <Link to={`/${city.slug}/quote`}>Get a Free Quote</Link>
+                  <Link to={`/${city.slug}/quote`}>{isVancouver ? "Get a Vancouver Quote" : "Get a Free Quote"}</Link>
                 </Button>
                 <Button
                   asChild
@@ -253,9 +253,9 @@ const CityPage = () => {
               </div>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3 max-w-2xl">
                 {(city.slug === "vancouver" ? [
-                  { icon: Clock, label: "Reviewed service windows" },
-                  { icon: ShieldCheck, label: "Written property scope" },
-                  { icon: Truck, label: "Route availability confirmed" },
+                  { icon: Clock, label: "Seasonal plans" },
+                  { icon: ShieldCheck, label: "Sidewalk clearing" },
+                  { icon: Truck, label: "Parking lot plowing" },
                 ] : [
                   { icon: Clock, label: "24/7 Monitoring" },
                   { icon: ShieldCheck, label: "WorkSafeBC Insured" },
@@ -274,34 +274,34 @@ const CityPage = () => {
           </div>
         </section>
 
-        {isVancouver && <nav aria-label="Vancouver page sections" className="container py-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold"><a href="#vancouver-service-heading" className="underline">Services</a><a href="#vancouver-property-scope" className="underline">Property planning</a><a href="#vancouver-sidewalk-plan" className="underline">Sidewalk responsibilities</a><a href="#vancouver-quote-review" className="underline">Quote and booking</a><a href="#vancouver-faq" className="underline">Questions</a><Link to="/vancouver/quote" className="underline">Request a quote</Link></nav>}
-        <WowStrataCallout cityName={city.name} quotePath={`/${city.slug}/quote`} />
+        {isVancouver && <nav aria-label="Vancouver page sections" className="container py-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold"><a href="#vancouver-service-heading" className="underline">Services</a><a href="#vancouver-property-scope" className="underline">Planning checklist</a><a href="#vancouver-sidewalk-deadline" className="underline">Sidewalk responsibilities</a><a href="#vancouver-prices" className="underline">Pricing</a><a href="#vancouver-faq" className="underline">Questions</a><Link to="/vancouver/quote" className="underline">Request a quote</Link></nav>}
+        {!isVancouver && <WowStrataCallout cityName={city.name} quotePath={`/${city.slug}/quote`} />}
 
         {isVancouver && (
-          <section className="py-16 bg-background" aria-labelledby="vancouver-service-heading">
+          <section className="pt-6 pb-10 bg-background" aria-labelledby="vancouver-service-heading">
             <div className="container">
               <div className="max-w-3xl mb-10">
-                <p className="text-sm font-bold uppercase tracking-widest text-primary mb-3">Vancouver winter service</p>
+                <p className="text-sm font-bold uppercase tracking-widest text-primary mb-3">Choose your service</p>
                 <h2 id="vancouver-service-heading" className="text-3xl md:text-4xl font-black text-foreground mb-4">
-                  One plan for plowing, walkways and ice control
+                  What needs clearing at your property?
                 </h2>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Vancouver storms are often wet, fast-changing and followed by overnight refreezing. We build each route around the property’s real risk points—not just the driveway—so entrances, sidewalks, parkade ramps, loading areas and parking lanes stay usable.
+                  Tell us which entrance needs to open first and when. We’ll check access, quote the work and confirm route availability for your address.
                 </p>
               </div>
               <div className="grid md:grid-cols-3 gap-6">
                 {[
                   {
-                    title: "Before the storm",
-                    body: "Site review, priority-area mapping, equipment planning and optional pre-treatment for forecast ice or snow.",
+                    title: "Strata and apartments",
+                    body: "Connect the lobby, accessible stalls and rear exits with cleared paths. Add salting for exposed steps and parkade ramps.",
                   },
                   {
-                    title: "During accumulation",
-                    body: "Route-based dispatch for contracted sites, with plowing and hand clearing matched to access needs and agreed triggers.",
+                    title: "Shops and commercial sites",
+                    body: "Plan plowing around opening hours and deliveries. Include customer parking, storefront sidewalks and loading bays.",
                   },
                   {
-                    title: "After clearing",
-                    body: "De-icing, refreeze checks and service records for strata councils, property managers and commercial operators.",
+                    title: "Homes and rental properties",
+                    body: "Book sidewalk and walkway clearing. Add a driveway, front steps or a path to a basement suite to your quote.",
                   },
                 ].map((item) => (
                   <article key={item.title} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
@@ -310,14 +310,6 @@ const CityPage = () => {
                   </article>
                 ))}
               </div>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild className="rounded-full font-bold">
-                  <Link to="/vancouver/quote">Request a Vancouver Site Review</Link>
-                </Button>
-                <Button asChild variant="outline" className="rounded-full font-bold">
-                  <a href="tel:6047611518">Call 604-761-1518</a>
-                </Button>
-              </div>
             </div>
           </section>
         )}
@@ -325,7 +317,7 @@ const CityPage = () => {
         {isVancouver && <section className="container pb-12" aria-labelledby="vancouver-past-work-heading">
           <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
             <h2 id="vancouver-past-work-heading" className="text-2xl font-black mb-3">Vancouver property experience</h2>
-            <p className="text-muted-foreground leading-relaxed">PlowWow’s past strata work includes University Gate in Vancouver’s UBC area and an East Georgia strata property. Pedestrian work at those properties included front and rear routes and internal shared sidewalks. Each winter’s renewal is confirmed separately.</p>
+            <p className="text-muted-foreground leading-relaxed">At University Gate near UBC and a strata property on East Georgia, PlowWow cleared front and rear access routes and shared sidewalks.</p>
             <Link className="inline-block mt-4 font-bold underline" to="/medical-strata-snow-removal-property-experience">Read our property experience →</Link>
 
             <article className="mt-6 grid items-center gap-6 border-t border-border pt-6 md:grid-cols-2 md:gap-8" aria-labelledby="cedar-cottage-work-heading">
@@ -345,34 +337,25 @@ const CityPage = () => {
                   </Link>
                 </div>
               </div>
-              <figure className="min-w-0">
-                <img
-                  src="/images/cedar-cottage-kingsway-winter-illustration.jpg"
-                  alt="Snow-covered Kingsway beside a cleared sidewalk and an apartment frontage"
-                  width={1280}
-                  height={720}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-auto w-full rounded-xl"
-                />
-                <figcaption className="mt-2 text-sm text-muted-foreground">
-                  AI-generated illustration of winter conditions on Kingsway in Vancouver.
-                </figcaption>
+              <figure className="min-w-0 border-l-4 border-secondary bg-muted/40 px-5 py-4">
+                <blockquote className="text-lg leading-relaxed font-medium">“The crew is always on time, does a thorough job, and keeps our snow removal costs consistent, which is very important for budgeting.”</blockquote>
+                <figcaption className="mt-3 text-sm text-muted-foreground">Arturo Neyra, Manager, Cedar Cottage Apartments · December 2025</figcaption>
               </figure>
             </article>
           </div>
         </section>}
 
-        {isVancouver && <section className="container pb-12" aria-label="Vancouver snow removal pricing and sidewalk responsibilities"><div className="mt-10 rounded-2xl border border-primary/30 bg-card p-6 md:p-8">
+        {isVancouver && <section id="vancouver-prices" className="container pb-12" aria-label="Vancouver snow removal pricing and sidewalk responsibilities"><div className="rounded-2xl border border-primary/30 bg-card p-6 md:p-8">
                 <h2 className="text-2xl font-black mb-3">What does snow removal in Vancouver cost?</h2>
-                <p className="text-muted-foreground leading-relaxed">Start with your address and postal code in our online estimator. The area to clear, stairs, slopes, parkade ramps, access and treatment needs all affect the estimate. Choose seasonal service, booked visits or an on-call request to suit the property; route availability and the final scope are confirmed before booking.</p>
-                <p className="mt-3 text-sm text-muted-foreground">Estimator prices are beta estimates for normal-condition snowfall events. Heavy or prolonged storms, accumulated snow, relocation and extra work need a separately confirmed scope. An estimate is not a confirmed dispatch or formal contract.</p>
-                <Button asChild className="mt-5 rounded-full font-bold"><Link to="/quote?city=vancouver">Enter your address for an instant estimate</Link></Button><p className="mt-4"><a href="/snow-removal-calculator" className="font-bold underline">Use the Vancouver snow removal cost calculator ↗</a> — enter measured walkways and clearing areas, compare a winter visit scenario, and download the itemized result.</p>
+                <p className="text-muted-foreground leading-relaxed">For a straightforward residential sidewalk or walkway, five booked visits start at <strong>$125 per visit</strong>. A single on-call visit starts at <strong>$150</strong>, subject to route availability. Driveways, steps, slopes and difficult access cost extra. We quote strata and commercial sites individually.</p>
+                <p className="mt-3 text-sm text-muted-foreground">The online estimator gives a preliminary price for normal snowfall. We confirm the work, price and route before booking. Heavy snow, prolonged storms and hauling may cost extra.</p>
+                <Button asChild className="mt-5 rounded-full font-bold"><Link to="/vancouver/quote">Get a free quote</Link></Button>
+                <p className="mt-4"><Link to="/snow-removal-calculator" className="font-bold underline">Calculate costs from your measurements</Link> or <Link className="font-bold underline" to="/snow-removal-vancouver-bc-reliable-residential-commercial-service-plow-wow">compare booking options and sample prices</Link>.</p>
               </div>
-              <div className="mt-8 rounded-2xl border border-border p-6">
+              <div id="vancouver-sidewalk-deadline" className="mt-8 rounded-2xl border border-border p-6">
                 <h2 className="text-2xl font-black mb-3">Who clears the sidewalk outside your property?</h2>
-                <p className="text-muted-foreground leading-relaxed">Vancouver owners and occupants are responsible for clearing snow and ice from the full width of the adjacent sidewalk, including the side of a corner lot, by 10 a.m. each day when snow or freezing conditions are present. Include the frontage in your service plan and confirm the agreed clearing window.</p>
-                <a className="inline-block mt-3 underline underline-offset-4" href="https://vancouver.ca/streets-transportation/snow-removal-from-city-streets.aspx" target="_blank" rel="noopener noreferrer">City of Vancouver: current sidewalk snow and ice guidance ↗</a>
+                <p className="text-muted-foreground leading-relaxed">Vancouver owners and occupants must clear snow and ice from the full width of the sidewalk beside their property by <strong>10 a.m. every day</strong> in snow or freezing conditions. On a corner lot, include both street frontages. Tell us if the public sidewalk is part of the work you need.</p>
+                <a className="inline-block mt-3 underline underline-offset-4" href="https://vancouver.ca/streets-transportation/snow-removal-from-city-streets.aspx" target="_blank" rel="noopener noreferrer">Read the City of Vancouver sidewalk rules ↗</a>
               </div></section>}
 
         {city.slug === "richmond" && (
@@ -388,13 +371,13 @@ const CityPage = () => {
           </section>
         )}
 
-        <PriorityCityCluster citySlug={city.slug} />
-        {city.slug === "vancouver" && <CityPricingGuides citySlug="vancouver" />}
+        {!isVancouver && <PriorityCityCluster citySlug={city.slug} />}
 
-        <CitySnowVideo cityName={city.name} poster={ogImage} promotional={isVancouver} />
+        {!isVancouver && <CitySnowVideo cityName={city.name} poster={ogImage} promotional={isVancouver} />}
 
         {/* City Map */}
-        <section className="py-16" id="map">
+        {!isVancouver && (
+          <section className="py-16" id="map">
           <div className="container">
             <div className="text-center max-w-2xl mx-auto mb-8">
               <h2 className="text-3xl md:text-4xl font-black text-foreground mb-3">
@@ -409,17 +392,18 @@ const CityPage = () => {
               <DirectionsCard cityName={city.name} province={city.province} cityHall={city.cityHall} />
             </div>
           </div>
-        </section>
+          </section>
+        )}
 
         {/* Snowfall + Neighborhoods */}
         <section className="py-20" id="climate">
           <div className="container">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <h2 className="text-3xl md:text-4xl font-black text-foreground mb-3">
-                {isVancouver ? "Plan around the property" : `${city.name}'s Winter, by the Numbers`}
+                {isVancouver ? "Vancouver service areas" : `${city.name}'s Winter, by the Numbers`}
               </h2>
               <p className="text-muted-foreground">
-                {isVancouver ? "Use the actual address, access and accepted scope when planning winter service." : "Typical monthly snowfall and the neighborhoods we dispatch first."}
+                {isVancouver ? "Send your postal code and photos so we can check the route and price the work." : "Typical monthly snowfall and the neighborhoods we dispatch first."}
               </p>
             </div>
             <div className="grid lg:grid-cols-2 gap-8">
@@ -448,9 +432,9 @@ const CityPage = () => {
 
 
               <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
-                <h3 className="font-heading font-bold text-xl mb-1">{isVancouver ? "Vancouver enquiry areas" : "Priority Neighborhoods"}</h3>
+                <h3 className="font-heading font-bold text-xl mb-1">{isVancouver ? "Neighbourhoods and property types" : "Priority Neighborhoods"}</h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  {isVancouver ? "Identify the actual property; routes and availability are reviewed individually." : `Where ${city.name} crews dispatch first when a storm triggers.`}
+                  {isVancouver ? "Include the nearest cross street if your entrance faces a lane." : `Where ${city.name} crews dispatch first when a storm triggers.`}
                 </p>
                 <ul className="space-y-3">
                   {city.neighborhoods.map((n) => (
@@ -472,14 +456,15 @@ const CityPage = () => {
         </section>
 
         {/* Fleet showcase — visual break */}
-        <section className="py-16 bg-muted/30" id="fleet">
+        {!isVancouver && (
+          <section className="py-16 bg-muted/30" id="fleet">
           <div className="container">
             <div className="text-center max-w-2xl mx-auto mb-10">
               <h2 className="text-3xl md:text-4xl font-black text-foreground mb-3">
-                {isVancouver ? "Equipment planning for your site" : `The ${city.name} Fleet`}
+                {`The ${city.name} Fleet`}
               </h2>
               <p className="text-muted-foreground">
-                {isVancouver ? "Illustrative PlowWow equipment artwork. The equipment and methods for your property are confirmed in the reviewed scope." : `Right-sized iron for every ${city.name} property — from highway-grade plow trucks to skid steers and walk-behind salters for tight courtyards.`}
+                {`Right-sized iron for every ${city.name} property — from highway-grade plow trucks to skid steers and walk-behind salters for tight courtyards.`}
               </p>
             </div>
             <div className="grid md:grid-cols-3 gap-6">
@@ -494,23 +479,36 @@ const CityPage = () => {
                 >
                   <img
                     src={img.src}
-                    alt={isVancouver ? `Illustrative PlowWow equipment artwork: ${img.label.split(" ")[0]}` : img.label}
+                    alt={img.label}
                     loading="lazy"
                     className="w-full h-56 object-cover"
                   />
                   <figcaption className="p-4 text-sm text-muted-foreground">
-                    {isVancouver ? "PlowWow equipment illustration; not a photograph of a Vancouver service visit." : img.label}
+                    {img.label}
                   </figcaption>
                 </figure>
               ))}
             </div>
           </div>
-        </section>
+          </section>
+        )}
 
         {/* Long-form SEO/AEO/GEO/LLM content — unique per city */}
         <section className="py-16 bg-background" id="deep-dive">
           <div className="container max-w-3xl">
-            {copySections.map((s, idx) => (
+            {isVancouver ? (
+              <>
+                <h2 className="text-3xl font-black mb-6">Plan your snow service</h2>
+                {copySections.map((s) => (
+                  <details className="border-t border-border py-4 scroll-mt-24" id={s.id} key={s.id}>
+                    <summary className="cursor-pointer text-lg font-bold">{s.heading}</summary>
+                    {s.paragraphs.map((p, i) => (
+                      <p key={i} className="text-muted-foreground mt-4 leading-relaxed">{p}</p>
+                    ))}
+                  </details>
+                ))}
+              </>
+            ) : copySections.map((s, idx) => (
               <div key={s.id}>
                 <article id={s.id} className="mb-10">
                   <h2 className="text-2xl md:text-3xl font-black text-foreground mb-4">
@@ -522,29 +520,29 @@ const CityPage = () => {
                     </p>
                   ))}
                 </article>
-                {idx === Math.floor(copySections.length / 3) && (
+                {!isVancouver && idx === Math.floor(copySections.length / 3) && (
                   <figure className="my-10 rounded-2xl overflow-hidden border border-border">
                     <img
                       src={crewImg}
-                      alt={isVancouver ? "PlowWow crew branding image" : `PlowWow crew on a ${city.name} site after an overnight push`}
+                      alt={`PlowWow crew on a ${city.name} site after an overnight push`}
                       loading="lazy"
                       className="w-full h-64 md:h-80 object-cover"
                     />
                     <figcaption className="p-4 text-sm text-muted-foreground bg-card">
-                      {isVancouver ? "PlowWow crew branding image, not a Vancouver project or dispatch record." : `The ${city.name} crew — same faces, every storm.`}
+                      {`The ${city.name} crew — same faces, every storm.`}
                     </figcaption>
                   </figure>
                 )}
-                {idx === Math.floor((copySections.length * 2) / 3) && (
+                {!isVancouver && idx === Math.floor((copySections.length * 2) / 3) && (
                   <figure className="my-10 rounded-2xl overflow-hidden border border-border">
                     <img
                       src={walkBehindImg}
-                      alt={isVancouver ? "Illustrative PlowWow walk-behind salter artwork" : `Walk-behind salter treating a ${city.name} walkway`}
+                      alt={`Walk-behind salter treating a ${city.name} walkway`}
                       loading="lazy"
                       className="w-full h-56 md:h-72 object-cover"
                     />
                     <figcaption className="p-4 text-sm text-muted-foreground bg-card">
-                      {isVancouver ? "Illustrative equipment branding; walkway methods depend on the accepted property scope." : "Walk-behind salters finish what the trucks cannot reach."}
+                      {"Walk-behind salters finish what the trucks cannot reach."}
                     </figcaption>
                   </figure>
                 )}
@@ -602,6 +600,7 @@ const CityPage = () => {
         </section>
 
         {/* Neighborhood guides for this city */}
+        {isVancouver && <CityPricingGuides citySlug="vancouver" />}
         {(() => {
           const posts = city ? postsForCity(city.slug).slice(0, 9) : [];
           if (posts.length === 0) return null;

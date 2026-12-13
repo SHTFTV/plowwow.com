@@ -8,6 +8,8 @@ Markdown Content:
 
 # Hastings-Sunrise East Vancouver Snow Removal
 
+For a Hastings-Sunrise address, [check Vancouver snow removal rates and booking options](/vancouver). Include the lane entrance if it serves a second suite.
+
 **What “unlimited” means:** Seasonal plans have no visit cap for the services, areas and dates in your written agreement. Visits follow conditions, agreed triggers and safe route operations. Extreme-event charges apply: 40% of the agreed per-event baseline for continuous snowfall of 12 hours or more, or an event of 20 cm or more. [Read the Unlimited Clarification Policy](/unlimited-clarification-policy).
 
 
@@ -17,7 +19,7 @@ Residential driveways, character-home walkways, retail storefronts along Hasting
 
 We've been clearing snow across Greater Vancouver since the Lower Mainland's record-snow winters of the early 2010s, and Hastings-Sunrise is one of our priority dispatch zones every season. This guide is a complete look at what professional snow removal in Hastings-Sunrise actually involves — what we clear, how we price it, when we arrive, what we use, and how to get on the schedule before the first flake falls.
 
-![Hastings-Sunrise East Vancouver snow removal — PlowWow worker shoveling and salting a snow-covered character home sidewalk on a tree-lined East Hastings residential street at dawn](/blog-images/hastings-sunrise-east-vancouver-snow-removal.jpg)
+![Hastings-Sunrise East Vancouver snow removal — PlowWow worker shoveling and salting a snow-covered character home sidewalk on a tree-lined East Hastings residential street at dawn](/blog-images/hastings-sunrise-east-vancouver-snow-removal.jpg "Hastings-Sunrise sidewalk illustration")
 
 ## Why Hastings-Sunrise Needs a Real Snow Plan
 
