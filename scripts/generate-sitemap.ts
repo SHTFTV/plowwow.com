@@ -121,11 +121,13 @@ const tagRoutes: RouteMeta[] = staticRoutes.filter((r) => r.path.startsWith("/bl
 
 writeUrlset("sitemap-static.xml", staticRoutes.filter((r) => !r.path.startsWith("/blog/tag/")));
 writeUrlset("sitemap-cities.xml", cityRoutes);
+// Vancouver has a customer testimonial in place of the promotional film.
+const videoRoutes = cityRoutes.filter((route) => route.path.replace(/\/$/, "") !== "/vancouver");
 const videoXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-${cityRoutes.map((route) => `  <url>
+${videoRoutes.map((route) => `  <url>
     <loc>${BASE_URL}${withSlash(route.path)}</loc>
 ${SUPPORTED_LOCALES.map((locale) => `    <xhtml:link rel="alternate" hreflang="${locale}" href="${localizedUrl(BASE_URL, withSlash(route.path), locale)}" />`).join("\n")}
     <xhtml:link rel="alternate" hreflang="x-default" href="${localizedUrl(BASE_URL, withSlash(route.path), X_DEFAULT_LOCALE)}" />
@@ -142,7 +144,7 @@ ${SUPPORTED_LOCALES.map((locale) => `    <xhtml:link rel="alternate" hreflang="$
 </urlset>
 `;
 writeFileSync(resolve("public", "sitemap-videos.xml"), videoXml);
-console.log(`✓ sitemap-videos.xml (${cityRoutes.length} urls)`);
+console.log(`✓ sitemap-videos.xml (${videoRoutes.length} urls)`);
 writeUrlset("sitemap-blog.xml", blogRoutes);
 if (neighborhoodRoutes.length) writeUrlset("sitemap-neighborhoods.xml", neighborhoodRoutes);
 writeUrlset("sitemap-tags.xml", tagRoutes);
