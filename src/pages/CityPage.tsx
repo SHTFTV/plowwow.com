@@ -342,6 +342,12 @@ const CityPage = () => {
                 <figcaption className="mt-3 text-sm text-muted-foreground">Arturo Neyra, Manager, Cedar Cottage Apartments · December 2025</figcaption>
               </figure>
             </article>
+            <p className="mt-6 border-t border-border pt-5 text-sm text-muted-foreground">
+              Has PlowWow serviced your property?{" "}
+              <a className="font-semibold text-primary underline underline-offset-4" href="https://g.page/r/Cf-ZG5SVPU_uECE/review" target="_blank" rel="noopener noreferrer">
+                Share your experience on Google
+              </a>
+            </p>
           </div>
         </section>}
 
