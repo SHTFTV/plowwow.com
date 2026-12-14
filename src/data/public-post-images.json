@@ -19,6 +19,17 @@
     "review": "Existing canonical Wow artwork visually checked in this task: exact yellow PlowWow and white .com are visible on his chest. Show the whole artwork with object-contain."
   },
   "reviewed": {
+    "what-is-anti-icing-brine-before-storm": {
+      "url": "https://www.plowwow.com/blog-images/what-is-anti-icing-brine-before-storm-branded-wow.jpg",
+      "alt": "Wow stands beside a truck spraying parallel stripes of salt brine on a bare townhouse driveway before snow arrives.",
+      "width": 1600,
+      "height": 900,
+      "fit": "contain",
+      "caption": "A spray bar lays down stripes of brine on bare pavement before a storm. Original AI illustration by PlowWow.",
+      "file": "public/blog-images/what-is-anti-icing-brine-before-storm-branded-wow.jpg",
+      "sha256": "082832eb182a1dbcbf1b70eff54e3947bf286183d0a226488ea89dec9a56cb7f",
+      "review": "December 14, 2026. Single Wow with yellow PlowWow and white .com on the vest, clear of the shovel. Full 16:9 scene reviewed at article, blog and homepage card sizes, including mobile."
+    },
     "snow-removal-rental-landlord-tenant-bc": {
       "url": "https://www.plowwow.com/blog-images/snow-removal-rental-landlord-tenant-bc-branded-wow.jpg",
       "alt": "Wow holds a snow shovel beside two snowy walkways as a woman checks the pavement outside a duplex.",

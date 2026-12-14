@@ -18,7 +18,37 @@ function articleMetadata(html: string, post: PublicPost) {
   const canonical = `https://www.plowwow.com/blog/${post.slug}`;
   const image = escapeHtml(post.image_url);
   const artwork = getPublicPostImagePresentation(post);
-  const reviewedSchema = post.slug === "how-to-shovel-snow-safely-back-heart" ? JSON.stringify([{ "@context":"https://schema.org", "@type":"Article", headline:post.title, datePublished:post.published_at, dateModified:"2026-11-30", image:post.image_url, mainEntityOfPage:canonical, author:{"@type":"Organization",name:"PlowWow"}}, {"@context":"https://schema.org","@type":"FAQPage",mainEntity:(post.faq??[]).map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))}]).replace(/</g,"\\u003c") : "";
+  let reviewedSchema = post.slug === "how-to-shovel-snow-safely-back-heart" ? JSON.stringify([{ "@context":"https://schema.org", "@type":"Article", headline:post.title, datePublished:post.published_at, dateModified:"2026-11-30", image:post.image_url, mainEntityOfPage:canonical, author:{"@type":"Organization",name:"PlowWow"}}, {"@context":"https://schema.org","@type":"FAQPage",mainEntity:(post.faq??[]).map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))}]).replace(/</g,"\\u003c") : "";
+  if (post.slug === "what-is-anti-icing-brine-before-storm") {
+    const publisher = { "@type": "Organization", name: "PlowWow", url: "https://www.plowwow.com/" };
+    reviewedSchema = JSON.stringify([
+      {
+        "@context": "https://schema.org", "@type": "BlogPosting",
+        headline: post.title, description: post.meta_description, inLanguage: "en-CA",
+        datePublished: post.published_at, dateModified: "2026-12-14T18:28:07Z",
+        mainEntityOfPage: canonical, url: canonical,
+        author: { "@type": "Organization", name: "PlowWow Team", url: "https://www.plowwow.com/author/plowwow-team" },
+        publisher,
+        image: { "@type": "ImageObject", url: post.image_url, width: artwork.width, height: artwork.height, caption: artwork.caption },
+        spatialCoverage: { "@type": "Place", name: "Lower Mainland, British Columbia, Canada" },
+        citation: (post.sources ?? []).map(source => source.url),
+      },
+      {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        mainEntity: (post.faq ?? []).map(({ q, a }) => ({
+          "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+      {
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "PlowWow", item: publisher.url },
+          { "@type": "ListItem", position: 2, name: "Blog", item: publisher.url + "blog" },
+          { "@type": "ListItem", position: 3, name: post.title, item: canonical },
+        ],
+      },
+    ]).replace(/</g, "\\u003c");
+  }
   return html
     .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${title}</title>`)
     .replace(/<link[^>]+rel="canonical"[^>]*>/gi, "")
