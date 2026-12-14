@@ -4,7 +4,7 @@ const HowItWorks = () => {
   const steps = [
     { num: "1", title: "Get Your Free Quote", desc: "Call 604-761-1518 or email Wow@PlowWow.com with your address and property details." },
     { num: "2", title: "Automatic Service Starts", desc: "Once we begin your seasonal contract, we monitor weather 24/7 across all Lower Mainland service areas." },
-    { num: "3", title: "Automatic Dispatch", desc: "When snowfall reaches trigger depth (typically 2-3 inches), your property is automatically cleared — no phone call needed!" },
+    { num: "3", title: "Automatic Dispatch", desc: "We dispatch automatically when snow reaches the depth in your service agreement, typically 2–3 inches (about 5–8 cm). No call needed." },
     { num: "4", title: "Enjoy Your Winter", desc: "Relax knowing your property is safe, accessible, and maintained throughout the entire winter season." },
   ];
 

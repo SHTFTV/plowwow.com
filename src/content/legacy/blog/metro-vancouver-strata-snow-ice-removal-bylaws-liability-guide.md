@@ -3,7 +3,7 @@ SEO Title: Metro Vancouver Strata Snow and Ice Removal Guide | PlowWow
 URL Source: https://www.plowwow.com/metro-vancouver-strata-snow-ice-removal-bylaws-liability-guide
 Description: Metro Vancouver strata and commercial owners have a 10:00 AM sidewalk duty, freeze-thaw black ice, and concrete risk from rock salt. This is the 2026/2027 field guide.
 Published: 2026-12-07T18:40:00-08:00
-Updated: 2026-12-07T18:40:00-08:00
+Updated: 2026-12-13T13:45:00-08:00
 
 Markdown Content:
 
@@ -63,7 +63,7 @@ British Columbia courts do not hold strata corporations or commercial landlords 
 To protect the strata corporation’s insurance deductible and avoid personal injury litigation, the winter contractor file should include:
 
 1. **Written scope and a site coverage diagram.** A marked aerial site map defining exact plow zones, hand-shovelling stairs, parkade ramps, loading bays, garbage enclosures, and adjacent municipal sidewalks.
-2. **A dual-trigger dispatch protocol.** Automatic dispatch triggered both by snowfall accumulation (for example, 2 cm to 5 cm) and by sub-zero freeze alerts when pavement is wet.
+2. **A dual-trigger dispatch protocol.** Specify when crews should respond to snow and when they should treat wet pavement at risk of freezing. For example, a strata may choose a snow trigger between 2 and 5 cm. Your written agreement sets the actual triggers for your property.
 3. **Timestamped GPS and photo service logs.** Digital verification showing the arrival time, departure time, material applied, and before-and-after site photographs for every visit. If a slip occurs at 8:15 AM, a GPS-stamped photo showing de-icing completed at 6:40 AM is the single strongest piece of evidence an insurer can hold.
 4. **Active WorkSafeBC clearance and commercial general liability.** Verification that the contractor carries at least $2 million to $5 million in commercial general liability insurance specifically endorsed for snow and ice operations, alongside active WorkSafeBC coverage.
 5. **Clear scope boundaries between ground and roof.** Professional ground-maintenance contractors cover drivable surfaces, walkways, parkade ramps, and city sidewalks. Snow removal from elevated building roofs requires specialized fall-protection systems and dedicated roofing contractors, so a roof is not part of a ground contract.
@@ -90,7 +90,7 @@ Budgeting for winter maintenance in coastal BC means balancing predictable month
 
 **Seasonal flat-rate contracts (November 1 to March 31).** The strata or commercial owner pays a fixed monthly installment across the five-month winter window regardless of whether Metro Vancouver sees 3 storms or 20 freeze events. This suits strata councils with strict annual operating budgets, medical buildings, and retail plazas that cannot absorb a sudden midwinter invoice spike. The seasonal rate should explicitly include unlimited freeze-watch salting, city sidewalk clearing, and parkade ramp de-icing, without hidden per-bag salt surcharges.
 
-**Prepaid 5-visit service packs.** A 5-visit pack pre-allocates guaranteed route priority for 5 full-site plow and salt dispatches at a structured bundle rate, typically carrying a single upfront administrative and priority allocation over base per-event rates, rather than compounding per visit. This suits smaller multi-family stratas or commercial lots that want guaranteed route placement and locked-in pricing without a full seasonal retainer.
+**Prepaid 5-visit service packs.** Prepay for five plowing and salting visits to reserve your place on the route. For the same work, each visit costs 20% more than the seasonal per-visit rate. The same rate applies to all five visits. This suits smaller multi-family stratas or commercial lots that want guaranteed route placement and locked-in pricing without a full seasonal retainer.
 
 **Per-event, time-and-materials dispatch.** The property is billed only when a weather trigger is met and crews service the property. This suits industrial yards or low-traffic properties with flexible morning opening hours. Per-event clients are dispatched after seasonal and 5-pack contract routes during heavy regional storms, and a severe cold snap can exceed the cost of a seasonal flat rate.
 
@@ -120,7 +120,7 @@ No. Standard commercial and strata snow removal contracts cover ground-level dri
 
 Whether a strata council manages a 40-unit residential complex in Burnaby, a corner commercial plaza on Commercial Drive, or a medical facility in New Westminster, documented freeze-watch salting and a 10:00 AM sidewalk plan protect residents and the operating budget.
 
-- **Get a preliminary budget.** Use the PlowWow snow and salt calculator at [plowwow.com](https://www.plowwow.com/) to compare a seasonal flat rate with a 5-visit pack for your square footage and sidewalk frontage.
+- **Get a preliminary budget.** The [PlowWow snow removal calculator](https://www.plowwow.com/snow-removal-calculator) shows starting prices for seasonal routes. Ask for a site-specific quote to compare seasonal and five-visit pricing for your strata.
 - **Request a site coverage diagram.** Book a walkthrough so the Lower Mainland crew can map parkade ramps, pedestrian entrances, concrete-safe de-icing zones, and municipal sidewalk boundaries before the next overnight freeze.
 
 Final price, route availability, and timing require a confirmed proposal. Nothing on this page is a guaranteed attendance commitment.
