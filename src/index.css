@@ -168,3 +168,17 @@ html { overflow-x: clip; }
 .prose a { color: #124a73; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 .prose a:hover { color: #082f49; }
 .prose a strong { color: inherit; }
+
+/* Dynamic posts without approved custom art use the transparent crew mascot.
+   The same winter scene sits behind it in the homepage, blog and article. */
+figure > img[src$="/images/wow-approved-crew.webp"] {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1584 / 672 !important;
+  box-sizing: border-box;
+  padding: 2% 0;
+  object-fit: contain;
+  object-position: 12% center;
+  background: #143e67 url("./assets/plowwow-banner.webp") center / cover no-repeat;
+}
