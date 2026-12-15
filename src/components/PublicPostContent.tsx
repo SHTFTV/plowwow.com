@@ -17,6 +17,7 @@ export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => {
             const artwork = getPublicPostImagePresentation(post);
+            const published = Date.parse(post.published_at);
             return (
               <a key={post.slug} href={`/blog/${post.slug}`} className="overflow-hidden rounded-xl border bg-card text-card-foreground hover:border-primary">
                 <figure>
@@ -29,6 +30,11 @@ export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
                 </figure>
                 <div className="p-5">
                   <h2 className="text-xl font-bold">{post.title}</h2>
+                  {Number.isFinite(published) && (
+                    <time dateTime={post.published_at} className="mt-1 block text-sm text-muted-foreground">
+                      {new Intl.DateTimeFormat("en-CA", { dateStyle: "long", timeZone: "America/Vancouver" }).format(published)}
+                    </time>
+                  )}
                   {post.excerpt && <p className="mt-2 text-muted-foreground">{post.excerpt}</p>}
                 </div>
               </a>
