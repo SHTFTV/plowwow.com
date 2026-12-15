@@ -4,6 +4,12 @@ import remarkGfm from "remark-gfm";
 import type { PostSummary, PublicPost } from "../lib/public-posts";
 import { getPublicPostImagePresentation } from "../lib/public-post-images";
 
+const winterCover: React.CSSProperties = {
+  aspectRatio: "1584 / 672", width: "100%", height: "auto", display: "block", boxSizing: "border-box",
+  padding: "2% 0", objectFit: "contain", objectPosition: "12% center",
+  background: "#143e67 url('/images/journal-winter.webp') center / cover no-repeat",
+};
+
 export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
   return <div id="public-blog-posts">
     {posts.length > 0 && (
@@ -16,7 +22,7 @@ export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
                 <figure>
                   <img src={post.image_url} alt={post.image_alt ?? ""} loading="lazy" width={artwork.width} height={artwork.height}
                     className={`w-full ${artwork.fit === "contain" ? "object-contain" : "object-cover"}`}
-                    style={{ aspectRatio: artwork.status === "fallback" ? "16 / 9" : `${artwork.width} / ${artwork.height}` }} />
+                    style={artwork.status === "fallback" ? winterCover : { aspectRatio: `${artwork.width} / ${artwork.height}` }} />
                   {artwork.status === "reviewed" && artwork.caption && (
                     <figcaption className="px-5 pt-3 text-sm text-muted-foreground">{artwork.caption}</figcaption>
                   )}
@@ -47,7 +53,7 @@ export function PublicPostArticle({ post }: { post: PublicPost }) {
             {new Intl.DateTimeFormat("en-CA", { dateStyle: "long", timeZone: "America/Vancouver" }).format(new Date(post.published_at))}
           </time>
           <figure className="my-8">
-            <img src={post.image_url} alt={post.image_alt ?? ""} width={artwork.width} height={artwork.height} className="w-full rounded-xl object-contain" fetchPriority="high" />
+            <img src={post.image_url} alt={post.image_alt ?? ""} width={artwork.width} height={artwork.height} className="w-full rounded-xl object-contain" style={artwork.status === "fallback" ? winterCover : undefined} fetchPriority="high" />
             {artwork.caption && <figcaption className="mt-2 text-sm text-muted-foreground">{artwork.caption}</figcaption>}
           </figure>
         </header>
