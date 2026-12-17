@@ -161,6 +161,17 @@
       "file": "public/blog-images/how-to-shovel-snow-safely-back-heart-v2.jpg",
       "sha256": "a7bcb4109cbc857ac164f49364ad7c20ed918206015a9208164aecc0d17a32f3",
       "review": "Existing reviewed-public-posts.json article and approved image; preserved."
+    },
+    "will-metro-vancouver-have-a-white-christmas-2026": {
+      "url": "https://www.plowwow.com/blog-images/will-metro-vancouver-have-a-white-christmas-2026.jpg",
+      "alt": "Wow waves beside a Christmas tree on a snowy Vancouver waterfront, with Canada Place lit up across the harbour.",
+      "width": 1672,
+      "height": 941,
+      "fit": "contain",
+      "caption": "An AI-assisted Christmas illustration featuring PlowWow’s Wow mascot. Imagined scene, December 2026.",
+      "file": "public/blog-images/will-metro-vancouver-have-a-white-christmas-2026.jpg",
+      "sha256": "e02ae845657f055a4c95a5987fb529fc073a30723d0e14021b528b65b1e81180",
+      "review": "Single Wow with shovel and two-line PlowWow.com vest, based on the official crew artwork. Reviewed at full size."
     }
   },
   "grandfathered": {

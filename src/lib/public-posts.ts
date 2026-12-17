@@ -40,8 +40,15 @@ export async function fetchPublicPosts(slug?: string, signal?: AbortSignal) {
     if (!response.ok) throw new Error(`Public posts API returned ${response.status}`);
     const page = await response.json() as PostSummary[];
     posts.push(...page.filter((post) => validPostSlug(post.slug)));
-    if (slug || page.length < pageSize) return posts.map((post) =>
-      applyPublicPostImage(reviewed.find((entry) => entry.slug === post.slug) ?? post),
-    );
+    if (slug) return posts.map(post => applyPublicPostImage(post));
+    if (page.length < pageSize) {
+      const merged = new Map(posts.map(post => [post.slug, post]));
+      for (const { title, slug, excerpt, image_url, image_alt, published_at } of reviewed) {
+        merged.set(slug, { title, slug, excerpt, image_url, image_alt, published_at });
+      }
+      return [...merged.values()]
+        .sort((a,b) => Date.parse(b.published_at) - Date.parse(a.published_at) || a.slug.localeCompare(b.slug))
+        .map(post => applyPublicPostImage(post));
+    }
   }
 }

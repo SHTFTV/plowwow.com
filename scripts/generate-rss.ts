@@ -1,3 +1,4 @@
+import reviewed from "../src/data/reviewed-public-posts.json";
 import { readdirSync, readFileSync, writeFileSync, statSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
@@ -67,6 +68,10 @@ const items = readdirSync(BLOG_DIR)
       : null;
     return { slug, title, blurb, pub, url, image };
   })
+  .concat(reviewed.filter(post => post.slug === "will-metro-vancouver-have-a-white-christmas-2026").map(post => ({
+    slug: post.slug, title: post.title, blurb: post.excerpt ?? "", pub: Date.parse(post.published_at),
+    url: SITE + "/blog/" + post.slug, image: post.image_url
+  })))
   .sort((a, b) => b.pub - a.pub || (savedOrder.get(a.slug) ?? 9999) - (savedOrder.get(b.slug) ?? 9999));
 
 const lastBuild = new Date(items[0]?.pub ?? Date.now()).toUTCString();
