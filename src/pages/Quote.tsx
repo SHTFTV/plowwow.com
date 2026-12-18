@@ -42,6 +42,6 @@ export default function Quote({ cityName, citySlug }: { cityName?: string; cityS
    </div>
    <figure className="pq-wow"><img src="/quote-media/wow-quote-hero.webp" alt="Wow holding a snow removal quote clipboard" width="1536" height="1024" fetchPriority="high"/><figcaption>AI concept illustration · Wow with a quote sheet. Background: PlowWow promotional winter-service footage.</figcaption></figure>
   </section>
-  <section className="pq-booking"><h2>Your price first. Follow-up when you want it.</h2><p>Enter a complete street address and city. Your combined residential starting estimate appears immediately, with no measurements, signup or email required.</p><p>The estimate is for a standard residential property on a seasonal route, before GST. Larger properties, commercial sites and unusual access need a confirmed quote.</p><p>If you want a follow-up, the button carries your address and estimate into the request form.</p></section>
+  <section className="pq-booking"><h2>Your price first. Follow-up when you want it.</h2><p>Choose a house or commercial lot and enter your address. For parking lots, outline the pavement on the map or enter the square feet to clear.</p><p>These estimates are per seasonal route visit, before GST. Larger properties, commercial sites and unusual access need a confirmed quote.</p><p>If you want a follow-up, the button carries your address and estimate into the request form.</p></section>
  </main><Footer/></div>;
 }
