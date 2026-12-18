@@ -8,6 +8,9 @@ $('simple-form').addEventListener('submit',async e=>{e.preventDefault();const re
 if(!commercial && $('kind').value!=='house')throw Error('Choose the property type.');
 $('found').textContent=place.formatted_address;
 $('commercial').hidden=!commercial;
+$('manual').hidden=!commercial;
+$('choices').hidden=true;
+$('request').hidden=true;
 $('result-title').textContent=commercial?'Plow truck · estimate per visit':'Your residential starting estimate';
 $('estimate').textContent=commercial?'Find my property':'Show my price →';
 $('result').hidden=false;
@@ -40,12 +43,27 @@ if(!commercial){
  review(s.name,s.price,'Standard home. '+s.scope+' Confirm scope, price and availability.');
 }else{
  setupLot(map,center,city,review,rev);
+ // Owner-supplied clearing allowance for this scope, never a measured area.
+ const site=knownLot(place.address_components);
+ if(site && $('kind').value==='lot'){
+  const base=RATES.commercialCallout+site.clearing;
+  review('Commercial lot · '+site.scope,base,
+   'Seasonal estimate includes $'+site.clearing+' for '+site.scope+' and the $'+RATES.commercialCallout+' truck call-out. Before GST. Subject to site review.');
+  $('note').textContent='This estimate uses the saved site scope. To change it, enter the full clearing area or draw it on the map below.';
+ }
 }
 $('result').focus();
 $('result').scrollIntoView({block:'start'});
 }catch(err){$('error').textContent=err.message?.includes('ZERO_RESULTS')?'We couldn’t find that address. Check the street number and city.':err.message||'We couldn’t locate that address. Please try again.';}finally{submit.disabled=false;submit.textContent=buttonText();}});
 $('request').addEventListener('click',()=>{if(!draft)return;try{sessionStorage.setItem('plowwow.quoteDraft.v1',JSON.stringify(draft));sessionStorage.removeItem('plowwow.quoteReceipt.v1');window.top.location.href='/quote/request';}catch{$('error').textContent='Your browser could not keep the estimate. Call 604-761-1518 or email wow@plowwow.com.';}});
 
+function knownLot(components){
+ const part=type=>components.find(c=>c.types.includes(type))?.long_name?.trim().toLowerCase();
+ if(part('street_number')==='880' && /^malkin (ave|avenue)\.?$/.test(part('route')) &&
+    part('locality')==='vancouver' && !part('subpremise')){
+  return {clearing:202,scope:'the lot including five side parking spaces'};
+ }
+}
 function truckScope(){return ['lot','strata','large'].includes($('kind').value)}
 function buttonText(){return truckScope()?'Find my property →':'Show my price →'}
 for(const id of ['address','kind'])$(id).addEventListener('input',()=>{
@@ -58,10 +76,11 @@ function setupLot(map,center,city,review,rev){
  let points=[],geometry;
  const path=new google.maps.Polyline({map,clickable:false,strokeColor:'#ffbd24',strokeWeight:4});
  $('measure').reset();
- $('note').textContent='Combined snow and salt service. Enter square footage manually or mark one or more separate areas below.';
+
  const rates='CAD $'+RATES.commercialCallout+' truck call-out per plow visit + $'+RATES.lotPerSqFt+'/sq ft + $'+RATES.walkPerFoot+'/linear ft of walkway, before GST.';
  function invalidate(){
-  draft=null; $('choices').hidden=true;$('booking').onchange=null; $('scope').textContent=rates; $('request').hidden=true;$('price').textContent='Area required';
+  $('note').textContent='Enter the total square feet below or outline the pavement on the map. Include side parking once.';
+  draft=null; $('choices').hidden=true;$('booking').onchange=null; $('scope').textContent=rates; $('request').hidden=true;$('price').textContent='Enter area to see both prices';
   $('issue').textContent='';$('area-status').textContent=shapes.length+' saved areas · '+points.length+' points in progress';
  }
  function update(){
@@ -90,7 +109,7 @@ function setupLot(map,center,city,review,rev){
  };
  $('undo').onclick=()=>{
   if(!points.length&&shapes.length){points=shapes.pop().points;outlines.pop().setMap(null)}
-  points.pop();update();
+  if(points.length){points.pop();update()}
  };
  $('clear').onclick=()=>{outlines.splice(0).forEach(o=>o.setMap(null));shapes.length=0;points=[];update()};
  $('measure').oninput=invalidate;
