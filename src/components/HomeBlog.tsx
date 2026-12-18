@@ -58,9 +58,17 @@ export default function HomeBlog() {
       });
     }
   }
+  // Keep all four stories when multiple daily posts share the review fallback.
+  const seenImages = new Set<string>();
   const latest = [...posts.values()]
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
-    .slice(0, 4);
+    .slice(0, 4)
+    .map((post) => {
+      const key = (post.image || "/og-default.jpg").replace(/^https?:\/\/(www\.)?plowwow\.com/i, "").split(/[?#]/)[0];
+      const headlineCover = seenImages.has(key);
+      seenImages.add(key);
+      return { ...post, headlineCover };
+    });
 
   return (
     <section className="py-16 md:py-24 bg-muted/30" aria-labelledby="home-blog-heading">
@@ -88,19 +96,26 @@ export default function HomeBlog() {
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
           {latest.map((post) => (
             <Link key={post.slug} to={post.href} className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card hover:shadow-lg">
-              <figure>
-                <img
-                  src={post.image ?? "/og-default.jpg"}
-                  alt={post.alt}
-                  loading="lazy"
-                  width={post.imageWidth}
-                  height={post.imageHeight}
-                  className={post.containImage
-                    ? "aspect-video w-full object-contain bg-[#071b35]"
-                    : "aspect-video w-full object-cover"}
-                />
-                {post.imageCaption && <figcaption className="px-5 pt-3 text-sm text-muted-foreground">{post.imageCaption}</figcaption>}
-              </figure>
+              {post.headlineCover ? (
+                <div className="flex aspect-video flex-col justify-center bg-[#071b35] p-5 text-white">
+                  <span className="mb-2 text-xs font-bold uppercase tracking-widest text-[#ffcd57]">PlowWow.com</span>
+                  <h3 className="text-xl font-bold leading-tight">{post.title}</h3>
+                </div>
+              ) : (
+                <figure>
+                  <img
+                    src={post.image ?? "/og-default.jpg"}
+                    alt={post.alt}
+                    loading="lazy"
+                    width={post.imageWidth}
+                    height={post.imageHeight}
+                    className={post.containImage
+                      ? "aspect-video w-full object-contain bg-[#071b35]"
+                      : "aspect-video w-full object-cover"}
+                  />
+                  {post.imageCaption && <figcaption className="px-5 pt-3 text-sm text-muted-foreground">{post.imageCaption}</figcaption>}
+                </figure>
+              )}
               <div className="p-5 flex flex-col flex-1">
                 <p className="text-sm font-bold text-[#071b35]">
                   Published <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
@@ -108,7 +123,7 @@ export default function HomeBlog() {
                 {post.updatedAt && post.updatedAt !== post.publishedAt && (
                   <p className="text-xs mt-2">Updated <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time></p>
                 )}
-                <h3 className="mt-4 text-xl font-bold leading-tight">{post.title}</h3>
+                {!post.headlineCover && <h3 className="mt-4 text-xl font-bold leading-tight">{post.title}</h3>}
                 <p className="mt-3 text-sm text-muted-foreground flex-1">{post.excerpt}</p>
                 <span className="mt-5 text-[#071b35] font-semibold">Read the story →</span>
               </div>

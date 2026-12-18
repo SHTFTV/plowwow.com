@@ -172,6 +172,39 @@
       "file": "public/blog-images/will-metro-vancouver-have-a-white-christmas-2026.jpg",
       "sha256": "e02ae845657f055a4c95a5987fb529fc073a30723d0e14021b528b65b1e81180",
       "review": "Single Wow with shovel and two-line PlowWow.com vest, based on the official crew artwork. Reviewed at full size."
+    },
+    "holiday-travel-snow-home-ready-before-you-leave": {
+      "url": "https://www.plowwow.com/blog-images/holiday-travel-snow-home-ready-before-you-leave-branded-wow.jpg",
+      "alt": "Wow waves beside packed luggage and a cleared path outside a holiday home.",
+      "width": 1600,
+      "height": 900,
+      "fit": "contain",
+      "caption": "Wow waves beside packed luggage and a cleared path outside a holiday home. Original AI illustration by PlowWow.",
+      "file": "public/blog-images/holiday-travel-snow-home-ready-before-you-leave-branded-wow.jpg",
+      "sha256": "8d5214366b683326f79ac1e192e0bc3a3d6819629a9049f93075d6fa71f46e7b",
+      "review": "December 17, 2026. One Wow with yellow PlowWow and white .com legible on the orange vest at card and article sizes."
+    },
+    "garbage-recycling-pickup-during-snow": {
+      "url": "https://www.plowwow.com/blog-images/garbage-recycling-pickup-during-snow-branded-wow.jpg",
+      "alt": "Wow stands by three collection bins on a cleared driveway after snowfall.",
+      "width": 1600,
+      "height": 900,
+      "fit": "contain",
+      "caption": "Wow stands by three collection bins on a cleared driveway after snowfall. Original AI illustration by PlowWow.",
+      "file": "public/blog-images/garbage-recycling-pickup-during-snow-branded-wow.jpg",
+      "sha256": "c31db55658439eebac82d75db091030bbd9400da9de02ddcf06b741f78241e1e",
+      "review": "December 17, 2026. One Wow with yellow PlowWow and white .com legible on the orange vest at card and article sizes."
+    },
+    "document-snow-clearing-protect-from-slip-claims": {
+      "url": "https://www.plowwow.com/blog-images/document-snow-clearing-protect-from-slip-claims-branded-wow.jpg",
+      "alt": "Wow shows a phone photo of a cleared walkway outside a snowy building.",
+      "width": 1600,
+      "height": 900,
+      "fit": "contain",
+      "caption": "Wow shows a phone photo of a cleared walkway outside a snowy building. Original AI illustration by PlowWow.",
+      "file": "public/blog-images/document-snow-clearing-protect-from-slip-claims-branded-wow.jpg",
+      "sha256": "6edd9981e71140a78231e34bee6b83886ca9328604008dc579aafc5c553edfc1",
+      "review": "December 17, 2026. One Wow with yellow PlowWow and white .com legible on the orange vest at card and article sizes."
     }
   },
   "grandfathered": {
