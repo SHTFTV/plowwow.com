@@ -8,17 +8,28 @@
     "postCount": 18
   },
   "fallback": {
-    "url": "https://www.plowwow.com/images/wow-approved-crew.webp",
-    "alt": "Wow, the PlowWow mascot, wearing a blue beanie and an orange safety vest with PlowWow.com across his chest.",
-    "width": 1024,
-    "height": 1024,
+    "url": "https://www.plowwow.com/blog-images/plowwow-winter-walkway.jpg",
+    "alt": "Wow, wearing an orange PlowWow.com vest, waves beside a cleared path leading to a snow-covered house.",
+    "width": 1600,
+    "height": 900,
     "fit": "contain",
-    "caption": "PlowWow brand illustration.",
-    "file": "public/images/wow-approved-crew.webp",
-    "sha256": "c430a87d6a53c556221638d7ebbed33d6ffb30ab8fc80178a09d10e452289b6b",
-    "review": "Existing canonical Wow artwork visually checked in this task: exact yellow PlowWow and white .com are visible on his chest. Show the whole artwork with object-contain."
+    "caption": "Wow waves from a freshly cleared walkway at sunrise. Original AI illustration by PlowWow.",
+    "file": "public/blog-images/plowwow-winter-walkway.jpg",
+    "sha256": "13f01685bb1412a4ef61a7f83803db744e38f91fceddbc7b603572e8244105e8",
+    "review": "December 18, 2026. Complete scene with one Wow and legible yellow PlowWow and white .com on his vest at card size. Display this image on its own."
   },
   "reviewed": {
+    "snow-removal-multi-day-storm-what-to-expect": {
+      "url": "https://www.plowwow.com/blog-images/snow-removal-multi-day-storm-what-to-expect-branded-wow.jpg",
+      "alt": "Wow holds a shovel on a cleared sidewalk while a snowplow pushes fresh snow to the curb at dusk.",
+      "width": 1600,
+      "height": 900,
+      "fit": "contain",
+      "caption": "A plow makes another pass as snow falls beside Wow’s cleared sidewalk. Original AI illustration by PlowWow.",
+      "file": "public/blog-images/snow-removal-multi-day-storm-what-to-expect-branded-wow.jpg",
+      "sha256": "3753931fd5d7b52bf49d787e62d1cf376c59a7fc2c277f53bb6ceaa8d1dccee7",
+      "review": "December 18, 2026. One Wow, a separate road plow and legible yellow PlowWow and white .com on the orange vest at article, card and social preview sizes."
+    },
     "what-is-anti-icing-brine-before-storm": {
       "url": "https://www.plowwow.com/blog-images/what-is-anti-icing-brine-before-storm-branded-wow.jpg",
       "alt": "Wow stands beside a truck spraying parallel stripes of salt brine on a bare townhouse driveway before snow arrives.",
