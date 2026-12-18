@@ -36,6 +36,10 @@ Source: https://resources.sima.org/snow-and-ice-resource-center/asset-check-is-y
 
 Source-URL/title dedupe found no existing copy. Related equipment-access and first-route-readiness articles reviewed; new angle is what the customer's scope, communication and priorities do when equipment becomes unavailable. New slug: snow-equipment-readiness-backup-plan-sima.
 
+## Daily cover handling, December 18, 2026
+
+The daily feed can publish before a story has a reviewed image. While it waits, show the complete 1600×900 `plowwow-winter-walkway.jpg` scene and its illustration credit on cards and articles. Never layer a mascot or winter banner behind a finished cover. A default cover means the story still needs artwork. Check the exact article slug in the live feed, create and review a scene for that story, then add it to the reviewed manifest with its SHA-256 and caption. Verify the card, article and social image URL after deployment. Keep the original publication time and daily schedule.
+
 ## Actual existing automation route and missing bridge
 
 Working release route observed: owner prepares article Markdown in src/content/legacy/blog, hero in public/blog-images, reviewed hash and generated discovery metadata; a leased GitHub main commit triggers the existing Vercel Git deployment. The site build regenerates indexes/RSS/sitemaps and runs validators. Actual-domain browser/image/canonical/schema/feed checks finish the manual release. Preserve the existing GitHub build/CI/SEO/prerender workflows.

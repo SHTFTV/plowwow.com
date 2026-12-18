@@ -4,7 +4,7 @@ import { applyPublicPostImage, getPublicPostImagePresentation } from "./public-p
 
 const origin = "https://www.plowwow.com";
 const upstream = "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/";
-const fallbackUrl = `${origin}/images/wow-approved-crew.webp`;
+const fallbackUrl = `${origin}/blog-images/plowwow-winter-walkway.jpg`;
 const targetSlug = "snow-shared-driveway-townhouse-lane";
 const correctedUrl = `${origin}/blog-images/snow-shared-driveway-townhouse-lane-branded-wow-v2.jpg`;
 const legacySlug = "sidewalk-snow-clearing-deadlines-fines-metro-vancouver-langley";
@@ -12,6 +12,7 @@ const legacyUrl = `${upstream}${legacySlug}.png`;
 
 describe("public featured-image publication policy", () => {
   it.each([
+    ["snow-removal-multi-day-storm-what-to-expect", "another pass"],
     ["what-is-anti-icing-brine-before-storm", "stripes of brine"],
     ["snow-removal-rental-landlord-tenant-bc", "two paths"],
     ["check-snow-removal-company-insurance-worksafebc", "insurance and WorkSafeBC"],
@@ -92,8 +93,8 @@ describe("public featured-image publication policy", () => {
       expect(actual.image_url).toBe(fallbackUrl);
       expect(actual.published_at).toBe(published_at);
       expect(getPublicPostImagePresentation(actual)).toEqual({
-        width: 1024, height: 1024, fit: "contain",
-        caption: "PlowWow brand illustration.", status: "fallback",
+        width: 1600, height: 900, fit: "contain",
+        caption: expect.stringContaining("Original AI illustration by PlowWow"), status: "fallback",
       });
     },
   );
@@ -101,7 +102,7 @@ describe("public featured-image publication policy", () => {
   it("does not let a new slug reuse a grandfathered image URL as approval", () => {
     const actual = applyPublicPostImage({ slug: "a-new-slug", image_url: legacyUrl, image_alt: null });
     expect(actual.image_url).toBe(fallbackUrl);
-    expect(actual.image_alt).toContain("PlowWow.com across his chest");
+    expect(actual.image_alt).toContain("PlowWow.com vest");
   });
 
   it.each(["constructor", "__proto__", "toString"])("does not treat %s as a manifest entry", (slug) => {

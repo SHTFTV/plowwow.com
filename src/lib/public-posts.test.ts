@@ -32,7 +32,7 @@ describe("public blog image integration", () => {
   it("uses the same corrected image in detail and feed without altering the article", async () => {
     serve([post]);
     const [detail] = await fetchPublicPosts(slug);
-    const [summary] = await fetchPublicPosts();
+    const summary = (await fetchPublicPosts()).find(item => item.slug === slug)!;
     expect(detail.image_url).toBe(corrected);
     expect(summary.image_url).toBe(corrected);
     expect(detail.image_alt).toContain("PlowWow.com lettering");
@@ -55,17 +55,22 @@ describe("public blog image integration", () => {
     const next = { ...post, slug: "new-daily-unreviewed-post", published_at: "2020-01-01T00:00:00Z" };
     serve([next]);
     const [detail] = await fetchPublicPosts(next.slug);
-    const [summary] = await fetchPublicPosts();
-    expect(detail.image_url).toBe("https://www.plowwow.com/images/wow-approved-crew.webp");
+    const summary = (await fetchPublicPosts()).find(item => item.slug === next.slug)!;
+    expect(detail.image_url).toBe("https://www.plowwow.com/blog-images/plowwow-winter-walkway.jpg");
     expect(summary.image_url).toBe(detail.image_url);
     expect(detail.published_at).toBe(next.published_at);
     expect(detail.body_md).toBe(next.body_md);
     expect(detail.image_alt).toContain("PlowWow.com");
     const article = renderToStaticMarkup(React.createElement(PublicPostArticle, { post: detail }));
     const cards = renderToStaticMarkup(React.createElement(PublicPostCards, { posts: [summary] }));
-    expect(article).toContain(detail.image_url);
-    expect(article).not.toContain(next.image_url);
-    expect(cards).toContain("object-contain");
+    for (const html of [article, cards]) {
+      expect(html).toContain(`src="${detail.image_url}"`);
+      expect(html).toContain('width="1600" height="900"');
+      expect(html).toContain("object-contain");
+      expect(html).toContain("Original AI illustration by PlowWow");
+      expect(html).not.toContain(next.image_url);
+      expect(html).not.toMatch(/background(-image)?:|journal-winter|wow-approved-crew/);
+    }
   });
 
   it("also repairs yesterday's street-clearing image without changing its publication date", async () => {
@@ -76,7 +81,7 @@ describe("public blog image integration", () => {
     };
     serve([previous]);
     const [detail] = await fetchPublicPosts(previous.slug);
-    const [summary] = await fetchPublicPosts();
+    const summary = (await fetchPublicPosts()).find(item => item.slug === previous.slug)!;
     expect(detail.image_url).toBe(`https://www.plowwow.com/blog-images/${previous.slug}-branded-wow-v2.jpg`);
     expect(summary.image_url).toBe(detail.image_url);
     expect(detail.image_alt).toContain("PlowWow.com lettering");

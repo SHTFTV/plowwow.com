@@ -50,7 +50,7 @@ export default function HomeBlog() {
         updatedAt: null,
         image: post.image_url,
         alt: post.image_alt ?? "",
-        imageCaption: artwork.status === "reviewed" ? artwork.caption : null,
+        imageCaption: artwork.caption,
         excerpt: post.excerpt ?? "",
         containImage: artwork.fit === "contain",
         imageWidth: artwork.width,
