@@ -383,7 +383,7 @@ export const cities: City[] = [
       },
       {
         q: "What does residential snow removal cost in Langley?",
-        a: "Booked residential visits start at $125 when five visits are reserved. On-call service starts at $150 when route capacity is available. Lot size, driveway length, slope, stairs, walkways and de-icing scope can change the price.",
+        a: "Booked residential visits start at $125 when five visits are reserved. On-call service starts at $175 when route capacity is available. Lot size, driveway length, slope, stairs, walkways and de-icing scope can change the price.",
       },
     ],
   },

@@ -21,3 +21,10 @@ test('commercial plowing adds a truck charge per visit without stacking the mini
  assert.equal(small.minimumAdjustment,0);
  assert.equal(calculate({...base,commercial:true,snow:0,salt:2}).season,175);
 });
+test('one-off premium covers the entire booked visit including call-out',async()=>{
+ const {visitOptions}=await import('../src/lib/snowBudget.mjs');
+ assert.deepEqual(visitOptions(427),{seasonal:427,oneOff:597.8});
+ assert.equal(visitOptions(125).oneOff,175);
+ assert.equal(visitOptions(430.5).oneOff,602.7);
+ assert.equal(visitOptions(430.365).seasonal,430.37);
+});

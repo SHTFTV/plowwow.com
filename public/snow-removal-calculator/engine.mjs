@@ -20,3 +20,10 @@ export function calculate(input){
  const season=combined*snow+saltOnly*salt;
  return {callout,walkFt,lotSqFt,walkway,openArea,minimumAdjustment,combined,saltOnly,snow,salt,season,gst:season*RATES.gst,total:season*(1+RATES.gst),low:Math.floor(season*.75/100)*100,high:Math.ceil(season*1.25/100)*100,equivalents:snow+salt/2};
 }
+
+// Round the agreed seasonal visit to cents before applying the one-off premium.
+export function visitOptions(amount){
+ if(!Number.isFinite(amount)||amount<0)throw Error('Invalid visit price');
+ const cents=Math.round((amount+Number.EPSILON*amount)*100);
+ return {seasonal:cents/100,oneOff:Math.round(cents*140/100)/100};
+}

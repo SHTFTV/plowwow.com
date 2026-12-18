@@ -33,7 +33,7 @@ const clusters: Record<string, CityCluster> = {
     propertyTypes: [
       { icon: "strata", title: "Strata snow service", detail: "A written scope for drive aisles, walks, stairs, entrances and the areas that need repeat ice checks." },
       { icon: "commercial", title: "Commercial snow plowing", detail: "Parking, loading and customer access planned around opening hours and site constraints." },
-      { icon: "residential", title: "Booked residential routes", detail: "Driveway and walkway visits start at $125 when five visits are booked; on-call service starts at $150 when capacity is available." },
+      { icon: "residential", title: "Booked residential routes", detail: "Driveway and walkway visits start at $125 when five visits are booked; on-call service starts at $175 when capacity is available." },
     ],
     guides: [
       {
