@@ -43,7 +43,7 @@ function setupLot(map,center,city,review,rev){
  const path=new google.maps.Polyline({map,clickable:false,strokeColor:'#ffbd24',strokeWeight:4});
  $('measure').reset();
  $('note').textContent='Combined snow and salt service. Enter square footage manually or mark one or more separate areas below.';
- const rates='CAD $'+RATES.lotPerSqFt+'/sq ft + $'+RATES.walkPerFoot+'/linear ft of walkway. $'+RATES.minimum+' minimum before GST.';
+ const rates='CAD $'+RATES.commercialCallout+' truck call-out per plow visit + $'+RATES.lotPerSqFt+'/sq ft + $'+RATES.walkPerFoot+'/linear ft of walkway, before GST.';
  function invalidate(){
   draft=null; $('scope').textContent=rates; $('request').hidden=true;$('price').textContent='Area required';
   $('issue').textContent='';$('area-status').textContent=shapes.length+' saved areas · '+points.length+' points in progress';
@@ -84,9 +84,9 @@ function setupLot(map,center,city,review,rev){
    if(points.length)throw Error('Finish the outline or clear the map first.');
    const lot=$('lot').valueAsNumber, walk=$('walk').valueAsNumber;
    if(!(lot>0))throw Error('Enter the total clearing area.');
-   const t=calculate({city:city==='Tsawwassen'?'Delta':city,lot,walk,snow:1,salt:0,units:'imperial'});
+   const t=calculate({commercial:true,city:city==='Tsawwassen'?'Delta':city,lot,walk,snow:1,salt:0,units:'imperial'});
    const money=n=>'$'+n.toFixed(2);
-   const detail=lot+' sq ft ('+(shapes.length?'map outline':'manual')+'), '+walk+' linear ft walkway. '+money(t.combined)+' combined per visit. Additional salt-only visit '+money(t.saltOnly)+'. Before GST. Site review required.';
+   const detail=money(t.callout)+' truck call-out + '+money(t.openArea)+' for '+lot+' sq ft ('+(shapes.length?'map outline':'manual')+') + '+money(t.walkway)+' for '+walk+' linear ft of walkway = '+money(t.combined)+' per plow visit. Additional salt-only visit '+money(t.saltOnly)+' without truck call-out. Before GST. Site review required.';
    $('price').textContent=money(t.combined)+' CAD / visit';
    $('scope').textContent=detail+' '+rates;
    review('Commercial lot · snow and salt',t.combined,'Commercial seasonal route. '+detail+' Map outlines not attached.');

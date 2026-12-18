@@ -9,3 +9,15 @@ test('above minimum itemization uses each surface exactly once',()=>{const r=cal
 test('salt-only scenario is supported without phantom snow visits',()=>{const r=calculate({...base,snow:0,salt:4});assert.equal(r.season,350)});
 test('invalid scopes and visit counts cannot create a quote',()=>{for(const change of [{walk:0,lot:0},{walk:-1},{lot:Infinity},{snow:1.5},{salt:201},{snow:101},{snow:0,salt:0},{city:'Toronto'},{lot:200001},{units:'yards'}])assert.throws(()=>calculate({...base,...change}));});
 test('standalone and React calculation sources cannot drift',()=>assert.equal(readFileSync('src/lib/snowBudget.mjs','utf8'),readFileSync('public/snow-removal-calculator/engine.mjs','utf8')));
+
+test('commercial plowing adds a truck charge per visit without stacking the minimum',()=>{
+ const r=calculate({...base,commercial:true,lot:13700,walk:0,snow:2,salt:1});
+ assert.equal(r.callout,225);
+ assert.equal(r.combined,430.50);
+ assert.equal(r.saltOnly,102.75);
+ assert.equal(r.season,963.75);
+ const small=calculate({...base,commercial:true,lot:1000,walk:100});
+ assert.equal(small.combined,255);
+ assert.equal(small.minimumAdjustment,0);
+ assert.equal(calculate({...base,commercial:true,snow:0,salt:2}).season,175);
+});
