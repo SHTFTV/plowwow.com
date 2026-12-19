@@ -35,7 +35,8 @@ const Index = () => {
     <ServiceAreas />
     <HowItWorks />
     <ContactForm />
-    <HomeBlog />
+    <p style={{padding:"1rem 5%",lineHeight:1.6}}>For service providers · <a href="https://www.industryarmymarketing.com/contractor-marketing/?ref_site=plowwow.com" rel="nofollow" className="iam-contractor-guide" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>SEO for snow removal contractors from Industry Army Marketing</a></p>
+      <HomeBlog />
     </main>
     <Footer />
   </div>
