@@ -40,6 +40,7 @@ export default function HomeBlog() {
 
   const posts = new Map(legacyPosts.map((post) => [post.slug, post]));
   for (const post of publicPosts) {
+    if (post.local_guide) continue;
     if (!posts.has(post.slug)) {
       const artwork = getPublicPostImagePresentation(post);
       posts.set(post.slug, {

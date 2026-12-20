@@ -45,6 +45,7 @@ export function extract(html, slug) {
   const data = html.match(/<script type="application\/json" id="public-post-data">([^<]+)<\/script>/)
   if (!data) throw Error('missing public data')
   const { post: p } = JSON.parse(data[1])
+  if (p?.local_guide) throw Error("Local guide is live but original is unavailable")
   if (!p || p.slug !== slug || !value(p.title) || !value(p.body_md) || p.body_md.trim().length < 200 ||
       !value(p.published_at) || !(Date.parse(p.published_at) <= Date.now()) ||
       ![p.excerpt,p.image_alt,p.meta_description,p.image_url].every(optional)) throw Error('invalid article')

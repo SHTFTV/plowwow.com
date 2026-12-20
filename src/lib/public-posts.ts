@@ -1,6 +1,7 @@
 import reviewedPublicPosts from "../data/reviewed-public-posts.json";
 import { applyPublicPostImage } from "./public-post-images";
 export interface PublicPost {
+  local_guide?: boolean;
   title: string;
   slug: string;
   excerpt: string | null;
@@ -17,7 +18,7 @@ const endpoint = "https://ppdnkogmsfwhhknayolb.supabase.co/rest/v1/posts";
 const anonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBwZG5rb2dtc2Z3aGhrbmF5b2xiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjQ5NTMsImV4cCI6MjEwMzIwMDk1M30.ms-jCItS0WZ25Zts53KyAa5X9a5MdQONHytTtILIJJQ";
 const summaryFields = "title,slug,excerpt,image_url,image_alt,published_at";
 
-export type PostSummary = Pick<PublicPost, "title" | "slug" | "excerpt" | "image_url" | "image_alt" | "published_at">;
+export type PostSummary = Pick<PublicPost, "local_guide" | "title" | "slug" | "excerpt" | "image_url" | "image_alt" | "published_at">;
 export const validPostSlug = (slug: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
 
 const isReleased = (post: PostSummary) => Date.parse(post.published_at) <= Date.now();
@@ -36,6 +37,42 @@ export function fetchPublicPosts(slug?: undefined, signal?: AbortSignal): Promis
 export async function fetchPublicPosts(slug?: string, signal?: AbortSignal) {
   const reviewed = (reviewedPublicPosts as PublicPost[]).filter(isReleased);
   if (slug) { const exact = reviewed.find((post) => post.slug === slug); if (exact) return [applyPublicPostImage(exact)]; }
+  // Original articles take precedence. Local winter guides are separate so
+  // the recovery tool never archives a replacement as the historical article.
+  try {
+    const remote = await lookup(slug, signal);
+    if (slug && remote.length) {
+      const article = remote[0] as PublicPost;
+      if (article.slug === slug && article.body_md?.trim().length >= 200) return [article];
+    }
+    if (!slug) return withGuides(remote);
+  } catch (error) {
+    if (!slug) return withGuides(reviewedSummaries());
+    const guide = await findGuide(slug);
+    if (!guide) throw error;
+    return [guide];
+  }
+  const guide = await findGuide(slug);
+  return guide ? [guide] : [];
+}
+
+async function guides() {
+  const { default: local } = await import("../data/winter-guides.json");
+  return (local as PublicPost[]).filter(isReleased).map(post => applyPublicPostImage(post));
+}
+async function findGuide(slug: string) {
+  return (await guides()).find(post => post.slug === slug);
+}
+async function withGuides(posts: PostSummary[]) {
+  const seen = new Set(posts.map(post => post.slug));
+  const extra = (await guides()).filter(post => !seen.has(post.slug))
+    .map(({ title, slug, excerpt, image_url, image_alt, published_at, local_guide }) =>
+      ({ title, slug, excerpt, image_url, image_alt, published_at, local_guide }));
+  return posts.concat(extra);
+}
+
+async function lookup(slug?: string, signal?: AbortSignal): Promise<PostSummary[]> {
+  const reviewed = (reviewedPublicPosts as PublicPost[]).filter(isReleased);
   const url = new URL(endpoint);
   url.searchParams.set("published_at", "lte." + new Date().toISOString());
   url.searchParams.set("site", "eq.plowwow.com");

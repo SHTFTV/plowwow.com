@@ -5,6 +5,8 @@ import type { PostSummary, PublicPost } from "../lib/public-posts";
 import { getPublicPostImagePresentation } from "../lib/public-post-images";
 
 export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
+  const guides = posts.filter(post => post.local_guide);
+  posts = posts.filter(post => !post.local_guide);
   return <div id="public-blog-posts">
     {posts.length > 0 && (
       <section className="container max-w-6xl pt-12" aria-label="Latest posts">
@@ -37,6 +39,19 @@ export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
         </div>
       </section>
     )}
+    {guides.length > 0 && (
+      <section className="container max-w-6xl py-12" aria-labelledby="winter-guides">
+        <h2 id="winter-guides" className="mb-6 text-3xl font-black">Winter guides for the Lower Mainland</h2>
+        <div className="grid gap-x-8 gap-y-4 md:grid-cols-2">
+          {guides.map(guide => (
+            <a key={guide.slug} href={`/blog/${guide.slug}`} className="border-t py-5 hover:text-primary">
+              <h3 className="text-xl font-bold">{guide.title}</h3>
+              <p className="mt-2 text-muted-foreground">{guide.excerpt}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
   </div>;
 }
 
@@ -49,13 +64,14 @@ export function PublicPostArticle({ post }: { post: PublicPost }) {
         <header className="container max-w-3xl">
           <a href="/blog" className="font-bold text-primary">← Blog</a>
           <h1 className="my-4 text-4xl font-black md:text-5xl">{post.title}</h1>
+          {post.local_guide && <span>Guide updated </span>}
           <time dateTime={post.published_at} className="text-muted-foreground">
             {new Intl.DateTimeFormat("en-CA", { dateStyle: "long", timeZone: "America/Vancouver" }).format(new Date(post.published_at))}
           </time>
-          <figure className="my-8">
+          {(!post.local_guide || artwork.status === "reviewed") && <figure className="my-8">
             <img src={post.image_url} alt={post.image_alt ?? ""} width={artwork.width} height={artwork.height} className="w-full rounded-xl object-contain" fetchPriority="high" />
             {artwork.caption && <figcaption className="mt-2 text-sm text-muted-foreground">{artwork.caption}</figcaption>}
-          </figure>
+          </figure>}
         </header>
         <div className="container prose prose-slate dark:prose-invert lg:prose-lg !max-w-3xl">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.body_md}</ReactMarkdown>

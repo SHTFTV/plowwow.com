@@ -50,6 +50,13 @@ function articleMetadata(html: string, post: PublicPost) {
       },
     ]).replace(/</g, "\\u003c");
   }
+  if (post.local_guide) {
+    reviewedSchema = JSON.stringify({
+      "@context": "https://schema.org", "@type": "Article", headline: post.title,
+      description: post.excerpt, mainEntityOfPage: canonical, dateModified: post.published_at,
+      image: post.image_url, author: { "@type": "Organization", name: "PlowWow", url: "https://www.plowwow.com/" }
+    }).replace(/</g, "\\u003c");
+  }
   return html
     .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${title}</title>`)
     .replace(/<link[^>]+rel="canonical"[^>]*>/gi, "")
@@ -97,7 +104,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   res.setHeader("Content-Type", "text/html; charset=utf-8");
 
   try {
-    const signal = AbortSignal.timeout(4500);
+    const signal = AbortSignal.timeout(2000);
     if (slug === null) {
       const [html, posts] = await Promise.all([shell(), fetchPublicPosts(undefined, signal).catch(() => {
         const fallback = reviewedSummaries();
@@ -130,6 +137,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       return;
     }
 
+    if (post.local_guide) res.setHeader("X-PlowWow-Blog", "local-winter-guide");
     res.end(renderPublicPostHtml(await shell(), post));
   } catch (error) {
     console.error("Could not render the public blog", error);
