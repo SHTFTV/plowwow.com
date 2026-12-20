@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { blogPosts } from "@/generated/blog-posts";
-import { fetchPublicPosts, type PostSummary } from "@/lib/public-posts";
+import { reviewedSummaries, fetchPublicPosts, type PostSummary } from "@/lib/public-posts";
 import { getPublicPostImagePresentation } from "@/lib/public-post-images";
 
 const legacyPosts = blogPosts.map((post) => ({
@@ -28,12 +28,12 @@ const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-CA", {
 });
 
 export default function HomeBlog() {
-  const [publicPosts, setPublicPosts] = useState<PostSummary[]>([]);
+  const [publicPosts, setPublicPosts] = useState<PostSummary[]>(reviewedSummaries);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchPublicPosts(undefined, controller.signal).then(setPublicPosts).catch((error) => {
-      if (!controller.signal.aborted) console.error("Could not load homepage articles", error);
+    fetchPublicPosts(undefined, controller.signal).then(setPublicPosts).catch(() => {
+      if (!controller.signal.aborted) setPublicPosts(reviewedSummaries());
     });
     return () => controller.abort();
   }, []);

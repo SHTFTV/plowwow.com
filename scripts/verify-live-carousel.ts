@@ -1,3 +1,4 @@
+import { homeBlogVersions } from "./lib/home-blog-versions";
 // Fetches the deployed homepage HTML + /blog-index.json and compares
 // against the locally generated blog-posts.ts. Exits non-zero if the
 // live carousel would be stale (missing top-4 slugs or older post versions).
@@ -20,7 +21,7 @@ function postTimestamp(post: PostVersion): number {
 function loadLocalCarousel() {
   // Import the generated data as TypeScript. Brackets in its type declarations,
   // string values and `satisfies BlogPostSummary[]` are not JSON boundaries.
-  const posts = blogPosts.filter((p) => p.hasCustomHero).slice(0, 4);
+  const posts = homeBlogVersions(blogPosts).slice(0, 4);
   const slugs = posts.map((p) => p.slug);
   return { posts, slugs };
 }

@@ -1,3 +1,4 @@
+import { homeBlogVersions } from "./lib/home-blog-versions";
 import sharp from "sharp";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -147,16 +148,17 @@ writeFileSync(
 // Machine-readable index used by the live-carousel verifier and by the
 // on-page diagnostics view. Includes a build timestamp + the exact top-4
 // slugs rendered in the homepage carousel (matches HomeBlog.tsx filter).
-const carousel = posts.filter((p) => p.hasCustomHero).slice(0, 4).map((p) => p.slug);
+const versions = homeBlogVersions(posts);
+const carousel = versions.slice(0, 4).map((p) => p.slug);
 const generatedAt = new Date().toISOString();
 writeFileSync(
   JSON_OUT,
   JSON.stringify(
     {
       generatedAt,
-      count: posts.length,
+      count: versions.length,
       carousel,
-      posts: posts.map((p) => ({ slug: p.slug, publishedAt: p.publishedAt, updatedAt: p.updatedAt })),
+      posts: versions.map((p) => ({ slug: p.slug, publishedAt: p.publishedAt, updatedAt: p.updatedAt })),
     },
     null,
     2,
