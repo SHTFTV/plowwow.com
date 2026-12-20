@@ -28,6 +28,19 @@ function PublicBlogPostPage({ slug }: { slug: string }) {
     return () => controller.abort();
   }, [slug, post?.slug]);
 
+  useEffect(() => {
+    if (!post || post.slug !== slug) return;
+    const url = "https://www.plowwow.com/blog/" + slug;
+    document.title = post.title + " | PlowWow";
+    document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"],link[hreflang]').forEach(link => { link.href = url; });
+    const description = post.meta_description || post.excerpt || post.title;
+    for (const [selector, value] of [
+      ['meta[name="description"]', description], ['meta[property="og:description"]', description],
+      ['meta[property="og:title"]', document.title], ['meta[property="og:url"]', url],
+      ['meta[property="og:type"]', 'article'], ['meta[property="og:image"]', post.image_url]
+    ]) document.querySelector(selector)?.setAttribute("content", value);
+  }, [post, slug]);
+
   if (post === null || !validPostSlug(slug)) return <NotFound />;
   return <div className="min-h-screen">
     <TopBar />

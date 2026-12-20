@@ -1,6 +1,6 @@
 // One source for initial HTML and runtime head state on priority service routes.
 export const priorityPageSeo = {
- home: {path:"/", title:"Snow Removal & Salting in the Lower Mainland | PlowWow", description:"Snow clearing, salting and de-icing for strata, commercial and residential properties across Vancouver and the Lower Mainland. Request a reviewed quote.", ogImage:"https://www.plowwow.com/og-default.jpg"},
+ home: {path:"/", title:"PlowWow | Snow Removal & Salting in the Lower Mainland", description:"Get a PlowWow quote for driveway clearing, parking lot plowing and sidewalk salting in Vancouver, Surrey, Langley and the Fraser Valley.", ogImage:"https://www.plowwow.com/og-default.jpg"},
  vancouver: {path:"/vancouver", title:"Snow Removal Vancouver, BC | Plowing & Salting | PlowWow", description:"Book Vancouver snow removal and salting for strata, homes and businesses. Get a free quote for sidewalk clearing, driveways, parkade ramps and parking lots.", ogImage:"https://www.plowwow.com/og-vancouver.jpg"}
 } as const;
 export function vancouverServiceSchema() {return {

@@ -58,9 +58,9 @@ const Hero = () => {
         <div className="wow-hero-grid">
           <div className="wow-hero-copy">
             <p className="wow-eyebrow"><span /> VANCOUVER · LOWER MAINLAND · FRASER VALLEY</p>
-            <h1 id="hero-heading">WE PUT THE<br /><span>WOW</span> IN PLOW.</h1>
-            <p className="wow-service-label">SNOW REMOVAL VANCOUVER &amp; LOWER MAINLAND</p>
-            <p className="wow-hero-description">Your property. Our winter priority.<br />Snow clearing, salting and de-icing for commercial, strata and residential properties.</p>
+            <p className="wow-slogan">WE PUT THE<br /><span>WOW</span> IN PLOW.</p>
+            <h1 id="hero-heading" className="wow-service-label">PlowWow Snow Removal in Vancouver &amp; the Lower Mainland</h1>
+            <p className="wow-hero-description">Get a quote for your driveway, strata walkways or commercial parking lot. Choose snow clearing, salting or both.</p>
             <div className="wow-hero-actions">
               <a className="wow-quote" href="/quote">GET YOUR WINTER QUOTE <ArrowUpRight size={20} aria-hidden="true" /></a>
               <a className="wow-call" href="tel:+16047611518"><Phone size={17} aria-hidden="true" />604-761-1518</a>

@@ -322,9 +322,9 @@ export const cities: City[] = [
     cityHall: { lat: 49.19, lon: -122.849, address: "13450 104 Ave" },
     name: "Surrey",
     province: "BC",
-    tagline: "Surrey Commercial Snow Removal & Ice Management",
+    tagline: "Commercial Snow Removal & Salting in Surrey, BC",
     intro:
-      "24/7 Surrey commercial snow removal, snow plowing, salting and ice management across all six town centres — City Centre, Guildford, Newton, Cloverdale, Fleetwood and South Surrey. Priority service for strata, retail and industrial sites.",
+      "Plan parking lot plowing, sidewalk salting and strata access in Surrey, from Guildford to South Surrey. Request a quote for your site.",
     ogImage: "https://www.plowwow.com/og-surrey.jpg",
     snowfall: [
       { month: "Nov", cm: 4 },
@@ -353,9 +353,9 @@ export const cities: City[] = [
     cityHall: { lat: 49.1042, lon: -122.6603, address: "20399 Douglas Cres" },
     name: "Langley",
     province: "BC",
-    tagline: "Snow Removal Langley for Strata, Commercial & Residential Properties",
+    tagline: "Langley Snow Removal & Salting for Homes and Strata",
     intro:
-      "Langley snow removal, commercial snow plowing, walkway clearing, salting and ice control across Langley City and Langley Township — including Willoughby, Walnut Grove, Brookswood, Murrayville, Fort Langley and Aldergrove.",
+      "Compare driveway clearing, strata snow service and commercial plowing in Langley City and the Township. Request a quote for your address.",
     ogImage: "https://www.plowwow.com/og-langley.jpg",
     snowfall: [
       { month: "Nov", cm: 5 },
@@ -392,9 +392,9 @@ export const cities: City[] = [
     cityHall: { lat: 49.0504, lon: -122.2853, address: "32315 South Fraser Way" },
     name: "Abbotsford",
     province: "BC",
-    tagline: "Abbotsford Commercial Snow Removal & Snow Clearing",
+    tagline: "Commercial Snow Removal in Abbotsford, BC",
     intro:
-      "24/7 Abbotsford commercial snow removal, snow clearing, plowing, salting and ice control for strata, retail, industrial and residential sites — including Sumas Mountain, Clayburn, Historic Downtown and Mt. Lehman. Extra equipment and salt are staged for heavier Fraser Valley storms.",
+      "Get a quote for parking lot plowing, loading bay access and sidewalk salting for shops, warehouses and strata properties in Abbotsford.",
     ogImage: "https://www.plowwow.com/og-abbotsford.jpg",
     snowfall: [
       { month: "Nov", cm: 6 },

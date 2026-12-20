@@ -188,6 +188,7 @@ const CityPage = () => {
   const otherCities = cities.filter((c) => c.slug !== city.slug);
   const { sections: copySections } = buildCityCopy(city);
   const isVancouver = city.slug === "vancouver";
+  const plan = localQuotePlans[city.slug];
 
   return (
     <div className="min-h-screen">
@@ -274,6 +275,18 @@ const CityPage = () => {
           </div>
         </section>
 
+        {plan && (
+          <section aria-labelledby="local-quote-plan" className="container py-10">
+            <div className="rounded-2xl border border-primary/30 bg-card p-6 md:p-8">
+              <h2 id="local-quote-plan" className="text-2xl font-black mb-3">{plan.heading}</h2>
+              <p className="max-w-3xl leading-relaxed">{plan.info}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4 font-semibold">
+                <a className="rounded-full bg-primary text-primary-foreground px-5 py-3" href={`/${city.slug}/quote`}>Get a {city.name} quote</a>
+                {plan.links.map(([href, label]) => <a key={href} href={href} className="underline underline-offset-4">{label}</a>)}
+              </div>
+            </div>
+          </section>
+        )}
         {isVancouver && <nav aria-label="Vancouver page sections" className="container py-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold"><a href="#vancouver-service-heading" className="underline">Services</a><a href="#vancouver-property-scope" className="underline">Planning checklist</a><a href="#vancouver-sidewalk-deadline" className="underline">Sidewalk responsibilities</a><a href="#vancouver-prices" className="underline">Pricing</a><a href="#vancouver-faq" className="underline">Questions</a><Link to="/vancouver/quote" className="underline">Request a quote</Link></nav>}
         {!isVancouver && <WowStrataCallout cityName={city.name} quotePath={`/${city.slug}/quote`} />}
 
@@ -689,3 +702,48 @@ const CityPage = () => {
 };
 
 export default CityPage;
+
+const localQuotePlans: Record<string, { heading: string; info: string; links: [string, string][] }> = {
+  "abbotsford": {
+    "heading": "Which Abbotsford entrance needs to open first?",
+    "info": "For a warehouse near Mt. Lehman, send the first delivery time and mark the turning space a trailer needs. For a downtown storefront, show the path from the curb to the door and where snow can be stored. We can quote the truck work and hand clearing separately.",
+    "links": [
+      [
+        "/abbotsford-snow-removal-pricing-five-hour-routes",
+        "Abbotsford pricing and route timing"
+      ],
+      [
+        "/blog/snow-removal-multi-day-storm-what-to-expect",
+        "Return visits during a long storm"
+      ]
+    ]
+  },
+  "surrey": {
+    "heading": "How much of your Surrey site needs plowing?",
+    "info": "A Newton warehouse may need a loading lane before the employee lot. A Guildford strata may need a walkway from visitor parking to the lobby before the ramp is cleared. Send a marked photo and your first arrival time so the quote covers the right areas.",
+    "links": [
+      [
+        "/blog/residential-snow-removal-cost-langley-surrey",
+        "Surrey driveway and walkway costs"
+      ],
+      [
+        "/blog/what-is-trigger-depth-snow-removal-contract",
+        "When a plowing visit starts"
+      ]
+    ]
+  },
+  "langley": {
+    "heading": "What does snow removal cost in Langley?",
+    "info": "For a home, compare the cost of clearing just the steps and walkway with a full driveway visit. For a strata or business, include the ramp, shared paths and parking stalls. Tell us whether the address is in Langley City or the Township so we can plan around the right sidewalk deadline.",
+    "links": [
+      [
+        "/blog/residential-snow-removal-cost-langley-surrey",
+        "See example prices for homes"
+      ],
+      [
+        "/blog/sidewalk-snow-clearing-deadlines-fines-metro-vancouver-langley",
+        "Compare City and Township deadlines"
+      ]
+    ]
+  }
+};

@@ -59,11 +59,15 @@ function articleMetadata(html: string, post: PublicPost) {
   }
   return html
     .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${title}</title>`)
+    .replace(/<link[^>]+hreflang="[^"]+"[^>]*>/gi, "")
     .replace(/<link[^>]+rel="canonical"[^>]*>/gi, "")
     .replace(/<meta[^>]+(?:name|property)="(?:description|og:[^"]+|twitter:[^"]+)"[^>]*>/gi, "")
     .replace(/<script[^>]+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "")
     .replace("</head>", () => `
       <link rel="canonical" href="${canonical}">
+      <link rel="alternate" hreflang="en-CA" href="${canonical}">
+      <link rel="alternate" hreflang="en" href="${canonical}">
+      <link rel="alternate" hreflang="x-default" href="${canonical}">
       <meta name="description" content="${description}">
       <meta property="og:type" content="article">
       <meta property="og:title" content="${title}">
