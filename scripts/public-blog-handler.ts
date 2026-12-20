@@ -1,3 +1,4 @@
+import { serveAlternative } from "./blog-outage";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -122,6 +123,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         res.end();
         return;
       }
+      if (unavailable && serveAlternative(slug, res)) return;
       if (unavailable) throw new Error("Public post registry unavailable");
       res.statusCode = 404;
       res.end('<!doctype html><html lang="en"><title>Post not found | PlowWow</title><h1>Post not found</h1><a href="/blog">Back to the blog</a></html>');

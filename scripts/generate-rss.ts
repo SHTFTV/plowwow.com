@@ -68,9 +68,9 @@ const items = readdirSync(BLOG_DIR)
       : null;
     return { slug, title, blurb, pub, url, image };
   })
-  .concat(reviewed.filter(post => post.slug === "will-metro-vancouver-have-a-white-christmas-2026" || post.slug === "retail-plaza-winter-access-plan").map(post => ({
+  .concat(reviewed.filter(post => Date.parse(post.published_at) <= Date.now()).map(post => ({
     slug: post.slug, title: post.title, blurb: post.excerpt ?? "", pub: Date.parse(post.published_at),
-    url: SITE + "/blog/" + post.slug, image: post.image_url
+    url: SITE + "/blog/" + post.slug, image: /^https:\/\/www\.plowwow\.com\/blog-images\/[\w-]+\.jpg$/.test(post.image_url) ? post.image_url : null
   })))
   .sort((a, b) => b.pub - a.pub || (savedOrder.get(a.slug) ?? 9999) - (savedOrder.get(b.slug) ?? 9999));
 
