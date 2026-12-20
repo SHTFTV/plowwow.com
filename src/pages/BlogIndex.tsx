@@ -1,5 +1,5 @@
 import { PublicPostCards } from "@/components/PublicPostContent";
-import { fetchPublicPosts, type PostSummary } from "@/lib/public-posts";
+import { reviewedSummaries, fetchPublicPosts, type PostSummary } from "@/lib/public-posts";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { trackBlogSearchQuery, trackBlogSearchResultClick } from "@/lib/analytics";
 
@@ -934,8 +934,8 @@ const BlogIndex = () => {
   useEffect(() => {
     if (location.pathname !== "/blog") return;
     const controller = new AbortController();
-    fetchPublicPosts(undefined, controller.signal).then(setPublicPosts).catch((error) => {
-      if (!controller.signal.aborted) console.error("Could not load public blog posts", error);
+    fetchPublicPosts(undefined, controller.signal).then(setPublicPosts).catch(() => {
+      if (!controller.signal.aborted) setPublicPosts(current => current.length ? current : reviewedSummaries());
     });
     return () => controller.abort();
   }, [location.pathname]);
