@@ -75,7 +75,7 @@ const CityDeepDive = ({ data }: { data: LocationDeepData }) => {
     "@context": "https://schema.org",
     "@type": "Service",
     serviceType: name,
-    provider: { "@type": "LocalBusiness", name: "PlowWow" },
+    provider: { "@type": "Organization", "@id": "https://www.plowwow.com/#organization", name: "PlowWow" },
     areaServed: `${data.city}, BC`,
     description: `${name} across ${data.city} — 24/7 dispatch, seasonal contracts, WorkSafeBC insured.`,
   }));

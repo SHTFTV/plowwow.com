@@ -8,3 +8,20 @@ export function vancouverServiceSchema() {return {
  name:"Vancouver snow removal and ice control", url:"https://www.plowwow.com/vancouver", serviceType:"Snow removal, sidewalk clearing, salting and de-icing",
  areaServed:{"@type":"City",name:"Vancouver, British Columbia"}, provider:{"@type":"Organization","@id":"https://www.plowwow.com/#organization",name:"PlowWow",url:"https://www.plowwow.com/",telephone:"+1-604-761-1518"}
 };}
+
+/** City pages describe the service area of one provider. */
+export function areaServiceSchema(city: {name: string; province: string; slug: string; ogImage: string}) {
+  const url = "https://www.plowwow.com/" + city.slug;
+  return {
+    "@context": "https://schema.org", "@type": "Service", "@id": url + "#service",
+    name: city.name + " snow removal and ice control", image: city.ogImage, url,
+    serviceType: "Snow removal, sidewalk clearing, salting and de-icing",
+    areaServed: { "@type": "City", name: city.name + ", " + city.province },
+    provider: { "@type": "Organization", "@id": "https://www.plowwow.com/#organization", name: "PlowWow", url: "https://www.plowwow.com/" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog", name: city.name + " snow and ice services",
+      itemListElement: ["Commercial snow plowing", "Strata snow removal", "De-icing and salting", "Residential driveway clearing"]
+        .map(name => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } }))
+    }
+  };
+}

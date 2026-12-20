@@ -1,4 +1,4 @@
-import { vancouverServiceSchema } from "../src/data/priorityPageSeo";
+import { areaServiceSchema, vancouverServiceSchema } from "../src/data/priorityPageSeo";
 import { medicalRenewalPlace } from "../src/data/medicalRenewalLocations";
 // Post-build prerender: for every route, take dist/index.html and inject a
 // route-specific <title>, meta description, canonical, hreflang, OG tags, and
@@ -161,40 +161,10 @@ function faqPage(faqs: Faq[]): LD | null {
   };
 }
 
-function cityLocalBusiness(route: RouteMeta, url: string): LD | null {
-  const city = cities.find((c) => `/${c.slug}` === route.path);
+function cityService(route: RouteMeta): LD | null {
+  const city = cities.find(c => "/" + c.slug === route.path);
   if (!city) return null;
-  if (city.slug === "vancouver") return vancouverServiceSchema();
-  return {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `${url}#localbusiness`,
-    name: `PlowWow Snow Removal — ${city.name}`,
-    image: city.ogImage,
-    logo: `${BASE_URL}/icon-192.png`,
-    url,
-    telephone: "+1-604-761-1518",
-    priceRange: "$$",
-    areaServed: { "@type": "City", name: `${city.name}, ${city.province}` },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: city.name,
-      addressRegion: city.province,
-      addressCountry: "CA",
-    },
-    provider: { "@id": `${BASE_URL}/#organization` },
-    serviceType: "Snow Removal, De-Icing & Salting",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: `${city.name} Snow & Ice Services`,
-      itemListElement: [
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Commercial Snow Plowing" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Strata & HOA Snow Removal" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "De-Icing & Salting" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Residential Driveway Clearing" } },
-      ],
-    },
-  };
+  return city.slug === "vancouver" ? vancouverServiceSchema() : areaServiceSchema(city);
 }
 
 function blogPosting(route: RouteMeta, url: string, headline: string, heroAbs: string): LD {
@@ -366,7 +336,7 @@ function renderHead(route: RouteMeta): string {
   graph.push(breadcrumb(route, url, headline));
 
   if (route.kind === "city") {
-    const lb = cityLocalBusiness(route, url);
+    const lb = cityService(route);
     if (lb) graph.push(lb);
     const city = cities.find((c) => `/${c.slug}` === route.path);
     if (city?.faqs?.length) {

@@ -353,7 +353,7 @@ export const cities: City[] = [
     cityHall: { lat: 49.1042, lon: -122.6603, address: "20399 Douglas Cres" },
     name: "Langley",
     province: "BC",
-    tagline: "Langley Snow Removal & Salting for Homes and Strata",
+    tagline: "Langley Snow Removal for Homes, Strata & Shops",
     intro:
       "Compare driveway clearing, strata snow service and commercial plowing in Langley City and the Township. Request a quote for your address.",
     ogImage: "https://www.plowwow.com/og-langley.jpg",
