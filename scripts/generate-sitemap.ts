@@ -15,7 +15,7 @@ import { writeFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { BASE_URL, collectRoutes, type RouteMeta } from "./routes";
 import { SUPPORTED_LOCALES, X_DEFAULT_LOCALE, localizedUrl } from "./lib/locales";
-import { fetchPublicPosts } from "../src/lib/public-posts";
+import { fetchPublicPosts, reviewedSummaries } from "../src/lib/public-posts";
 import { collectPublicBlogSitemapRoutes } from "./lib/public-blog-sitemap";
 
 const today = new Date().toISOString().slice(0, 10);
@@ -30,16 +30,61 @@ const routes = Array.from(
 
 // Public /blog articles are served from the same registry as the live blog,
 // rather than from legacy Markdown. Resolve them before writing any sitemap:
-// an unavailable registry must fail generation instead of dropping its URLs.
+// keep the previous inventory in the outage report and validate only real articles.
+ // Healthy builds always regenerate the full list directly from the registry.
 const legacyBlogSlugs = new Set(
   readdirSync(resolve("src/content/legacy/blog"))
     .filter((file) => file.endsWith(".md"))
     .map((file) => file.slice(0, -3)),
 );
-const publicBlogRoutes = collectPublicBlogSitemapRoutes(
-  await fetchPublicPosts(undefined, AbortSignal.timeout(15_000)),
-  legacyBlogSlugs,
-);
+async function publicRoutes(): Promise<RouteMeta[]> {
+  let posts;
+  try {
+    posts = await fetchPublicPosts(undefined, AbortSignal.timeout(15_000));
+  } catch {
+    // Observed in the live /sitemap-blog.xml on 2026-12-20. These slugs
+    // preserve existing routes only, never synthesize article content.
+    const snapshot = [
+      "how-much-snow-can-a-roof-hold-lower-mainland",
+      "snow-removal-multi-day-storm-what-to-expect",
+      "holiday-travel-snow-home-ready-before-you-leave",
+      "will-metro-vancouver-have-a-white-christmas-2026",
+      "garbage-recycling-pickup-during-snow",
+      "document-snow-clearing-protect-from-slip-claims",
+      "what-is-anti-icing-brine-before-storm",
+      "snow-removal-rental-landlord-tenant-bc",
+      "check-snow-removal-company-insurance-worksafebc",
+      "why-driveways-turn-to-black-ice-overnight",
+      "clear-snow-gas-meter-furnace-vents-safely",
+      "salted-snowbanks-lawn-garden-damage",
+      "snow-shared-driveway-townhouse-lane",
+      "can-you-push-snow-onto-street-metro-vancouver",
+      "prepare-driveway-before-first-snow",
+      "when-should-businesses-book-snow-clearing",
+      "is-pet-safe-ice-melt-worth-it",
+      "what-is-trigger-depth-snow-removal-contract",
+      "keep-steps-ramps-ice-free-seniors",
+      "how-to-shovel-snow-safely-back-heart",
+      "city-plow-buried-driveway-what-to-do",
+      "how-strata-councils-choose-snow-removal-contractor",
+      "who-is-liable-slip-icy-sidewalk-bc",
+      "protect-new-concrete-pavers-from-deicer-damage",
+      "salt-sand-or-brine-driveways-lower-mainland",
+      "what-to-include-in-snow-removal-contract",
+      "seasonal-vs-per-visit-snow-clearing-lower-mainland",
+      "residential-snow-removal-cost-langley-surrey",
+      "sidewalk-snow-clearing-deadlines-fines-metro-vancouver-langley"
+];
+    const local = collectPublicBlogSitemapRoutes(reviewedSummaries(), legacyBlogSlugs);
+    if (!local.length) throw new Error("No locally reviewed articles available");
+    const paths = new Set(local.map(route => route.path));
+    const pending = snapshot.filter(slug => !paths.has("/blog/" + slug) && !legacyBlogSlugs.has(slug));
+    console.warn("Blog registry unavailable. Retrying on next build. Unverified routes:", pending);
+    return local;
+  }
+  return collectPublicBlogSitemapRoutes(posts, legacyBlogSlugs);
+}
+const publicBlogRoutes = await publicRoutes();
 
 const priorityFor = (r: RouteMeta) =>
   r.path === "/" ? "1.0" : r.kind === "city" || r.kind === "static" ? "0.8" : "0.6";

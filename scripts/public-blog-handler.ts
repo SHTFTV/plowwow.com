@@ -4,7 +4,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PublicPostArticle, PublicPostCards } from "../src/components/PublicPostContent";
-import { fetchPublicPosts, validPostSlug, type PublicPost } from "../src/lib/public-posts";
+import { reviewedSummaries, fetchPublicPosts, validPostSlug, type PublicPost } from "../src/lib/public-posts";
 import { getPublicPostImagePresentation } from "../src/lib/public-post-images";
 
 const shell = () => readFile(resolve(".blog-runtime/index.html"), "utf8");
@@ -96,15 +96,24 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   res.setHeader("Content-Type", "text/html; charset=utf-8");
 
   try {
-    const signal = AbortSignal.timeout(8000);
+    const signal = AbortSignal.timeout(4500);
     if (slug === null) {
-      const [html, posts] = await Promise.all([shell(), fetchPublicPosts(undefined, signal)]);
+      const [html, posts] = await Promise.all([shell(), fetchPublicPosts(undefined, signal).catch(() => {
+        const fallback = reviewedSummaries();
+        if (!fallback.length) throw new Error("No published local posts");
+        res.setHeader("X-PlowWow-Blog", "reviewed-archive");
+        return fallback;
+      })]);
       const cards = renderToStaticMarkup(createElement(PublicPostCards, { posts }));
       res.end(seedPage(html.replace('<div id="public-blog-posts"></div>', () => cards), { posts }));
       return;
     }
 
-    const [post] = validPostSlug(slug) ? await fetchPublicPosts(slug, signal) : [];
+    let unavailable = false;
+    const [post] = validPostSlug(slug) ? await fetchPublicPosts(slug, signal).catch(() => {
+      unavailable = true;
+      return [];
+    }) : [];
     if (!post) {
       const legacySlugs: string[] = JSON.parse(await readFile(resolve(".blog-runtime/legacy-slugs.json"), "utf8"));
       if (legacySlugs.includes(slug)) {
@@ -113,6 +122,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         res.end();
         return;
       }
+      if (unavailable) throw new Error("Public post registry unavailable");
       res.statusCode = 404;
       res.end('<!doctype html><html lang="en"><title>Post not found | PlowWow</title><h1>Post not found</h1><a href="/blog">Back to the blog</a></html>');
       return;
