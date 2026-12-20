@@ -19,7 +19,7 @@ function articleMetadata(html: string, post: PublicPost) {
   const image = escapeHtml(post.image_url);
   const artwork = getPublicPostImagePresentation(post);
   let reviewedSchema = post.slug === "how-to-shovel-snow-safely-back-heart" ? JSON.stringify([{ "@context":"https://schema.org", "@type":"Article", headline:post.title, datePublished:post.published_at, dateModified:"2026-11-30", image:post.image_url, mainEntityOfPage:canonical, author:{"@type":"Organization",name:"PlowWow"}}, {"@context":"https://schema.org","@type":"FAQPage",mainEntity:(post.faq??[]).map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))}]).replace(/</g,"\\u003c") : "";
-  if (post.slug === "what-is-anti-icing-brine-before-storm" || post.slug === "will-metro-vancouver-have-a-white-christmas-2026") {
+  if (post.slug === "what-is-anti-icing-brine-before-storm" || post.slug === "will-metro-vancouver-have-a-white-christmas-2026" || post.slug === "retail-plaza-winter-access-plan") {
     const publisher = { "@type": "Organization", name: "PlowWow", url: "https://www.plowwow.com/" };
     reviewedSchema = JSON.stringify([
       {
