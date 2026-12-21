@@ -1,3 +1,4 @@
+import { REDIRECTED_LEGACY_BLOG_SLUGS } from "../lib/blog-redirects";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
@@ -5,7 +6,7 @@ import { blogPosts } from "@/generated/blog-posts";
 import { reviewedSummaries, fetchPublicPosts, type PostSummary } from "@/lib/public-posts";
 import { getPublicPostImagePresentation } from "@/lib/public-post-images";
 
-const legacyPosts = blogPosts.map((post) => ({
+const legacyPosts = blogPosts.filter(post => !REDIRECTED_LEGACY_BLOG_SLUGS.has(post.slug)).map((post) => ({
   slug: post.slug,
   href: `/${post.slug}`,
   title: post.title,

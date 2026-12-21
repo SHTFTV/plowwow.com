@@ -23,6 +23,9 @@ export type PostSummary = Pick<PublicPost, "local_guide" | "title" | "slug" | "e
 // These are archive positions from the original public feed. The guide's
 // own update date remains visible on the article and in its schema.
 export function archiveDateFor(post: Pick<PostSummary, "slug" | "local_guide" | "published_at">) {
+  // PR #19 records the story day only. Use the start of that Pacific day
+  // for sorting, without changing the guide's own publication timestamp.
+  if (post.local_guide && post.slug === "snow-removal-multi-day-storm-what-to-expect") return "2026-12-18T00:00:00-08:00";
   return post.local_guide ? (originalDates as Record<string, string>)[post.slug] ?? post.published_at : post.published_at;
 }
 export const validPostSlug = (slug: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);

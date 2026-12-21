@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T21:12:45.388Z",
+  "generatedAt": "2026-12-21T21:16:08.525Z",
   "count": 257,
   "carousel": [
     "retail-plaza-winter-access-plan",
@@ -14,14 +14,14 @@
       "updatedAt": "2026-12-20T19:30:00Z"
     },
     {
-      "slug": "snow-removal-multi-day-storm-what-to-expect",
-      "publishedAt": "2026-12-20T19:30:00Z",
-      "updatedAt": "2026-12-20T19:30:00Z"
-    },
-    {
       "slug": "retail-plaza-winter-access-plan",
       "publishedAt": "2026-12-20T19:10:00Z",
       "updatedAt": "2026-12-20T19:10:00Z"
+    },
+    {
+      "slug": "snow-removal-multi-day-storm-what-to-expect",
+      "publishedAt": "2026-12-18T00:00:00-08:00",
+      "updatedAt": "2026-12-20T19:30:00Z"
     },
     {
       "slug": "holiday-travel-snow-home-ready-before-you-leave",
