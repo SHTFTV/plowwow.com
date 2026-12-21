@@ -22,7 +22,11 @@ export default defineConfig(({ isSsrBuild }) => ({
     chunkSizeWarningLimit: 1000,
     rollupOptions: isSsrBuild ? undefined : {
       input: { main: path.resolve(__dirname, "index.html"), "calculator-runtime": path.resolve(__dirname, "src/simple-calculator.mjs") },
-      output: { entryFileNames: (chunk) => chunk.name === "calculator-runtime" ? "calculator-runtime.js" : "assets/[name]-[hash].js" },
+      output: {
+        manualChunks(id) {
+          if (id.endsWith("/src/data/reviewed-public-posts.json")) return "plowwow-archive";
+        },
+        entryFileNames: (chunk) => chunk.name === "calculator-runtime" ? "calculator-runtime.js" : "assets/[name]-[hash].js" },
     },
   },
 }));

@@ -1,3 +1,4 @@
+import { archiveDateFor } from "../lib/public-posts";
 import { blogPosts } from "../generated/blog-posts";
 import { REDIRECTED_LEGACY_BLOG_SLUGS } from "../lib/blog-redirects";
 import React from "react";
@@ -14,7 +15,7 @@ export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
     ...blogPosts.filter(p => !REDIRECTED_LEGACY_BLOG_SLUGS.has(p.slug))
       .map(p => ({ slug: p.slug, title: p.title, date: p.publishedAt, href: "/" + p.slug, guide: false })),
     ...posts.filter(p => !legacySlugs.has(p.slug))
-      .map(p => ({ slug: p.slug, title: p.title, date: p.published_at, href: "/blog/" + p.slug, guide: !!p.local_guide })),
+      .map(p => ({ slug: p.slug, title: p.title, date: archiveDateFor(p), href: "/blog/" + p.slug, guide: !!p.local_guide })),
   ].sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.slug.localeCompare(b.slug));
   const guides = posts.filter(post => post.local_guide);
   posts = posts.filter(post => !post.local_guide);
@@ -24,7 +25,7 @@ export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
       <ol className="mt-4 divide-y">
         {archive.map(item => <li key={item.slug} className="py-3 sm:flex sm:gap-4">
           <time className="block shrink-0 text-sm text-muted-foreground sm:w-44" dateTime={item.date}>
-            {item.guide && "Guide updated "}{archiveDate.format(Date.parse(item.date))}
+            {item.guide && "Guide · "}{archiveDate.format(Date.parse(item.date))}
           </time>
           <a className="font-semibold underline underline-offset-4" href={item.href}>{item.title}</a>
         </li>)}

@@ -1,3 +1,4 @@
+import originalDates from "../data/original-post-dates.json";
 import reviewedPublicPosts from "../data/reviewed-public-posts.json";
 import { applyPublicPostImage } from "./public-post-images";
 export interface PublicPost {
@@ -19,6 +20,11 @@ const anonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsIn
 const summaryFields = "title,slug,excerpt,image_url,image_alt,published_at";
 
 export type PostSummary = Pick<PublicPost, "local_guide" | "title" | "slug" | "excerpt" | "image_url" | "image_alt" | "published_at">;
+// These are archive positions from the original public feed. The guide's
+// own update date remains visible on the article and in its schema.
+export function archiveDateFor(post: Pick<PostSummary, "slug" | "local_guide" | "published_at">) {
+  return post.local_guide ? (originalDates as Record<string, string>)[post.slug] ?? post.published_at : post.published_at;
+}
 export const validPostSlug = (slug: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
 
 const isReleased = (post: PostSummary) => Date.parse(post.published_at) <= Date.now();
@@ -71,7 +77,7 @@ async function withGuides(posts: PostSummary[]) {
   // Keep guides distinct from originals, with a stable date order in each group.
   return posts.concat(extra).sort((a, b) =>
     Number(!!a.local_guide) - Number(!!b.local_guide) ||
-    Date.parse(b.published_at) - Date.parse(a.published_at));
+    Date.parse(archiveDateFor(b)) - Date.parse(archiveDateFor(a)));
 }
 
 async function lookup(slug?: string, signal?: AbortSignal): Promise<PostSummary[]> {

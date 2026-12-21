@@ -1,5 +1,5 @@
 import { REDIRECTED_LEGACY_BLOG_SLUGS } from "../src/lib/blog-redirects";
-import { fetchPublicPosts } from "../src/lib/public-posts";
+import { archiveDateFor, fetchPublicPosts } from "../src/lib/public-posts";
 import { homeBlogVersions } from "./lib/home-blog-versions";
 import sharp from "sharp";
 import { execFileSync } from "node:child_process";
@@ -157,7 +157,7 @@ const current = await fetchPublicPosts(undefined, AbortSignal.timeout(15000));
 const versions = [
   ...posts.filter(p => !REDIRECTED_LEGACY_BLOG_SLUGS.has(p.slug)),
   ...current.filter(p => !legacy.has(p.slug)).map(p => ({
-    slug: p.slug, publishedAt: p.published_at, updatedAt: p.published_at,
+    slug: p.slug, publishedAt: archiveDateFor(p), updatedAt: p.published_at,
   })),
 ].sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || a.slug.localeCompare(b.slug));
 const generatedAt = new Date().toISOString();

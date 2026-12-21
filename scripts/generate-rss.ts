@@ -1,4 +1,4 @@
-import { fetchPublicPosts } from "../src/lib/public-posts";
+import { archiveDateFor, fetchPublicPosts } from "../src/lib/public-posts";
 import { collectPublicBlogSitemapRoutes } from "./lib/public-blog-sitemap";
 import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { blogPosts } from "../src/generated/blog-posts";
@@ -52,7 +52,7 @@ const items = files
     return { slug, title, blurb, pub, url, guid: url + "/", image }; // Preserve old subscriber IDs.
   })
   .concat(routes.map(route => bySlug.get(route.path.slice("/blog/".length))!).map(post => ({
-    slug: post.slug, title: post.title, blurb: post.excerpt ?? "", pub: Date.parse(post.published_at),
+    slug: post.slug, title: post.title, blurb: post.excerpt ?? "", pub: Date.parse(archiveDateFor(post)),
     url: SITE + "/blog/" + post.slug, guid: SITE + "/blog/" + post.slug, image: /^https:\/\/www\.plowwow\.com\/blog-images\/[\w-]+\.jpg$/.test(post.image_url) ? post.image_url : null
   })))
   .sort((a, b) => b.pub - a.pub || a.slug.localeCompare(b.slug));
