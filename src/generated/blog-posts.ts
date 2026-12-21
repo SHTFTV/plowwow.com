@@ -13,11 +13,25 @@ export type BlogPostSummary = {
 
 export const blogPosts = [
   {
+    "slug": "snow-hits-the-fan-greater-vancouver",
+    "title": "SHTF (snow hits the fan): Greater Vancouver Snow Clearing When You Need a Crew",
+    "blurb": "When snow hits Greater Vancouver, PlowWow serves booked winter routes first. Call 604-761-1518 to ask about one-off snow clearing if capacity allows…",
+    "image": "/blog-images/wow-snow-hits-the-fan-shtf-snowbanks.jpg",
+    "alt": "Wow with a snow blower and shovel on a clear driveway between towering snowbanks in a PlowWow illustration.",
+    "theme": "citywide",
+    "tags": [
+      "Equipment"
+    ],
+    "hasCustomHero": true,
+    "publishedAt": "2026-12-10T07:27:11.000Z",
+    "updatedAt": "2026-12-10T07:37:30.000Z"
+  },
+  {
     "slug": "metro-vancouver-strata-snow-ice-removal-bylaws-liability-guide",
     "title": "Metro Vancouver Strata Snow and Ice Removal Guide",
     "blurb": "Metro Vancouver strata and commercial owners have a 10:00 AM sidewalk duty, freeze-thaw black ice, and concrete risk from rock salt. This is the 2026/2027 field guide…",
     "image": "/blog-images/metro-vancouver-strata-snow-ice-removal-bylaws-liability-guide.jpg",
-    "alt": "Original illustration of a brick strata building, parkade ramp, white PlowWow truck, crew, and one Wow mascot whose orange vest reads PlowWow.com. Not a photograph of a property.",
+    "alt": "Original illustration of Wow the PlowWow mascot shoveling a snowy sidewalk, with a worker behind him and houses, water, and mountains. PlowWow.com is on Wow’s vest. Not a photograph of a property.",
     "theme": "strata",
     "tags": [
       "Strata",
@@ -27,7 +41,7 @@ export const blogPosts = [
     ],
     "hasCustomHero": true,
     "publishedAt": "2026-12-08T02:40:00.000Z",
-    "updatedAt": "2026-12-08T02:40:00.000Z"
+    "updatedAt": "2026-12-13T21:45:00.000Z"
   },
   {
     "slug": "snow-blower-or-shovel-lower-mainland",
@@ -1825,15 +1839,16 @@ export const blogPosts = [
   },
   {
     "slug": "snow-removal-vancouver-bc-reliable-residential-commercial-service-plow-wow",
-    "title": "Snow Removal Vancouver BC | Plow Wow",
-    "blurb": "Your Trusted Snow Removal Experts in Vancouver Fast, Reliable & 24/7 Snow Removal Services Winter storms in Vancouver can be unpredictable, but with Plow W…",
+    "title": "Snow Removal in Vancouver, BC | Visit Costs and Booking Options",
+    "blurb": "Compare Vancouver snow removal costs for a five-visit booking, a single call or seasonal service. See when salting, stairs and driveways cost extra…",
     "image": "/blog-images/_theme-commercial.jpg",
     "alt": "PlowWow Wow mascot alone on a plowed and salted Metro Vancouver commercial retail parking lot with safety cone and tidy snow banks",
     "theme": "commercial",
     "tags": [
       "Commercial",
       "Residential",
-      "Weather",
+      "De-Icing",
+      "Contracts",
       "Equipment"
     ],
     "hasCustomHero": false,
@@ -2960,12 +2975,14 @@ export const blogPosts = [
   },
   {
     "slug": "east-vancouver",
-    "title": "East Vancouver",
-    "blurb": "Your Trusted Snow Removal Experts in East Vancouver Efficient, Reliable, and Comprehensive Snow Services Experience seamless snow management with our dedicated team, ensuring your…",
-    "image": "/blog-images/_theme-citywide.jpg",
-    "alt": "PlowWow Wow mascot alone on a plowed Metro Vancouver hillside street with the North Shore mountains and downtown skyline in the background",
-    "theme": "citywide",
-    "tags": [],
+    "title": "East Vancouver Snow Removal for Lane Homes and Shared Walks",
+    "blurb": "Plan sidewalk clearing for an East Vancouver corner lot, laneway house or shared entrance. See what to measure and how to request a quote…",
+    "image": "/blog-images/_theme-residential.jpg",
+    "alt": "PlowWow mascot on a cleared commercial parking lot with a safety cone and snow banks",
+    "theme": "residential",
+    "tags": [
+      "Contracts"
+    ],
     "hasCustomHero": false,
     "publishedAt": "2026-07-29T03:38:17.814Z",
     "updatedAt": "2026-07-29T03:38:17.814Z"

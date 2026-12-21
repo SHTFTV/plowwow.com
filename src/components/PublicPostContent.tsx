@@ -1,13 +1,35 @@
+import { blogPosts } from "../generated/blog-posts";
+import { REDIRECTED_LEGACY_BLOG_SLUGS } from "../lib/blog-redirects";
 import React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { PostSummary, PublicPost } from "../lib/public-posts";
 import { getPublicPostImagePresentation } from "../lib/public-post-images";
 
+const legacySlugs = new Set<string>(blogPosts.map(p => p.slug));
+const archiveDate = new Intl.DateTimeFormat("en-CA", { dateStyle: "medium", timeZone: "America/Vancouver" });
+
 export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
+  const archive = [
+    ...blogPosts.filter(p => !REDIRECTED_LEGACY_BLOG_SLUGS.has(p.slug))
+      .map(p => ({ slug: p.slug, title: p.title, date: p.publishedAt, href: "/" + p.slug, guide: false })),
+    ...posts.filter(p => !legacySlugs.has(p.slug))
+      .map(p => ({ slug: p.slug, title: p.title, date: p.published_at, href: "/blog/" + p.slug, guide: !!p.local_guide })),
+  ].sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.slug.localeCompare(b.slug));
   const guides = posts.filter(post => post.local_guide);
   posts = posts.filter(post => !post.local_guide);
   return <div id="public-blog-posts">
+    {posts.length > 0 && <details className="container max-w-6xl py-5" id="article-archive">
+      <summary className="cursor-pointer font-bold">All articles and guides ({archive.length}), newest first</summary>
+      <ol className="mt-4 divide-y">
+        {archive.map(item => <li key={item.slug} className="py-3 sm:flex sm:gap-4">
+          <time className="block shrink-0 text-sm text-muted-foreground sm:w-44" dateTime={item.date}>
+            {item.guide && "Guide updated "}{archiveDate.format(Date.parse(item.date))}
+          </time>
+          <a className="font-semibold underline underline-offset-4" href={item.href}>{item.title}</a>
+        </li>)}
+      </ol>
+    </details>}
     {posts.length > 0 && (
       <section className="container max-w-6xl pt-12" aria-label="Latest posts">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

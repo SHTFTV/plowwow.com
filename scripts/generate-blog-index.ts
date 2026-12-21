@@ -1,3 +1,5 @@
+import { REDIRECTED_LEGACY_BLOG_SLUGS } from "../src/lib/blog-redirects";
+import { fetchPublicPosts } from "../src/lib/public-posts";
 import { homeBlogVersions } from "./lib/home-blog-versions";
 import sharp from "sharp";
 import { execFileSync } from "node:child_process";
@@ -148,8 +150,16 @@ writeFileSync(
 // Machine-readable index used by the live-carousel verifier and by the
 // on-page diagnostics view. Includes a build timestamp + the exact top-4
 // slugs rendered in the homepage carousel (matches HomeBlog.tsx filter).
-const versions = homeBlogVersions(posts);
-const carousel = versions.slice(0, 4).map((p) => p.slug);
+const carousel = homeBlogVersions(posts).slice(0, 4).map((p) => p.slug);
+// Keep the full URL inventory independent of the four featured stories.
+const legacy = new Set(posts.map(p => p.slug));
+const current = await fetchPublicPosts(undefined, AbortSignal.timeout(15000));
+const versions = [
+  ...posts.filter(p => !REDIRECTED_LEGACY_BLOG_SLUGS.has(p.slug)),
+  ...current.filter(p => !legacy.has(p.slug)).map(p => ({
+    slug: p.slug, publishedAt: p.published_at, updatedAt: p.published_at,
+  })),
+].sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || a.slug.localeCompare(b.slug));
 const generatedAt = new Date().toISOString();
 writeFileSync(
   JSON_OUT,

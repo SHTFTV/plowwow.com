@@ -11,7 +11,7 @@ const post: PublicPost = {
   slug,
   title: "How to Handle Snow on a Shared Driveway or Townhouse Lane",
   excerpt: "Plan snow clearing on a shared driveway.",
-  body_md: "## Agree on a plan\n\nKeep the original article text.",
+  body_md: "## Agree on a plan\n\nKeep the original article text. ".repeat(5),
   faq: [{ q: "Who clears the lane?", a: "Check your strata agreement." }],
   sources: [{ title: "PlowWow", url: "https://www.plowwow.com/" }],
   image_url: `https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/public/post-images/plowwow.com/${slug}.png`,
@@ -29,6 +29,20 @@ function serve(upstream: PublicPost[]) {
 }
 
 describe("public blog image integration", () => {
+  it("preserves a guide if the registry returns an incomplete body", async () => {
+    serve([{ ...post, body_md: "Partial" }]);
+    expect((await fetchPublicPosts(slug))[0].local_guide).toBe(true);
+  });
+  it("serves recovered articles once, ahead of replacement guides even offline", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+    const summaries = await fetchPublicPosts();
+    expect(new Set(summaries.map(p => p.slug)).size).toBe(summaries.length);
+    for (const original of reviewedPosts) {
+      const [detail] = await fetchPublicPosts(original.slug);
+      expect(detail.body_md).toBe(original.body_md);
+      expect(summaries.find(s => s.slug === original.slug)?.published_at).toBe(original.published_at);
+    }
+  });
   it("uses the same corrected image in detail and feed without altering the article", async () => {
     serve([post]);
     const [detail] = await fetchPublicPosts(slug);

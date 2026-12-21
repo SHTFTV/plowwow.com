@@ -1,3 +1,4 @@
+import { REDIRECTED_LEGACY_BLOG_SLUGS } from "../lib/blog-redirects";
 import { PublicPostCards } from "@/components/PublicPostContent";
 import { reviewedSummaries, fetchPublicPosts, type PostSummary } from "@/lib/public-posts";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
@@ -246,7 +247,7 @@ const BlogIndex = () => {
         sortBy === "updated"
           ? updatedAtBySlug[slug] ?? publishedAtBySlug[slug] ?? ""
           : publishedAtBySlug[slug] ?? "";
-      return slugs.sort((a, b) => {
+      return slugs.filter(slug => !REDIRECTED_LEGACY_BLOG_SLUGS.has(slug)).sort((a, b) => {
         const da = keyOf(a);
         const db = keyOf(b);
         if (da && db && da !== db) return db.localeCompare(da);

@@ -68,7 +68,10 @@ async function withGuides(posts: PostSummary[]) {
   const extra = (await guides()).filter(post => !seen.has(post.slug))
     .map(({ title, slug, excerpt, image_url, image_alt, published_at, local_guide }) =>
       ({ title, slug, excerpt, image_url, image_alt, published_at, local_guide }));
-  return posts.concat(extra);
+  // Keep guides distinct from originals, with a stable date order in each group.
+  return posts.concat(extra).sort((a, b) =>
+    Number(!!a.local_guide) - Number(!!b.local_guide) ||
+    Date.parse(b.published_at) - Date.parse(a.published_at));
 }
 
 async function lookup(slug?: string, signal?: AbortSignal): Promise<PostSummary[]> {
