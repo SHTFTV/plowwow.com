@@ -227,6 +227,17 @@
       "file": "public/blog-images/retail-plaza-winter-access-plan.jpg",
       "sha256": "101d3ee9f0f22e39cbc6ea25015c0521eb1c6c73b1a227e932aa5c17343aa338",
       "review": "December 20, 2026. Single Wow, clear PlowWow.com vest, retail storefronts and cleared parking aisle. Original approved draft artwork."
+    },
+    "happy-winter-metro-vancouver-first-day-of-winter-2026": {
+      "url": "https://www.plowwow.com/blog-images/mission-snow-december-21-2026.jpg",
+      "alt": "Snow falling on a pickup, a flatbed trailer and a white driveway in Mission, BC.",
+      "width": 1120,
+      "height": 630,
+      "fit": "contain",
+      "caption": "Mission, BC, December 21, 2026. Snow settled on the driveway, pickup and trailer on the first day of winter.",
+      "file": "public/blog-images/mission-snow-december-21-2026.jpg",
+      "sha256": "3b23b24692c009d9a08c52e6c656d21b3ae9929f2c722230a7bf7177a31123ac",
+      "review": "Original Mission photograph supplied for this post. Cropped to exclude the licence plate."
     }
   },
   "grandfathered": {
