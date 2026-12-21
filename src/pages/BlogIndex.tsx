@@ -946,7 +946,7 @@ const BlogIndex = () => {
       <TopBar />
       <Navbar />
       <main id="main-content" tabIndex={-1}>
-        <section className="py-16 md:py-20 bg-gradient-to-b from-muted/40 to-background">
+        <section className="py-8 md:py-10 bg-gradient-to-b from-muted/40 to-background">
           <div className="container max-w-4xl">
             <p className="text-xs uppercase tracking-widest text-primary font-bold mb-3">
               PlowWow Journal
@@ -955,8 +955,7 @@ const BlogIndex = () => {
               Blog
             </h1>
             <p className="text-muted-foreground text-lg">
-              Neighborhood guides, strata snow-removal playbooks, and field notes from
-              every PlowWow storm response.
+              Local snow reports, neighbourhood guides and advice for homes, businesses and stratas across the Lower Mainland.
             </p>
           </div>
         </section>
