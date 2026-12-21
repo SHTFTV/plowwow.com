@@ -1,11 +1,31 @@
 {
-  "buildCommand": "npm run build && node scripts/prepare-vercel-blog.mjs",
+  "buildCommand": "npm run build && node scripts/prepare-vercel-blog.mjs && npx --no-install tsx scripts/render-historical-posts.tsx",
   "functions": {
     "api/public-blog.ts": {
       "includeFiles": ".blog-runtime/**"
     }
   },
   "redirects": [
+    {
+      "source": "/snow-removal-champlain-heights",
+      "destination": "/champlain-heights-vancouver-strata-commercial-snow-removal",
+      "permanent": true
+    },
+    {
+      "source": "/snow-removal-champlain-heights/",
+      "destination": "/champlain-heights-vancouver-strata-commercial-snow-removal",
+      "permanent": true
+    },
+    {
+      "source": "/blog/snow-removal-champlain-heights",
+      "destination": "/champlain-heights-vancouver-strata-commercial-snow-removal",
+      "permanent": true
+    },
+    {
+      "source": "/blog/snow-removal-champlain-heights/",
+      "destination": "/champlain-heights-vancouver-strata-commercial-snow-removal",
+      "permanent": true
+    },
     {
       "source": "/blog-images/polar-vortex-richmond-winter-loading-drainage-plan-hero.jpg",
       "destination": "/blog-images/polar-vortex-richmond-winter-loading-drainage-plan-hero-v2.jpg",

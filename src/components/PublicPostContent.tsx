@@ -23,18 +23,27 @@ export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
     const haystack = (title + " " + slug.replace(/-/g, " ")).toLowerCase();
     return terms.every(word => haystack.includes(word));
   });
+  const historical = blogPosts.filter(p => REDIRECTED_LEGACY_BLOG_SLUGS.has(p.slug));
+  const previous = historical.filter(p => terms.every(term =>
+    (p.title + " " + p.slug.replace(/-/g, " ")).toLowerCase().includes(term)));
+  const count = matches.length + previous.length;
   const guides = posts.filter(post => post.local_guide);
   posts = posts.filter(post => !post.local_guide);
   return <div id="public-blog-posts">
+    {posts.length > 0 && <nav aria-label="Browse PlowWow articles" className="container max-w-6xl flex flex-wrap gap-5 pt-4 text-sm font-semibold">
+      <a className="underline underline-offset-4" href="#latest-stories">Latest stories</a>
+      {guides.length > 0 && <a className="underline underline-offset-4" href="#winter-guides">Winter guides</a>}
+      <a className="underline underline-offset-4" href="/journal-archive">Historical articles</a>
+    </nav>}
     {posts.length > 0 && <details className="container max-w-6xl py-3" id="article-archive">
-      <summary className="cursor-pointer rounded-xl border p-4 font-bold">Search all articles and guides ({archive.length}), newest first</summary>
+      <summary className="cursor-pointer rounded-xl border p-4 font-bold">Search all articles and guides ({archive.length + historical.length})</summary>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <label className="font-semibold" htmlFor="all-post-filter">Find a topic or city</label>
         <input id="all-post-filter" type="search" className="min-w-0 flex-1 rounded-lg border bg-background p-3 text-base"
           placeholder="Try Mission, salting or strata" value={filter} onChange={event => setFilter(event.target.value)} />
-        <span role="status">{matches.length} {matches.length === 1 ? "result" : "results"}</span>
+        <span role="status">{count} {count === 1 ? "result" : "results"}</span>
       </div>
-      {!matches.length && <p className="py-4">Try a shorter phrase or clear the search to see every guide.</p>}
+      {!count && <p className="py-4">Try a shorter phrase or clear the search to see every guide.</p>}
       <ol className="mt-4 divide-y">
         {matches.map(item => <li key={item.slug} className="py-3 sm:flex sm:gap-4">
           <time className="block shrink-0 text-sm text-muted-foreground sm:w-44" dateTime={item.date}>
@@ -43,9 +52,17 @@ export function PublicPostCards({ posts }: { posts: PostSummary[] }) {
           <a className="font-semibold underline underline-offset-4" href={item.href}>{item.title}</a>
         </li>)}
       </ol>
+      {previous.length > 0 && <section className="mt-6 rounded-xl border p-5" aria-label="Historical articles">
+        <h2 className="text-xl font-bold">From the archive</h2>
+        <p className="my-2 text-sm text-muted-foreground">Earlier editions of our local guides. Service details may have changed.</p>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {previous.map(p => <li key={p.slug}><a className="font-semibold underline underline-offset-4"
+            href={"/journal-archive/" + p.slug}>{p.title.replace(/,$/, "")}</a></li>)}
+        </ul>
+      </section>}
     </details>}
     {posts.length > 0 && (
-      <section className="container max-w-6xl pt-5" aria-label="Latest posts">
+      <section className="container max-w-6xl pt-5" id="latest-stories" aria-label="Latest posts">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post, index) => {
             const artwork = getPublicPostImagePresentation(post);
