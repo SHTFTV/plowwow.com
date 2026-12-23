@@ -101,3 +101,15 @@ test("offline generator keeps existing discovery URLs and adds public blog artic
     rmSync(temp, { recursive: true, force: true });
   }
 });
+
+test("image sitemap references existing public blog images", () => {
+  const xml = readFileSync(resolve(root, "public/sitemap-images.xml"), "utf8");
+  const images = [...xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)];
+  assert.ok(images.length > 0, "expected image sitemap entries");
+  for (const [, url] of images) {
+    const { origin, pathname } = new URL(url);
+    if (origin === base && pathname.startsWith("/blog-images/")) {
+      assert.ok(existsSync(join(root, "public", decodeURIComponent(pathname))), `Missing sitemap image: ${url}`);
+    }
+  }
+});
