@@ -6,8 +6,8 @@ import Footer from '@/components/Footer';
 import ContactForm from '@/components/ContactForm';
 import './strip-malls.css';
 
-const title = 'Residential Snow Removal | Driveways & Walkways | PlowWow';
-const description = 'Residential snow removal for Lower Mainland homes: driveway clearing, walkways, steps and de-icing with a clear seasonal service plan.';
+const title = 'Residential Snow Removal | Driveways, Walks & Steps | PlowWow';
+const description = 'Snow removal for Lower Mainland homes: driveways, walkways, steps and salting, on a seasonal plan or per visit. Get a quote for your address.';
 const canonical = 'https://www.plowwow.com/residential-snow-removal';
 const zones = [
   { icon: Truck, number: '01', title: 'A driveway you can use.', text: 'Driveway width, parked cars and snow-storage space shape the clearing plan. Tell us when you need access and where vehicles will be parked.' },

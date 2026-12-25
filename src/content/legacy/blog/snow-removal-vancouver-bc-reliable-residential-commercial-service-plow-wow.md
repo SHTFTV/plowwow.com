@@ -1,6 +1,6 @@
-Title: Snow Removal in Vancouver, BC | Visit Costs and Booking Options
+Title: Snow Removal Vancouver, BC | From $125 a Visit | PlowWow
 
-Description: Compare Vancouver snow removal costs for a five-visit booking, a single call or seasonal service. See when salting, stairs and driveways cost extra.
+Description: Vancouver snow removal: sidewalk clearing from $125 a visit when you book five, or $150 on call. Driveways, stairs and salting quoted to your address.
 
 URL Source: https://plowwow.com/snow-removal-vancouver-bc-reliable-residential-commercial-service-plow-wow/
 

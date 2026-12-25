@@ -27,6 +27,9 @@ import { BASE_URL } from "./routes";
 import { validateJsonLdBlock } from "../src/lib/jsonLdValidator";
 
 const MIN_WORDS = 5800;
+// Cities with their own detailed local write-up are held to that content
+// instead of a word count padded by the shared template.
+const MIN_WORDS_WITH_LOCAL_CONTENT = 1000;
 
 // Burnaby is rendered by src/pages/Burnaby.tsx (not CityPage) but consumes
 // the same LocationDeepData and must meet the same bar.
@@ -111,7 +114,8 @@ function countCityWords(city: CityTextInput): number {
 
   // buildCityCopy is only defined for entries in cities[] — skip for burnaby.
   const cityRecord = cities.find((c) => c.slug === city.slug);
-  if (cityRecord) {
+  // Cities with detailed local content no longer render the shared template.
+  if (cityRecord && (cityRecord.slug === "vancouver" || !deep)) {
     const copy = buildCityCopy(cityRecord);
     parts.push(copy.narrative);
   }
@@ -236,7 +240,7 @@ for (const city of inputs) {
     issues: allIssues,
   };
   rows.push(row);
-  const minimum = city.slug === "vancouver" ? 1200 : MIN_WORDS;
+  const minimum = city.slug === "vancouver" ? 1200 : getLocationDeep(city.slug) && city.slug !== "burnaby" ? MIN_WORDS_WITH_LOCAL_CONTENT : MIN_WORDS;
   if (city.slug === "vancouver" && (vancouverSections.length !== 8 || vancouverSections.some(s => !s.id || s.paragraphs.length < 2))) allIssues.push("Vancouver must retain eight substantive property-planning sections with at least two paragraphs each.");
   if (words < minimum || allIssues.length > 0) hasFailure = true;
 }
@@ -247,7 +251,7 @@ console.log("\nCity page word-count & JSON-LD gate\n");
 console.log(pad("slug", 22), pad("words", 8), pad("min", 6), pad("jsonld", 8), "status");
 console.log("-".repeat(60));
 for (const r of rows) {
-  const minimum = r.slug === "vancouver" ? 1200 : MIN_WORDS;
+  const minimum = r.slug === "vancouver" ? 1200 : getLocationDeep(r.slug) && r.slug !== "burnaby" ? MIN_WORDS_WITH_LOCAL_CONTENT : MIN_WORDS;
   const wOk = r.words >= minimum;
   const jOk = r.jsonldErrors === 0;
   const status = wOk && jOk ? "PASS" : "FAIL";

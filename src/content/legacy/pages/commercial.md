@@ -1,4 +1,4 @@
-Title: Commercial Snow Removal Vancouver & Lower Mainland | PlowWow
+Title: Commercial Snow Removal & Plowing | Lower Mainland | PlowWow
 Description: Commercial snow removal, plowing, sidewalk clearing, salting and de-icing for Greater Vancouver and Fraser Valley businesses. Site-specific plans and documented service.
 URL Source: https://www.plowwow.com/commercial
 

@@ -488,7 +488,9 @@ const CityPage = () => {
           </section>
         )}
 
-        {/* Long-form SEO/AEO/GEO/LLM content — unique per city */}
+        {/* Shared long-form template. Cities with their own detailed local
+            content (CityDeepDive below) no longer repeat it. */}
+        {(isVancouver || !locationDeep) && (
         <section className="py-16 bg-background" id="deep-dive">
           <div className="container max-w-3xl">
             {isVancouver ? (
@@ -545,6 +547,7 @@ const CityPage = () => {
             ))}
           </div>
         </section>
+        )}
 
         {locationDeep && <CityDeepDive data={locationDeep} />}
 

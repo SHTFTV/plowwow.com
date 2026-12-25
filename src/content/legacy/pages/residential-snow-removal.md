@@ -1,4 +1,4 @@
-Title: Residential Snow Removal | Driveways & Walkways | PlowWow
+Title: Residential Snow Removal | Driveways, Walks & Steps | PlowWow
 
 URL Source: https://www.plowwow.com/residential-snow-removal
 
