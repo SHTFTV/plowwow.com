@@ -1,6 +1,5 @@
 import originalDates from "../data/original-post-dates.json";
 import reviewedPublicPosts from "../data/reviewed-public-posts.json";
-import dbPostsSnapshot from "../data/db-posts-snapshot.json";
 import { applyPublicPostImage } from "./public-post-images";
 export interface PublicPost {
   local_guide?: boolean;
@@ -35,14 +34,21 @@ const isReleased = (post: PostSummary) => Date.parse(post.published_at) <= Date.
 
 // The reviewed files are complete published articles. Never turn an outage
 // into a successful empty registry or treat database-only posts as deleted.
-// Reviewed articles first, then the build-time copy of database posts.
-function backupPosts(): PublicPost[] {
-  const seen = new Set<string>();
-  return [...(reviewedPublicPosts as PublicPost[]), ...(dbPostsSnapshot as PublicPost[])]
-    .filter((post) => !seen.has(post.slug) && seen.add(post.slug) && isReleased(post));
+// Build-time copy of database posts, loaded only when the database is down.
+async function savedPosts(): Promise<PublicPost[]> {
+  const { default: saved } = await import("../data/db-posts-snapshot.json");
+  return (saved as PublicPost[]).filter(isReleased);
+}
+async function backupSummaries(): Promise<PostSummary[]> {
+  const reviewed = reviewedSummaries();
+  const seen = new Set(reviewed.map((post) => post.slug));
+  const extra = (await savedPosts()).filter((post) => !seen.has(post.slug))
+    .map(({ title, slug, excerpt, image_url, image_alt, published_at }) =>
+      applyPublicPostImage({ title, slug, excerpt, image_url, image_alt, published_at }));
+  return reviewed.concat(extra).sort((a,b) => Date.parse(b.published_at) - Date.parse(a.published_at));
 }
 export function reviewedSummaries(): PostSummary[] {
-  return backupPosts()
+  return (reviewedPublicPosts as PublicPost[]).filter(isReleased)
     .map(({ title, slug, excerpt, image_url, image_alt, published_at }) =>
       applyPublicPostImage({ title, slug, excerpt, image_url, image_alt, published_at }))
     .sort((a,b) => Date.parse(b.published_at) - Date.parse(a.published_at));
@@ -63,8 +69,8 @@ export async function fetchPublicPosts(slug?: string, signal?: AbortSignal) {
     }
     if (!slug) return withGuides(remote);
   } catch (error) {
-    if (!slug) return withGuides(reviewedSummaries());
-    const saved = backupPosts().find((post) => post.slug === slug);
+    if (!slug) return withGuides(await backupSummaries());
+    const saved = (await savedPosts()).find((post) => post.slug === slug);
     if (saved) return [applyPublicPostImage(saved)];
     const guide = await findGuide(slug);
     if (!guide) throw error;
