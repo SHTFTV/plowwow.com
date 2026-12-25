@@ -69,7 +69,7 @@ const Intelligence = () => {
       name: "PlowWow Snow Removal Intelligence",
       provider: {
         "@type": "LocalBusiness",
-        name: "PlowWow Snow Removal & De-Ice Management",
+        name: "PlowWow",
         telephone: "+1-604-761-1518",
         address: {
           "@type": "PostalAddress",
