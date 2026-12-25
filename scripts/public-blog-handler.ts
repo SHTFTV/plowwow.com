@@ -121,19 +121,21 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       return;
     }
 
+    // A post that also lives at the site root has one address: the root page.
+    const legacySlugs: string[] = JSON.parse(await readFile(resolve(".blog-runtime/legacy-slugs.json"), "utf8"));
+    if (slug !== "neighborhoods" && slug !== "tag" && legacySlugs.includes(slug)) {
+      res.statusCode = 308;
+      res.setHeader("Location", `/${slug}`);
+      res.end();
+      return;
+    }
+
     let unavailable = false;
     const [post] = validPostSlug(slug) ? await fetchPublicPosts(slug, signal).catch(() => {
       unavailable = true;
       return [];
     }) : [];
     if (!post) {
-      const legacySlugs: string[] = JSON.parse(await readFile(resolve(".blog-runtime/legacy-slugs.json"), "utf8"));
-      if (legacySlugs.includes(slug)) {
-        res.statusCode = 308;
-        res.setHeader("Location", `/${slug}`);
-        res.end();
-        return;
-      }
       if (unavailable && serveAlternative(slug, res)) return;
       if (unavailable) throw new Error("Public post registry unavailable");
       res.statusCode = 404;

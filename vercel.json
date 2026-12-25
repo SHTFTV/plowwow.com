@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build && node scripts/prepare-vercel-blog.mjs && npx --no-install tsx scripts/render-historical-posts.tsx",
+  "buildCommand": "node scripts/snapshot-db-posts.mjs && npm run build && node scripts/prepare-vercel-blog.mjs && npx --no-install tsx scripts/render-historical-posts.tsx",
   "functions": {
     "api/public-blog.ts": {
       "includeFiles": ".blog-runtime/**"
