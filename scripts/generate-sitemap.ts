@@ -8,15 +8,16 @@
 //   sitemap-blog.xml       — every /blog/* and legacy-blog neighborhood post
 //   sitemap-pages.xml      — remaining legacy content pages
 //
-// public/sitemap-images.xml is generated separately and is referenced from the
-// sitemap index as well so image discovery scales as posts grow.
+// public/sitemap-images.xml holds the older pages' pictures. The daily posts'
+// reviewed pictures are added to it below on every build.
 
-import { writeFileSync, existsSync, readdirSync } from "node:fs";
+import { writeFileSync, existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { BASE_URL, collectRoutes, type RouteMeta } from "./routes";
 import { SUPPORTED_LOCALES, X_DEFAULT_LOCALE, localizedUrl } from "./lib/locales";
 import { fetchPublicPosts, reviewedSummaries } from "../src/lib/public-posts";
 import { collectPublicBlogSitemapRoutes } from "./lib/public-blog-sitemap";
+import publicPostImages from "../src/data/public-post-images.json";
 
 const today = new Date().toISOString().slice(0, 10);
 // vercel.json declares trailingSlash: false site-wide, so sitemap <loc> URLs
@@ -195,6 +196,32 @@ if (neighborhoodRoutes.length) writeUrlset("sitemap-neighborhoods.xml", neighbor
 writeUrlset("sitemap-tags.xml", tagRoutes);
 if (pageRoutes.length) writeUrlset("sitemap-pages.xml", pageRoutes);
 
+
+// --- Daily post pictures -------------------------------------------------------
+// List each published daily post's own picture. Posts still showing the shared
+// fallback are left out until they have reviewed artwork.
+const imageSitemap = resolve("public/sitemap-images.xml");
+if (existsSync(imageSitemap)) {
+  const xmlText = (value: string) =>
+    value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const existing = readFileSync(imageSitemap, "utf8");
+  const reviewedImages = publicPostImages.reviewed as Record<string, { url: string; alt: string }>;
+  const entries = publicBlogRoutes.flatMap((route) => {
+    const image = reviewedImages[route.path.replace("/blog/", "")];
+    const loc = `${BASE_URL}${route.path}`;
+    if (!image || existing.includes(`<loc>${loc}</loc>`)) return [];
+    return [`  <url>
+    <loc>${loc}</loc>
+    <image:image>
+      <image:loc>${image.url}</image:loc>
+      <image:title>${xmlText(route.title)}</image:title>
+      <image:caption>${xmlText(image.alt)}</image:caption>
+    </image:image>
+  </url>\n`];
+  });
+  writeFileSync(imageSitemap, existing.replace("</urlset>", () => `${entries.join("")}</urlset>`));
+  console.log(`✓ sitemap-images.xml (+${entries.length} daily post pictures)`);
+}
 
 // --- Sitemap index -------------------------------------------------------------
 const children = [

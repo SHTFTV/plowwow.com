@@ -359,6 +359,83 @@
       "file": "public/blog-images/what-happens-to-your-snow-service-on-statutory-holidays.jpg",
       "sha256": "1be2a4c798eb253683fa0047d77be22f8afd5c94303558938d447eb739f36ec1",
       "review": "Gemini artwork supplied by Colin; reviewed: one Wow mascot, PlowWow.com vest, Christmas scene for the December 25 post."
+    },
+    "how-much-snow-can-a-roof-hold-lower-mainland": {
+      "url": "https://www.plowwow.com/blog-images/how-much-snow-can-a-roof-hold-lower-mainland.jpg",
+      "alt": "Wow, the PlowWow mascot, uses a long roof rake to pull heavy, wet snow off a carport roof beside a parked SUV.",
+      "width": 1488,
+      "height": 992,
+      "fit": "contain",
+      "caption": "A long roof rake lets you clear a low roof from the ground.",
+      "file": "public/blog-images/how-much-snow-can-a-roof-hold-lower-mainland.jpg",
+      "sha256": "ef529a3b2dfb9163887b30aa7c2468f45fd926bbfe2ad672b0cdbf915663e34c",
+      "review": "December 28, 2026. Post's own existing artwork restored; official PlowWow.com lettering from wow-mascot.png added to the blank vest. One Wow, scene matches the post."
+    },
+    "parking-snow-days-langley-surrey-abbotsford": {
+      "url": "https://www.plowwow.com/blog-images/parking-snow-days-langley-surrey-abbotsford.jpg",
+      "alt": "Wow, the PlowWow mascot, waves from a snowy sidewalk as a plow truck clears the street past a row of parked cars.",
+      "width": 1488,
+      "height": 992,
+      "fit": "contain",
+      "caption": "Cars parked on one side leave room for the plow to clear the street.",
+      "file": "public/blog-images/parking-snow-days-langley-surrey-abbotsford.jpg",
+      "sha256": "480fdef423c0dfad5154ec6c392c78c0fd291b2d44563ea0f99d96951e3a6974",
+      "review": "December 28, 2026. Post's own existing artwork restored; official PlowWow.com lettering from wow-mascot.png added to the blank vest. One Wow, scene matches the post."
+    },
+    "end-of-december-checklist-january-storms": {
+      "url": "https://www.plowwow.com/blog-images/end-of-december-checklist-january-storms.jpg",
+      "alt": "Wow, the PlowWow mascot, waves beside a cleared driveway with orange marker stakes, bags of ice melt and sand, and a clear gas meter.",
+      "width": 1488,
+      "height": 992,
+      "fit": "contain",
+      "caption": "Markers in, ice melt and sand stocked, gas meter clear: ready for January.",
+      "file": "public/blog-images/end-of-december-checklist-january-storms.jpg",
+      "sha256": "8071349294c430ffb94b4708500e668e2d9bb78d99f85ddf37fcffe6b4ea2f4a",
+      "review": "December 28, 2026. Post's own existing artwork restored; official PlowWow.com lettering from wow-mascot.png added to the blank vest. One Wow, scene matches the post."
+    },
+    "holiday-travel-and-snow-keeping-your-driveway-cleared-while-youre-away": {
+      "url": "https://www.plowwow.com/blog-images/holiday-travel-and-snow-keeping-your-driveway-cleared-while-youre-away.jpg",
+      "alt": "Wow, the PlowWow mascot, shovels a front walkway while an SUV packed with luggage and gifts waits in the driveway.",
+      "width": 1488,
+      "height": 992,
+      "fit": "contain",
+      "caption": "Arrange snow clearing before you leave so the driveway stays clear while you're away.",
+      "file": "public/blog-images/holiday-travel-and-snow-keeping-your-driveway-cleared-while-youre-away.jpg",
+      "sha256": "84983944facd7cb3823f06fd59e6d026ad451430b70f42e98053420a4b17711c",
+      "review": "December 28, 2026. Post's own existing artwork restored; official PlowWow.com lettering from wow-mascot.png added to the blank vest. One Wow, scene matches the post."
+    },
+    "icy-steps-at-home-safer-options-than-rock-salt": {
+      "url": "https://www.plowwow.com/blog-images/icy-steps-at-home-safer-options-than-rock-salt.jpg",
+      "alt": "Wow, the PlowWow mascot, gives a thumbs up beside icy concrete front steps with a snow-topped handrail.",
+      "width": 1488,
+      "height": 992,
+      "fit": "contain",
+      "caption": "Icy concrete steps need traction and the right ice melt, not just rock salt.",
+      "file": "public/blog-images/icy-steps-at-home-safer-options-than-rock-salt.jpg",
+      "sha256": "7ee5de7c772810f2f762ff42c7aefb75f3d5a6562fb1423bec076b1ef39f411f",
+      "review": "December 28, 2026. Post's own existing artwork restored; official PlowWow.com lettering from wow-mascot.png added to the blank vest. One Wow, scene matches the post."
+    },
+    "snow-removal-for-holiday-hosts-parking-and-walkways-for-guests": {
+      "url": "https://www.plowwow.com/blog-images/snow-removal-for-holiday-hosts-parking-and-walkways-for-guests.jpg",
+      "alt": "Wow, the PlowWow mascot, waves beside a cleared walkway and guest parking at a home decorated with a wreath and holiday lights.",
+      "width": 1488,
+      "height": 992,
+      "fit": "contain",
+      "caption": "Clear guest parking and the full walkway before visitors arrive.",
+      "file": "public/blog-images/snow-removal-for-holiday-hosts-parking-and-walkways-for-guests.jpg",
+      "sha256": "6b2517f14c11862788862389dc5d61665f67f93935a568aad5ab382d98e36878",
+      "review": "December 28, 2026. Post's own existing artwork restored; official PlowWow.com lettering from wow-mascot.png added to the blank vest. One Wow, scene matches the post."
+    },
+    "boxing-day-storms-how-priority-routes-work-for-seasonal-customers": {
+      "url": "https://www.plowwow.com/blog-images/boxing-day-storms-how-priority-routes-work-for-seasonal-customers.jpg",
+      "alt": "Wow, the PlowWow mascot, points toward two snow plows clearing a road during a snowstorm, with mountains and a city skyline behind.",
+      "width": 1488,
+      "height": 992,
+      "fit": "contain",
+      "caption": "Plows work through priority routes during a Boxing Day storm.",
+      "file": "public/blog-images/boxing-day-storms-how-priority-routes-work-for-seasonal-customers.jpg",
+      "sha256": "60bc79ed9738b9d45793e96248aaf8c9c8ee48a84bf527b58bde222cdec339fe",
+      "review": "December 28, 2026. Post's own existing artwork restored; official PlowWow.com lettering from wow-mascot.png added to the blank vest. One Wow, scene matches the post."
     }
   },
   "grandfathered": {
