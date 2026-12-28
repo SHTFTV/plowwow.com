@@ -5,7 +5,7 @@
 //   3. Every slug in /blog-index.json returns 200 at /<slug>/ AND /blog/<slug>/
 //
 // Usage: `bun run verify:live-urls` (defaults to https://plowwow.com) or
-// `HOST=https://plowwow-fluff-sparkle.lovable.app bunx tsx scripts/verify-live-urls.ts`
+// `HOST=https://www.plowwow.com bunx tsx scripts/verify-live-urls.ts`
 // Env flags: SAMPLE=<n> to cap deep slug checks (default 8), FULL=1 for all.
 
 const HOST = (process.env.HOST ?? "https://plowwow.com").replace(/\/$/, "");

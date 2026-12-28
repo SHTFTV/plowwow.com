@@ -13,7 +13,7 @@ import { logPwaEvent } from "@/lib/pwaEventLog";
  * button tells the waiting worker to `skipWaiting`, then reloads
  * once the new worker takes control.
  *
- * Only registers in production on the top-level origin — Lovable
+ * Only registers in production on the top-level origin —
  * preview iframes are already excluded by the existing preloader
  * guard, but we double-check here to avoid surprising editors.
  */

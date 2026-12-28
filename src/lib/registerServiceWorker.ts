@@ -1,16 +1,13 @@
 // Guarded service-worker registration.
 //
 // The worker (`/sw.js`) accelerates repeat navigations by caching
-// prefetch targets. It must NEVER register in dev, Lovable preview, or
+// prefetch targets. It must NEVER register in dev, preview hosts, or
 // inside an iframe — those contexts must not persist a worker that could
 // serve stale HTML to a live-editing session.
 
 const PREVIEW_HOST_PATTERNS = [
   /^id-preview--/i,
   /^preview--/i,
-  /(^|\.)lovableproject\.com$/i,
-  /(^|\.)lovableproject-dev\.com$/i,
-  /(^|\.)beta\.lovable\.dev$/i,
 ];
 
 function isPreviewHost(host: string): boolean {

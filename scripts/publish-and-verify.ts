@@ -1,7 +1,7 @@
-// Single command: wait for the freshly-triggered Lovable publish to land on
+// Single command: wait for the freshly-triggered publish to land on
 // plowwow.com, then run the live smoke test and print a pass/fail summary.
 //
-// This script does NOT trigger publish itself (the Lovable publish action is
+// This script does NOT trigger publish itself (the publish action is
 // invoked from the chat UI or the preview_ui--publish tool). It:
 //
 //   1. Reads dist/asset-manifest.json → expected generatedAt hash.

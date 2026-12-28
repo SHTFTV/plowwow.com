@@ -2,7 +2,7 @@
 // returns the correct post without depending on SPA fallback. Netlify's 301
 // (see netlify.toml) still runs first when served from Netlify; this static
 // alias is the correct answer for any host that doesn't process netlify.toml
-// (Lovable preview, local `vite preview`, mirrors, static hosts).
+// (local `vite preview`, mirrors, static hosts).
 //
 // Strategy: copy the canonical prerendered dist/<slug>/index.html to
 // dist/blog/<slug>/index.html and rewrite the canonical / og:url tags to
