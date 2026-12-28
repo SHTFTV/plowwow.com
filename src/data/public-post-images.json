@@ -436,6 +436,83 @@
       "file": "public/blog-images/boxing-day-storms-how-priority-routes-work-for-seasonal-customers.jpg",
       "sha256": "60bc79ed9738b9d45793e96248aaf8c9c8ee48a84bf527b58bde222cdec339fe",
       "review": "December 28, 2026. Post's own existing artwork restored; official PlowWow.com lettering from wow-mascot.png added to the blank vest. One Wow, scene matches the post."
+    },
+    "protect-new-concrete-pavers-from-deicer-damage": {
+      "url": "https://www.plowwow.com/blog-images/protect-new-concrete-pavers-from-deicer-damage.jpg",
+      "alt": "Wow, the PlowWow mascot, pushes light snow off a concrete driveway with a plastic shovel beside a bucket of sand.",
+      "width": 1488,
+      "height": 992,
+      "fit": "contain",
+      "caption": "A plastic shovel and sand are gentler on new concrete than de-icing salt.",
+      "file": "public/blog-images/protect-new-concrete-pavers-from-deicer-damage.jpg",
+      "sha256": "a063c719fac1dbdce7b73b903eb9263e3f0119bff44139c0e8f8d671b20aaf7c",
+      "review": "December 28, 2026. Post's own existing artwork restored with PlowWow.com on the vest. One Wow, scene matches the post."
+    },
+    "who-is-liable-slip-icy-sidewalk-bc": {
+      "url": "https://www.plowwow.com/blog-images/who-is-liable-slip-icy-sidewalk-bc.jpg",
+      "alt": "Wow, the PlowWow mascot, shovels a front walkway below icy steps that have been covered with grit.",
+      "width": 1488,
+      "height": 992,
+      "fit": "contain",
+      "caption": "Clearing and gritting walkways and steps helps prevent slips.",
+      "file": "public/blog-images/who-is-liable-slip-icy-sidewalk-bc.jpg",
+      "sha256": "0ae1722fcf45665f9b1b90520e5284ed09a2d806cba12df42e5543d4ada3db9b",
+      "review": "December 28, 2026. Post's own existing artwork restored with PlowWow.com on the vest. One Wow, scene matches the post."
+    },
+    "what-to-include-in-snow-removal-contract": {
+      "url": "https://www.plowwow.com/blog-images/what-to-include-in-snow-removal-contract.jpg",
+      "alt": "Wow, the PlowWow mascot, points to a clipboard held by a customer at the front door of a snowy home.",
+      "width": 1488,
+      "height": 992,
+      "fit": "contain",
+      "caption": "Go through the details before you sign a snow removal contract.",
+      "file": "public/blog-images/what-to-include-in-snow-removal-contract.jpg",
+      "sha256": "1fd648c4ba354dea076907874cf2475c8ff2a2895dec1cd06a62194dc9262c26",
+      "review": "December 28, 2026. Post's own existing artwork restored with PlowWow.com on the vest. One Wow, scene matches the post."
+    },
+    "residential-snow-removal-cost-langley-surrey": {
+      "url": "https://www.plowwow.com/blog-images/residential-snow-removal-cost-langley-surrey.jpg",
+      "alt": "Wow, the PlowWow mascot, waves from the street while a crew clears a driveway with a snow blower and shovel and a plow truck waits.",
+      "width": 1488,
+      "height": 992,
+      "fit": "contain",
+      "caption": "Driveway size, access and equipment all affect the cost of snow removal.",
+      "file": "public/blog-images/residential-snow-removal-cost-langley-surrey.jpg",
+      "sha256": "5c4adbad685311ccaa5d5b20862492d3b41ab3be113b65e73e10a0790fa9bd78",
+      "review": "December 28, 2026. Post's own existing artwork restored with PlowWow.com on the vest. One Wow, scene matches the post."
+    },
+    "seasonal-vs-per-visit-snow-clearing-lower-mainland": {
+      "url": "https://www.plowwow.com/blog-images/seasonal-vs-per-visit-snow-clearing-lower-mainland.jpg",
+      "alt": "Wow, the PlowWow mascot, waves beside a pickup plowing a driveway as a homeowner watches from the porch with a hot drink.",
+      "width": 1488,
+      "height": 992,
+      "fit": "contain",
+      "caption": "Seasonal or per visit: choose the plan that suits your driveway and your winter.",
+      "file": "public/blog-images/seasonal-vs-per-visit-snow-clearing-lower-mainland.jpg",
+      "sha256": "3d4f84ae01349883bdf43e726fcc34a3b988c5f67bf8873680b68ebf585ba480",
+      "review": "December 28, 2026. Post's own existing artwork restored with PlowWow.com on the vest. One Wow, scene matches the post."
+    },
+    "sidewalk-snow-clearing-deadlines-fines-metro-vancouver-langley": {
+      "url": "https://www.plowwow.com/blog-images/sidewalk-snow-clearing-deadlines-fines-metro-vancouver-langley.jpg",
+      "alt": "Wow, the PlowWow mascot, and a homeowner shovel a residential sidewalk down to bare pavement near a curb ramp.",
+      "width": 1488,
+      "height": 992,
+      "fit": "contain",
+      "caption": "Clear the full sidewalk, including the curb ramp, before your city's deadline.",
+      "file": "public/blog-images/sidewalk-snow-clearing-deadlines-fines-metro-vancouver-langley.jpg",
+      "sha256": "e4b5b78c7c741efdebbd98b54db74b7c2a50908fb1fed7772973da25c93ef4de",
+      "review": "December 28, 2026. Post's own existing artwork restored with PlowWow.com on the vest. One Wow, scene matches the post."
+    },
+    "city-plow-buried-driveway-what-to-do": {
+      "url": "https://www.plowwow.com/blog-images/city-plow-buried-driveway-what-to-do.jpg",
+      "alt": "Wow, the PlowWow mascot, waves beside a ridge of plowed snow blocking the end of a driveway as a city plow drives away.",
+      "width": 1488,
+      "height": 833,
+      "fit": "contain",
+      "caption": "City plows can leave a heavy ridge of snow across your driveway.",
+      "file": "public/blog-images/city-plow-buried-driveway-what-to-do.jpg",
+      "sha256": "630ae394247e4fc7ebf148cbca84687850941b988f2b3cb3e6eb185a47fc001e",
+      "review": "December 28, 2026. Post's own existing artwork restored with PlowWow.com on the vest. One Wow, scene matches the post."
     }
   },
   "grandfathered": {
