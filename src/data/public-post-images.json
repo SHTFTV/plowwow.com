@@ -348,6 +348,17 @@
       "file": "public/blog-images/home-daycare-home-business-entrances-snow.jpg",
       "sha256": "b8d3d88a381b873c797af7436b425c2f4b50c9b7cd99a0cff2062fc4997e1bb3",
       "review": "Gemini artwork supplied by Colin; reviewed: one Wow mascot, PlowWow.com vest, scene matches the post."
+    },
+    "what-happens-to-your-snow-service-on-statutory-holidays": {
+      "url": "https://www.plowwow.com/blog-images/what-happens-to-your-snow-service-on-statutory-holidays.jpg",
+      "alt": "Wow, the PlowWow mascot, waves in a Santa hat and orange PlowWow.com vest beside a decorated snow plow truck on a snowy street, under the words Merry Christmas from the PlowWow Team.",
+      "width": 1152,
+      "height": 864,
+      "fit": "contain",
+      "caption": "Merry Christmas from the PlowWow team.",
+      "file": "public/blog-images/what-happens-to-your-snow-service-on-statutory-holidays.jpg",
+      "sha256": "1be2a4c798eb253683fa0047d77be22f8afd5c94303558938d447eb739f36ec1",
+      "review": "Gemini artwork supplied by Colin; reviewed: one Wow mascot, PlowWow.com vest, Christmas scene for the December 25 post."
     }
   },
   "grandfathered": {
