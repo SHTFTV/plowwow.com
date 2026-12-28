@@ -1,4 +1,5 @@
 import { serveAlternative } from "./blog-outage";
+import { isLiveFile, serveLiveFile } from "./live-discovery-files";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -101,6 +102,11 @@ export function renderPublicPostHtml(shellHtml: string, post: PublicPost): strin
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   const url = new URL(req.url ?? "/", "https://www.plowwow.com");
+  const requested = url.searchParams.get("discoveryFile") ?? url.pathname.slice(1);
+  if (isLiveFile(requested)) {
+    await serveLiveFile(requested, res);
+    return;
+  }
   const slug = url.pathname.startsWith("/blog/")
     ? url.pathname.slice("/blog/".length).replace(/\/$/, "")
     : url.pathname === "/blog" ? null : url.searchParams.get("blogPostSlug");

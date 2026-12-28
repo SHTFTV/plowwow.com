@@ -6,6 +6,13 @@ import { mkdir, readdir, rename, rm, writeFile } from "node:fs/promises";
 await mkdir(".blog-runtime", { recursive: true });
 await rename("dist/blog/index.html", ".blog-runtime/index.html");
 
+// These list the daily posts, so the function serves them live. Moving them
+// out of dist lets the rewrites in vercel.json take effect.
+await mkdir(".blog-runtime/discovery", { recursive: true });
+for (const file of ["sitemap.xml", "sitemap-blog.xml", "sitemap-images.xml", "rss.xml"]) {
+  await rename(`dist/${file}`, `.blog-runtime/discovery/${file}`);
+}
+
 const legacySlugs = (await readdir("src/content/legacy/blog"))
   .filter((file) => file.endsWith(".md"))
   .map((file) => file.slice(0, -3));

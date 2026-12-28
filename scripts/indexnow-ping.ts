@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const KEY = "9fecee0b18c8d530a63a5e75596da18d";
-const HOST = "plowwow.com";
+const HOST = "www.plowwow.com";
 const PUBLIC = join(process.cwd(), "public");
 
 function urlsFromSitemaps(): string[] {

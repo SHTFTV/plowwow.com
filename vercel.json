@@ -2004,6 +2004,22 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/public-blog?discoveryFile=sitemap.xml"
+    },
+    {
+      "source": "/sitemap-blog.xml",
+      "destination": "/api/public-blog?discoveryFile=sitemap-blog.xml"
+    },
+    {
+      "source": "/sitemap-images.xml",
+      "destination": "/api/public-blog?discoveryFile=sitemap-images.xml"
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "/api/public-blog?discoveryFile=rss.xml"
+    },
+    {
       "source": "/blog",
       "destination": "/api/public-blog"
     },
