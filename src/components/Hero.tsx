@@ -65,7 +65,7 @@ const Hero = () => {
               <a className="wow-quote" href="/quote">GET YOUR WINTER QUOTE <ArrowUpRight size={20} aria-hidden="true" /></a>
               <a className="wow-call" href="tel:+16047611518"><Phone size={17} aria-hidden="true" />604-761-1518</a>
             </div>
-            <a href="/vancouver" className="inline-block mt-5 text-white underline underline-offset-4 font-semibold">Vancouver snow removal: services, planning &amp; booking ↗</a>
+            <a href="/snow-removal-vancouver-bc-reliable-residential-commercial-service-plow-wow" className="inline-block mt-5 text-white underline underline-offset-4 font-semibold">Vancouver snow removal: services, planning &amp; booking ↗</a>
           </div>
           <figure className="wow-hero-mascot">
             <div className="wow-mascot-halo" aria-hidden="true" />
