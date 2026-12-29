@@ -7,7 +7,7 @@ const upstream = "https://ppdnkogmsfwhhknayolb.supabase.co/storage/v1/object/pub
 const fallbackUrl = `${origin}/blog-images/plowwow-winter-walkway.jpg`;
 const targetSlug = "snow-shared-driveway-townhouse-lane";
 const correctedUrl = `${origin}/blog-images/snow-shared-driveway-townhouse-lane-branded-wow-v2.jpg`;
-const legacySlug = "sidewalk-snow-clearing-deadlines-fines-metro-vancouver-langley";
+const legacySlug = "snow-blower-or-shovel-lower-mainland";
 const legacyUrl = `${upstream}${legacySlug}.png`;
 
 describe("public featured-image publication policy", () => {

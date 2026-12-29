@@ -3,6 +3,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { fetchPublicPosts, type PublicPost } from "./public-posts";
 import { PublicPostArticle, PublicPostCards } from "../components/PublicPostContent";
+import savedPosts from "../data/db-posts-snapshot.json";
 import reviewedPosts from "../data/reviewed-public-posts.json";
 
 const slug = "snow-shared-driveway-townhouse-lane";
@@ -29,9 +30,29 @@ function serve(upstream: PublicPost[]) {
 }
 
 describe("public blog image integration", () => {
-  it("preserves a guide if the registry returns an incomplete body", async () => {
+  it("serves the saved original if the registry returns an incomplete body", async () => {
     serve([{ ...post, body_md: "Partial" }]);
-    expect((await fetchPublicPosts(slug))[0].local_guide).toBe(true);
+    const [detail] = await fetchPublicPosts(slug);
+    expect(detail.local_guide).toBeUndefined();
+    expect(detail.body_md).toBe(savedPosts.find((p) => p.slug === slug)!.body_md);
+  });
+  it("keeps every saved post, word for word, when the database is down or emptied", async () => {
+    const outages = [
+      vi.fn().mockRejectedValue(new Error("offline")),
+      vi.fn(async () => ({ ok: true, json: async () => [] })),
+    ];
+    expect(savedPosts.length).toBeGreaterThanOrEqual(40);
+    for (const outage of outages) {
+      vi.stubGlobal("fetch", outage);
+      const listed = new Set((await fetchPublicPosts()).map((p) => p.slug));
+      const released = savedPosts.filter((p) => Date.parse(p.published_at) <= Date.now());
+      for (const saved of released) {
+        expect(listed.has(saved.slug)).toBe(true);
+        const [detail] = await fetchPublicPosts(saved.slug);
+        expect(detail.body_md).toBe(saved.body_md);
+        expect(detail.image_url).not.toContain("supabase.co");
+      }
+    }
   });
   it("serves recovered articles once, ahead of replacement guides even offline", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));

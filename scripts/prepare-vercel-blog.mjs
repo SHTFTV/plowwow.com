@@ -1,5 +1,5 @@
 import { createRequire } from "node:module";
-import { mkdir, readdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 
 // Vercel serves existing files before applying rewrites. Keep the index
 // shell private and let the function handle the public index and old aliases.
@@ -12,6 +12,12 @@ await mkdir(".blog-runtime/discovery", { recursive: true });
 for (const file of ["sitemap.xml", "sitemap-blog.xml", "sitemap-images.xml", "rss.xml"]) {
   await rename(`dist/${file}`, `.blog-runtime/discovery/${file}`);
 }
+
+// The next build reads this if the posts database is down, so posts carry over
+// from one version of the site to the next. Upcoming posts are left out.
+const savedPosts = JSON.parse(await readFile("src/data/db-posts-snapshot.json", "utf8"));
+await writeFile("dist/posts-backup.json",
+  JSON.stringify(savedPosts.filter((post) => Date.parse(post.published_at) <= Date.now())));
 
 const legacySlugs = (await readdir("src/content/legacy/blog"))
   .filter((file) => file.endsWith(".md"))

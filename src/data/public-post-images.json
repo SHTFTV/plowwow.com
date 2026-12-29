@@ -513,6 +513,39 @@
       "file": "public/blog-images/city-plow-buried-driveway-what-to-do.jpg",
       "sha256": "630ae394247e4fc7ebf148cbca84687850941b988f2b3cb3e6eb185a47fc001e",
       "review": "December 28, 2026. Post's own existing artwork restored with PlowWow.com on the vest. One Wow, scene matches the post."
+    },
+    "is-pet-safe-ice-melt-worth-it": {
+      "url": "https://www.plowwow.com/blog-images/is-pet-safe-ice-melt-worth-it.jpg",
+      "alt": "A dog having its paws wiped with a towel at the front door after a winter walk, with a bag of pet-friendly ice melt beside the step",
+      "width": 1536,
+      "height": 1024,
+      "fit": "cover",
+      "caption": null,
+      "file": "public/blog-images/is-pet-safe-ice-melt-worth-it.jpg",
+      "sha256": "497efbacf150778ef2a56718ceb0de598b23c4a7cdd45bc1866997d89d06a888",
+      "review": "Local copy of the picture this post already used, saved so it no longer depends on the posts database."
+    },
+    "how-strata-councils-choose-snow-removal-contractor": {
+      "url": "https://www.plowwow.com/blog-images/how-strata-councils-choose-snow-removal-contractor.jpg",
+      "alt": "A small loader clearing snow from the driveway of a Lower Mainland townhouse complex at dawn, with residents' entrances and a parkade ramp visible",
+      "width": 1536,
+      "height": 1024,
+      "fit": "cover",
+      "caption": null,
+      "file": "public/blog-images/how-strata-councils-choose-snow-removal-contractor.jpg",
+      "sha256": "4b9191b2571a1541856342778996fdccabb552cfa0d9e776f029c6f812de0a92",
+      "review": "Local copy of the picture this post already used, saved so it no longer depends on the posts database."
+    },
+    "salt-sand-or-brine-driveways-lower-mainland": {
+      "url": "https://www.plowwow.com/blog-images/salt-sand-or-brine-driveways-lower-mainland.jpg",
+      "alt": "Close-up of a gloved hand scattering rock salt on a freshly shovelled concrete driveway, with a bag of sand and a garden sprayer nearby",
+      "width": 1536,
+      "height": 1024,
+      "fit": "cover",
+      "caption": null,
+      "file": "public/blog-images/salt-sand-or-brine-driveways-lower-mainland.jpg",
+      "sha256": "e5f17a148b43105fef9dd687accc056efc639f62faa6d9446403b9755e94afdd",
+      "review": "Local copy of the picture this post already used, saved so it no longer depends on the posts database."
     }
   },
   "grandfathered": {

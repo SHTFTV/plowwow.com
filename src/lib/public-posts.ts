@@ -67,7 +67,11 @@ export async function fetchPublicPosts(slug?: string, signal?: AbortSignal) {
       const article = remote[0] as PublicPost;
       if (article.slug === slug && article.body_md?.trim().length >= 200) return [article];
     }
+    // An empty database means lost data, not a blog with no posts.
+    if (!slug && !remote.some((post) => !reviewed.some((own) => own.slug === post.slug))) throw new Error("Posts database is empty");
     if (!slug) return withGuides(remote);
+    const saved = (await savedPosts()).find((post) => post.slug === slug);
+    if (saved) return [applyPublicPostImage(saved)];
   } catch (error) {
     if (!slug) return withGuides(await backupSummaries());
     const saved = (await savedPosts()).find((post) => post.slug === slug);
